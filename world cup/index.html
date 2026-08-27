@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏆 世界杯足球经理 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ 首页 ============ -->
+    <section id="home" class="screen active">
+      <div class="home-logo">🏆</div>
+      <h1 class="home-title">世界杯足球经理</h1>
+      <p class="home-sub">选择球队 · 挑选阵型 · 自由选择球员 · 模拟世界杯征程</p>
+      <button id="start-game" class="btn btn-gold home-btn">⚽ 开始游戏</button>
+      <p style="margin-top:40px;color:var(--text-muted);font-size:0.8rem">
+        2026 FIFA World Cup · 48支球队 · 真实球员数据
+      </p>
+    </section>
+
+    <!-- ============ 球队选择 ============ -->
+    <section id="screen-teams" class="screen">
+      <div class="page-header">
+        <h1>🌍 选择你的球队</h1>
+        <p>从48支世界杯参赛队中挑选一支</p>
+      </div>
+
+      <div id="group-tabs" class="group-tabs"></div>
+      <div id="groups-container"></div>
+    </section>
+
+    <!-- ============ 阵型选择 ============ -->
+    <section id="screen-formation" class="screen">
+      <div class="page-header">
+        <h1>📋 选择阵型</h1>
+        <p>决定你的球队在球场上的站位</p>
+      </div>
+
+      <div id="formation-grid" class="formation-grid"></div>
+      <div style="text-align:center;margin-top:16px">
+        <button id="confirm-formation" class="btn btn-primary" disabled>下一步：抽选球员</button>
+      </div>
+    </section>
+
+    <!-- ============ 球员选秀 ============ -->
+    <section id="screen-draft" class="screen">
+      <div class="page-header">
+        <h1>👕 挑选阵容</h1>
+        <p>从26人大名单中自由挑选阵容</p>
+      </div>
+
+      <div class="draft-container">
+        <div id="draft-team" class="draft-team"></div>
+        <div id="draft-phase-hint" class="draft-phase-hint">先选出11名首发球员</div>
+
+        <!-- 球员池 -->
+        <div class="player-pool-section">
+          <div class="pool-tabs" id="pool-tabs"></div>
+          <div class="player-grid" id="player-grid"></div>
+        </div>
+
+        <!-- 阵型槽位（首发） -->
+        <div class="slot-grid-section" id="slot-grid-section">
+          <div class="slot-section-title">📋 你的首发阵容 <span id="selection-count">0/11</span></div>
+          <div class="slot-grid" id="slot-grid"></div>
+        </div>
+
+        <!-- 替补槽位 -->
+        <div class="slot-grid-section" id="bench-grid-section" style="display:none">
+          <div class="slot-section-title">🪑 选择5名替补 <span id="bench-selection-count">0/5</span></div>
+          <div class="slot-grid bench-grid" id="bench-grid"></div>
+          <div class="bench-hint">点击球员即可加入替补 · 比赛第65分钟按位置对位换上</div>
+        </div>
+
+        <!-- 完成按钮 -->
+        <div id="draft-complete" class="hidden" style="margin-top:16px">
+          <button class="btn btn-gold" onclick="viewLineup()">✅ 查看阵容</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 阵容总览 ============ -->
+    <section id="screen-lineup" class="screen">
+      <div class="page-header">
+        <h1>👕 你的球队阵容</h1>
+        <p>11名首发 + 5名替补已就位，准备征战世界杯</p>
+      </div>
+
+      <div id="lineup-pitch" class="lineup-pitch"></div>
+      <div id="lineup-summary" class="lineup-summary"></div>
+      <div id="lineup-bench" class="lineup-bench"></div>
+
+      <div style="text-align:center;margin-top:16px">
+        <button id="start-tournament" class="btn btn-gold">🏆 开始世界杯征程！</button>
+      </div>
+    </section>
+
+    <!-- ============ 世界杯征程 ============ -->
+    <section id="screen-tournament" class="screen">
+      <div class="page-header">
+        <h1>🏆 世界杯征程</h1>
+        <p>小组赛 → 淘汰赛 → 冠军之路</p>
+      </div>
+
+      <div id="tournament-container"></div>
+    </section>
+
+    <!-- ============ 最终结果 ============ -->
+    <section id="screen-result" class="screen">
+      <div id="result-container"></div>
+    </section>
+
+  </div>
+
+  <!-- 加载脚本 (顺序重要) -->
+  <script src="js/data.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/draft.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
