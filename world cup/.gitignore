@@ -1,0 +1,7 @@
+/tmp/
+__pycache__/
+*.py[cod]
+
+# Downloadable source caches; the offline game uses js/rosters.js.
+/data/fifa-squads-2026.pdf
+/data/fc26-reference.csv.gz

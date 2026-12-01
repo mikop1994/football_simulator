@@ -1,0 +1,4358 @@
+[
+  {
+    "id": "MEX",
+    "name": "墨西哥",
+    "group": "A",
+    "flag": "🇲🇽",
+    "players": [
+      {
+        "id": "MEX_acevedo",
+        "name": "C·阿塞维多"
+      },
+      {
+        "id": "MEX_ochoa",
+        "name": "G·奥乔亚"
+      },
+      {
+        "id": "MEX_rangel",
+        "name": "R·兰赫尔"
+      },
+      {
+        "id": "MEX_alvarez",
+        "name": "E·阿尔瓦雷斯"
+      },
+      {
+        "id": "MEX_reyes",
+        "name": "I·雷耶斯"
+      },
+      {
+        "id": "MEX_gallardo",
+        "name": "J·加利亚多"
+      },
+      {
+        "id": "MEX_vasquez",
+        "name": "J·巴斯克斯"
+      },
+      {
+        "id": "MEX_sanchez",
+        "name": "J·桑切斯"
+      },
+      {
+        "id": "MEX_chavez",
+        "name": "M·查韦斯"
+      },
+      {
+        "id": "MEX_fidalgo",
+        "name": "A·菲达尔戈"
+      },
+      {
+        "id": "MEX_gutierrez",
+        "name": "B·古铁雷斯"
+      },
+      {
+        "id": "MEX_lira",
+        "name": "E·利拉"
+      },
+      {
+        "id": "MEX_mora",
+        "name": "G·莫拉"
+      },
+      {
+        "id": "MEX_romo",
+        "name": "L·罗莫"
+      },
+      {
+        "id": "MEX_vargas",
+        "name": "O·巴尔加斯"
+      },
+      {
+        "id": "MEX_pineda",
+        "name": "O·皮内达"
+      },
+      {
+        "id": "MEX_vega",
+        "name": "A·维加"
+      },
+      {
+        "id": "MEX_gonzalez",
+        "name": "A·冈萨雷斯"
+      },
+      {
+        "id": "MEX_huerta",
+        "name": "C·韦尔塔"
+      },
+      {
+        "id": "MEX_martinez",
+        "name": "G·马丁内斯"
+      },
+      {
+        "id": "MEX_quinones",
+        "name": "J·基尼奥内斯"
+      },
+      {
+        "id": "MEX_jimenez",
+        "name": "R·希门尼斯"
+      },
+      {
+        "id": "MEX_gimenez",
+        "name": "S·希门尼斯"
+      }
+    ]
+  },
+  {
+    "id": "RSA",
+    "name": "南非",
+    "group": "A",
+    "flag": "🇿🇦",
+    "players": [
+      {
+        "id": "RSA_williams",
+        "name": "R·威廉姆斯"
+      },
+      {
+        "id": "RSA_goss",
+        "name": "R·戈斯"
+      },
+      {
+        "id": "RSA_chaine",
+        "name": "S·沙伊内"
+      },
+      {
+        "id": "RSA_modiba",
+        "name": "A·莫迪巴"
+      },
+      {
+        "id": "RSA_mudau",
+        "name": "K·穆道"
+      },
+      {
+        "id": "RSA_sibisi",
+        "name": "N·西比西"
+      },
+      {
+        "id": "RSA_mbokazi",
+        "name": "M·姆博卡齐"
+      },
+      {
+        "id": "RSA_okon",
+        "name": "I·奥孔"
+      },
+      {
+        "id": "RSA_kabini",
+        "name": "S·卡比尼"
+      },
+      {
+        "id": "RSA_ndamane",
+        "name": "K·恩达马内"
+      },
+      {
+        "id": "RSA_mokoena",
+        "name": "T·莫科纳"
+      },
+      {
+        "id": "RSA_sithole",
+        "name": "S·西托莱"
+      },
+      {
+        "id": "RSA_mbatha",
+        "name": "T·姆巴塔"
+      },
+      {
+        "id": "RSA_adams",
+        "name": "J·亚当斯"
+      },
+      {
+        "id": "RSA_cross",
+        "name": "B·克罗斯"
+      },
+      {
+        "id": "RSA_zwane",
+        "name": "T·兹瓦内"
+      },
+      {
+        "id": "RSA_foster",
+        "name": "L·福斯特"
+      },
+      {
+        "id": "RSA_makgopa",
+        "name": "E·马克戈帕"
+      },
+      {
+        "id": "RSA_appollis",
+        "name": "O·阿波利斯"
+      },
+      {
+        "id": "RSA_rayners",
+        "name": "I·雷纳斯"
+      },
+      {
+        "id": "RSA_mofokeng",
+        "name": "R·莫佛肯"
+      },
+      {
+        "id": "RSA_maseko",
+        "name": "T·马塞科"
+      }
+    ]
+  },
+  {
+    "id": "KOR",
+    "name": "韩国",
+    "group": "A",
+    "flag": "🇰🇷",
+    "players": [
+      {
+        "id": "KOR_jo",
+        "name": "赵贤祐"
+      },
+      {
+        "id": "KOR_kimsg",
+        "name": "金承奎"
+      },
+      {
+        "id": "KOR_song",
+        "name": "宋范根"
+      },
+      {
+        "id": "KOR_kimmh",
+        "name": "金纹奂"
+      },
+      {
+        "id": "KOR_kmj",
+        "name": "金玟哉"
+      },
+      {
+        "id": "KOR_kimth",
+        "name": "金泰贤"
+      },
+      {
+        "id": "KOR_parkjs",
+        "name": "朴珍燮"
+      },
+      {
+        "id": "KOR_seol",
+        "name": "薛英佑"
+      },
+      {
+        "id": "KOR_castrop",
+        "name": "J·卡斯特罗普"
+      },
+      {
+        "id": "KOR_leeth",
+        "name": "李太锡"
+      },
+      {
+        "id": "KOR_lee",
+        "name": "李韩汎"
+      },
+      {
+        "id": "KOR_cho",
+        "name": "曹侑珉"
+      },
+      {
+        "id": "KOR_paik",
+        "name": "白昇浩"
+      },
+      {
+        "id": "KOR_bae",
+        "name": "裵俊镐"
+      },
+      {
+        "id": "KOR_yang",
+        "name": "梁铉浚"
+      },
+      {
+        "id": "KOR_eom",
+        "name": "严智星"
+      },
+      {
+        "id": "KOR_lki",
+        "name": "李刚仁"
+      },
+      {
+        "id": "KOR_ldg",
+        "name": "李东炅"
+      },
+      {
+        "id": "KOR_ljs",
+        "name": "李在城"
+      },
+      {
+        "id": "KOR_hib",
+        "name": "黄仁范"
+      },
+      {
+        "id": "KOR_hhc",
+        "name": "黄喜灿"
+      },
+      {
+        "id": "KOR_son",
+        "name": "孙兴慜"
+      },
+      {
+        "id": "KOR_oh",
+        "name": "吴贤揆"
+      },
+      {
+        "id": "KOR_cgs",
+        "name": "曹圭成"
+      }
+    ]
+  },
+  {
+    "id": "CZE",
+    "name": "捷克",
+    "group": "A",
+    "flag": "🇨🇿",
+    "players": [
+      {
+        "id": "CZE_hornicek",
+        "name": "L·霍尼切克"
+      },
+      {
+        "id": "CZE_kovar",
+        "name": "M·科瓦日"
+      },
+      {
+        "id": "CZE_stanek",
+        "name": "J·斯塔涅克"
+      },
+      {
+        "id": "CZE_coufal",
+        "name": "V·曹法尔"
+      },
+      {
+        "id": "CZE_doudera",
+        "name": "D·多乌杰拉"
+      },
+      {
+        "id": "CZE_holes",
+        "name": "T·霍莱什"
+      },
+      {
+        "id": "CZE_hranac",
+        "name": "R·赫拉纳奇"
+      },
+      {
+        "id": "CZE_chaloupek",
+        "name": "S·哈卢佩克"
+      },
+      {
+        "id": "CZE_jurasek",
+        "name": "D·尤拉塞克"
+      },
+      {
+        "id": "CZE_krejci",
+        "name": "L·克雷伊奇"
+      },
+      {
+        "id": "CZE_zeleny",
+        "name": "J·泽莱尼"
+      },
+      {
+        "id": "CZE_cerv",
+        "name": "L·切尔夫"
+      },
+      {
+        "id": "CZE_darida",
+        "name": "V·达里达"
+      },
+      {
+        "id": "CZE_provod",
+        "name": "L·普罗沃德"
+      },
+      {
+        "id": "CZE_sadilek",
+        "name": "M·萨迪莱克"
+      },
+      {
+        "id": "CZE_soucek",
+        "name": "T·绍切克"
+      },
+      {
+        "id": "CZE_sulc",
+        "name": "P·舒尔茨"
+      },
+      {
+        "id": "CZE_hlozek",
+        "name": "A·赫洛热克"
+      },
+      {
+        "id": "CZE_chory",
+        "name": "T·乔里"
+      },
+      {
+        "id": "CZE_chytil",
+        "name": "M·希季尔"
+      },
+      {
+        "id": "CZE_kuchta",
+        "name": "J·库赫塔"
+      },
+      {
+        "id": "CZE_schick",
+        "name": "P·希克"
+      }
+    ]
+  },
+  {
+    "id": "CAN",
+    "name": "加拿大",
+    "group": "B",
+    "flag": "🇨🇦",
+    "players": [
+      {
+        "id": "CAN_crepeau",
+        "name": "M·克雷波"
+      },
+      {
+        "id": "CAN_goodman",
+        "name": "O·古德曼"
+      },
+      {
+        "id": "CAN_stclair",
+        "name": "D·圣克莱尔"
+      },
+      {
+        "id": "CAN_bombito",
+        "name": "M·邦比托"
+      },
+      {
+        "id": "CAN_cornelius",
+        "name": "D·科尼利厄斯"
+      },
+      {
+        "id": "CAN_davies",
+        "name": "A·戴维斯"
+      },
+      {
+        "id": "CAN_johnston",
+        "name": "A·约翰斯顿"
+      },
+      {
+        "id": "CAN_jones",
+        "name": "A·琼斯"
+      },
+      {
+        "id": "CAN_laryea",
+        "name": "R·拉雷亚"
+      },
+      {
+        "id": "CAN_sigur",
+        "name": "N·西古尔"
+      },
+      {
+        "id": "CAN_ahmed",
+        "name": "A·艾哈迈德"
+      },
+      {
+        "id": "CAN_buchanan",
+        "name": "T·布坎南"
+      },
+      {
+        "id": "CAN_eustaquio",
+        "name": "S·尤斯塔基奥"
+      },
+      {
+        "id": "CAN_flores",
+        "name": "M·弗洛雷斯"
+      },
+      {
+        "id": "CAN_kone",
+        "name": "I·科内"
+      },
+      {
+        "id": "CAN_millar",
+        "name": "L·米拉尔"
+      },
+      {
+        "id": "CAN_shaffelburg",
+        "name": "J·沙弗尔伯格"
+      },
+      {
+        "id": "CAN_jdavid",
+        "name": "J·戴维"
+      },
+      {
+        "id": "CAN_pdavid",
+        "name": "P·戴维"
+      },
+      {
+        "id": "CAN_larin",
+        "name": "C·拉林"
+      },
+      {
+        "id": "CAN_oluwaseyi",
+        "name": "T·奥卢瓦塞伊"
+      }
+    ]
+  },
+  {
+    "id": "BIH",
+    "name": "波黑",
+    "group": "B",
+    "flag": "🇧🇦",
+    "players": [
+      {
+        "id": "BIH_vasilj",
+        "name": "N·瓦西利"
+      },
+      {
+        "id": "BIH_zlomislic",
+        "name": "M·兹洛米斯利奇"
+      },
+      {
+        "id": "BIH_hadzikic",
+        "name": "O·哈季基奇"
+      },
+      {
+        "id": "BIH_kolasinac",
+        "name": "S·科拉希纳茨"
+      },
+      {
+        "id": "BIH_dedic",
+        "name": "A·德迪奇"
+      },
+      {
+        "id": "BIH_mujakic",
+        "name": "N·穆亚基奇"
+      },
+      {
+        "id": "BIH_katic",
+        "name": "N·卡蒂奇"
+      },
+      {
+        "id": "BIH_muharemovic",
+        "name": "T·穆哈雷莫维奇"
+      },
+      {
+        "id": "BIH_radeljic",
+        "name": "S·拉代利奇"
+      },
+      {
+        "id": "BIH_hadzikadunic",
+        "name": "D·哈季卡杜尼奇"
+      },
+      {
+        "id": "BIH_celic",
+        "name": "N·切利奇"
+      },
+      {
+        "id": "BIH_sunjic",
+        "name": "I·舒尼奇"
+      },
+      {
+        "id": "BIH_basic",
+        "name": "I·巴西奇"
+      },
+      {
+        "id": "BIH_burnic",
+        "name": "D·布尔尼奇"
+      },
+      {
+        "id": "BIH_tahirovic",
+        "name": "B·塔希罗维奇"
+      },
+      {
+        "id": "BIH_gigovic",
+        "name": "A·吉戈维奇"
+      },
+      {
+        "id": "BIH_bajraktarevic",
+        "name": "E·巴伊拉克塔雷维奇"
+      },
+      {
+        "id": "BIH_demirovic",
+        "name": "E·德米罗维奇"
+      },
+      {
+        "id": "BIH_lukic",
+        "name": "J·卢基奇"
+      },
+      {
+        "id": "BIH_bazdar",
+        "name": "S·巴兹达尔"
+      },
+      {
+        "id": "BIH_tabakovic",
+        "name": "H·塔巴科维奇"
+      },
+      {
+        "id": "BIH_dzeko",
+        "name": "E·哲科"
+      }
+    ]
+  },
+  {
+    "id": "QAT",
+    "name": "卡塔尔",
+    "group": "B",
+    "flag": "🇶🇦",
+    "players": [
+      {
+        "id": "QAT_barsham",
+        "name": "M·巴尔沙姆"
+      },
+      {
+        "id": "QAT_zakaria",
+        "name": "S·扎卡里亚"
+      },
+      {
+        "id": "QAT_abunada",
+        "name": "M·阿布纳达"
+      },
+      {
+        "id": "QAT_hussein",
+        "name": "H·侯赛因"
+      },
+      {
+        "id": "QAT_khoukhi",
+        "name": "B·霍希"
+      },
+      {
+        "id": "QAT_miguel",
+        "name": "佩德罗·米格尔"
+      },
+      {
+        "id": "QAT_mendes",
+        "name": "卢卡斯·门德斯"
+      },
+      {
+        "id": "QAT_brake",
+        "name": "S·阿尔-布雷克"
+      },
+      {
+        "id": "QAT_laaye",
+        "name": "I·拉耶"
+      },
+      {
+        "id": "QAT_alawi",
+        "name": "A·阿拉维"
+      },
+      {
+        "id": "QAT_boudiaf",
+        "name": "K·布迪亚夫"
+      },
+      {
+        "id": "QAT_hatem",
+        "name": "A·哈特姆"
+      },
+      {
+        "id": "QAT_madibo",
+        "name": "A·马迪博"
+      },
+      {
+        "id": "QAT_fathi",
+        "name": "A·法蒂"
+      },
+      {
+        "id": "QAT_jaber",
+        "name": "J·贾比尔"
+      },
+      {
+        "id": "QAT_afif",
+        "name": "阿克拉姆·阿菲夫"
+      },
+      {
+        "id": "QAT_ali",
+        "name": "阿尔莫埃兹·阿里"
+      },
+      {
+        "id": "QAT_muntari",
+        "name": "M·蒙塔里"
+      },
+      {
+        "id": "QAT_edmilson",
+        "name": "埃德米尔森"
+      },
+      {
+        "id": "QAT_abdulrazzaq",
+        "name": "Y·阿卜杜勒拉扎克"
+      },
+      {
+        "id": "QAT_haydos",
+        "name": "H·阿尔-海多斯"
+      },
+      {
+        "id": "QAT_alaa",
+        "name": "A·阿拉"
+      }
+    ]
+  },
+  {
+    "id": "SUI",
+    "name": "瑞士",
+    "group": "B",
+    "flag": "🇨🇭",
+    "players": [
+      {
+        "id": "SUI_kobel",
+        "name": "G·科贝尔"
+      },
+      {
+        "id": "SUI_mvogo",
+        "name": "Y·姆沃戈"
+      },
+      {
+        "id": "SUI_keller",
+        "name": "M·凯勒"
+      },
+      {
+        "id": "SUI_akanji",
+        "name": "M·阿坎吉"
+      },
+      {
+        "id": "SUI_amenda",
+        "name": "A·阿门达"
+      },
+      {
+        "id": "SUI_comert",
+        "name": "E·科默特"
+      },
+      {
+        "id": "SUI_elvedi",
+        "name": "N·埃尔维迪"
+      },
+      {
+        "id": "SUI_jaquez",
+        "name": "L·雅克"
+      },
+      {
+        "id": "SUI_rodriguez",
+        "name": "R·罗德里格斯"
+      },
+      {
+        "id": "SUI_widmer",
+        "name": "S·维德默"
+      },
+      {
+        "id": "SUI_aebischer",
+        "name": "M·埃比舍尔"
+      },
+      {
+        "id": "SUI_freuler",
+        "name": "R·弗罗伊勒"
+      },
+      {
+        "id": "SUI_xhaka",
+        "name": "G·扎卡"
+      },
+      {
+        "id": "SUI_zakaria",
+        "name": "D·扎卡里亚"
+      },
+      {
+        "id": "SUI_sow",
+        "name": "D·索乌"
+      },
+      {
+        "id": "SUI_jashari",
+        "name": "A·贾沙里"
+      },
+      {
+        "id": "SUI_rieder",
+        "name": "F·里德尔"
+      },
+      {
+        "id": "SUI_vargas",
+        "name": "R·巴尔加斯"
+      },
+      {
+        "id": "SUI_amdouni",
+        "name": "Z·阿姆杜尼"
+      },
+      {
+        "id": "SUI_embolo",
+        "name": "B·恩博洛"
+      },
+      {
+        "id": "SUI_itten",
+        "name": "C·伊滕"
+      },
+      {
+        "id": "SUI_ndoye",
+        "name": "D·恩多耶"
+      },
+      {
+        "id": "SUI_okaford",
+        "name": "N·奥卡福尔"
+      }
+    ]
+  },
+  {
+    "id": "BRA",
+    "name": "巴西",
+    "group": "C",
+    "flag": "🇧🇷",
+    "players": [
+      {
+        "id": "BRA_alisson",
+        "name": "阿利松"
+      },
+      {
+        "id": "BRA_ederson",
+        "name": "埃德森"
+      },
+      {
+        "id": "BRA_weverton",
+        "name": "韦弗顿"
+      },
+      {
+        "id": "BRA_marquinhos",
+        "name": "马尔基尼奥斯"
+      },
+      {
+        "id": "BRA_gabriel",
+        "name": "加布里埃尔"
+      },
+      {
+        "id": "BRA_bremer",
+        "name": "布雷默"
+      },
+      {
+        "id": "BRA_ibanez",
+        "name": "伊巴涅斯"
+      },
+      {
+        "id": "BRA_danilo",
+        "name": "达尼洛"
+      },
+      {
+        "id": "BRA_alexsandro",
+        "name": "亚历克斯·桑德罗"
+      },
+      {
+        "id": "BRA_douglass",
+        "name": "道格拉斯·桑托斯"
+      },
+      {
+        "id": "BRA_casemiro",
+        "name": "卡塞米罗"
+      },
+      {
+        "id": "BRA_bguimaraes",
+        "name": "布鲁诺·吉马良斯"
+      },
+      {
+        "id": "BRA_fabinho",
+        "name": "法比尼奥"
+      },
+      {
+        "id": "BRA_paqueta",
+        "name": "卢卡斯·帕奎塔"
+      },
+      {
+        "id": "BRA_edersona",
+        "name": "埃德森（亚特兰大）"
+      },
+      {
+        "id": "BRA_vinicius",
+        "name": "维尼修斯"
+      },
+      {
+        "id": "BRA_raphinha",
+        "name": "拉菲尼亚"
+      },
+      {
+        "id": "BRA_cunha",
+        "name": "马特乌斯·库尼亚"
+      },
+      {
+        "id": "BRA_luizhenrique",
+        "name": "路易斯·恩里克"
+      },
+      {
+        "id": "BRA_endrick",
+        "name": "恩德里克"
+      },
+      {
+        "id": "BRA_martinelli",
+        "name": "马蒂内利"
+      },
+      {
+        "id": "BRA_neymar",
+        "name": "内马尔"
+      },
+      {
+        "id": "BRA_igor",
+        "name": "伊戈尔·蒂亚戈"
+      },
+      {
+        "id": "BRA_rayan",
+        "name": "拉扬"
+      }
+    ]
+  },
+  {
+    "id": "MAR",
+    "name": "摩洛哥",
+    "group": "C",
+    "flag": "🇲🇦",
+    "players": [
+      {
+        "id": "MAR_bounou",
+        "name": "Y·布努"
+      },
+      {
+        "id": "MAR_mohamedi",
+        "name": "M·穆罕默迪"
+      },
+      {
+        "id": "MAR_tagnaouti",
+        "name": "A·塔格纳乌蒂"
+      },
+      {
+        "id": "MAR_mazraoui",
+        "name": "N·马兹拉维"
+      },
+      {
+        "id": "MAR_salaheddine",
+        "name": "A·萨拉赫-埃丁"
+      },
+      {
+        "id": "MAR_belammari",
+        "name": "Y·贝拉马里"
+      },
+      {
+        "id": "MAR_aguerd",
+        "name": "N·阿盖尔德"
+      },
+      {
+        "id": "MAR_riad",
+        "name": "C·里亚德"
+      },
+      {
+        "id": "MAR_diop",
+        "name": "I·迪奥普"
+      },
+      {
+        "id": "MAR_hakimi",
+        "name": "A·哈基米"
+      },
+      {
+        "id": "MAR_elouahdi",
+        "name": "Z·埃尔瓦赫迪"
+      },
+      {
+        "id": "MAR_amrabat",
+        "name": "S·阿姆拉巴特"
+      },
+      {
+        "id": "MAR_ounahi",
+        "name": "A·奥纳希"
+      },
+      {
+        "id": "MAR_elkhanouss",
+        "name": "B·埃尔哈努斯"
+      },
+      {
+        "id": "MAR_saibari",
+        "name": "I·赛巴里"
+      },
+      {
+        "id": "MAR_bouaddi",
+        "name": "A·布阿迪"
+      },
+      {
+        "id": "MAR_diaz",
+        "name": "布拉希姆·迪亚斯"
+      },
+      {
+        "id": "MAR_ezzalzouli",
+        "name": "A·埃扎尔佐利"
+      },
+      {
+        "id": "MAR_talbi",
+        "name": "C·塔尔比"
+      },
+      {
+        "id": "MAR_rahimi",
+        "name": "S·拉希米"
+      },
+      {
+        "id": "MAR_elkaabi",
+        "name": "A·埃尔卡比"
+      },
+      {
+        "id": "MAR_gessime",
+        "name": "Y·杰西梅"
+      }
+    ]
+  },
+  {
+    "id": "HAI",
+    "name": "海地",
+    "group": "C",
+    "flag": "🇭🇹",
+    "players": [
+      {
+        "id": "HAI_placide",
+        "name": "J·普拉西德"
+      },
+      {
+        "id": "HAI_pierre",
+        "name": "A·皮埃尔"
+      },
+      {
+        "id": "HAI_duverger",
+        "name": "J·杜韦格尔"
+      },
+      {
+        "id": "HAI_arcus",
+        "name": "C·阿尔库斯"
+      },
+      {
+        "id": "HAI_lacroix",
+        "name": "D·拉克鲁瓦"
+      },
+      {
+        "id": "HAI_experience",
+        "name": "M·埃克斯佩里昂斯"
+      },
+      {
+        "id": "HAI_duverne",
+        "name": "J·杜韦尔纳"
+      },
+      {
+        "id": "HAI_delcroix",
+        "name": "H·德尔克鲁瓦"
+      },
+      {
+        "id": "HAI_ade",
+        "name": "R·阿代"
+      },
+      {
+        "id": "HAI_pierrot",
+        "name": "L·皮埃罗"
+      },
+      {
+        "id": "HAI_sainthe",
+        "name": "C·圣特"
+      },
+      {
+        "id": "HAI_bellegarde",
+        "name": "J·贝勒加德"
+      },
+      {
+        "id": "HAI_simon",
+        "name": "D·西蒙"
+      },
+      {
+        "id": "HAI_nazon",
+        "name": "D·纳宗"
+      },
+      {
+        "id": "HAI_pierrotf",
+        "name": "F·皮埃罗"
+      },
+      {
+        "id": "HAI_isidor",
+        "name": "W·伊西多尔"
+      },
+      {
+        "id": "HAI_casimir",
+        "name": "J·卡西米尔"
+      },
+      {
+        "id": "HAI_etienne",
+        "name": "D·艾蒂安"
+      },
+      {
+        "id": "HAI_providence",
+        "name": "R·普罗维登斯"
+      }
+    ]
+  },
+  {
+    "id": "SCO",
+    "name": "苏格兰",
+    "group": "C",
+    "flag": "SCO",
+    "players": [
+      {
+        "id": "SCO_gordon",
+        "name": "C·戈登"
+      },
+      {
+        "id": "SCO_gunn",
+        "name": "A·冈恩"
+      },
+      {
+        "id": "SCO_kelly",
+        "name": "L·凯利"
+      },
+      {
+        "id": "SCO_hanley",
+        "name": "G·汉利"
+      },
+      {
+        "id": "SCO_hendry",
+        "name": "J·亨德利"
+      },
+      {
+        "id": "SCO_hickey",
+        "name": "A·希基"
+      },
+      {
+        "id": "SCO_mckenna",
+        "name": "S·麦肯纳"
+      },
+      {
+        "id": "SCO_patterson",
+        "name": "N·帕特森"
+      },
+      {
+        "id": "SCO_robertson",
+        "name": "A·罗伯逊"
+      },
+      {
+        "id": "SCO_souttar",
+        "name": "J·苏塔尔"
+      },
+      {
+        "id": "SCO_tierney",
+        "name": "K·蒂尔尼"
+      },
+      {
+        "id": "SCO_christie",
+        "name": "R·克里斯蒂"
+      },
+      {
+        "id": "SCO_ferguson",
+        "name": "L·弗格森"
+      },
+      {
+        "id": "SCO_mcginn",
+        "name": "J·麦金"
+      },
+      {
+        "id": "SCO_mclean",
+        "name": "K·麦克莱恩"
+      },
+      {
+        "id": "SCO_mctominay",
+        "name": "S·麦克托米奈"
+      },
+      {
+        "id": "SCO_adams",
+        "name": "C·亚当斯"
+      },
+      {
+        "id": "SCO_dykes",
+        "name": "L·戴克斯"
+      },
+      {
+        "id": "SCO_shankland",
+        "name": "L·香克兰"
+      },
+      {
+        "id": "SCO_stewart",
+        "name": "R·斯图尔特"
+      },
+      {
+        "id": "SCO_fletcher",
+        "name": "T·弗莱彻"
+      },
+      {
+        "id": "SCO_hirst",
+        "name": "G·赫斯特"
+      }
+    ]
+  },
+  {
+    "id": "USA",
+    "name": "美国",
+    "group": "D",
+    "flag": "🇺🇸",
+    "players": [
+      {
+        "id": "USA_turner",
+        "name": "M·特纳"
+      },
+      {
+        "id": "USA_brady",
+        "name": "C·布雷迪"
+      },
+      {
+        "id": "USA_freese",
+        "name": "M·弗里兹"
+      },
+      {
+        "id": "USA_dest",
+        "name": "S·德斯特"
+      },
+      {
+        "id": "USA_rees",
+        "name": "T·里姆"
+      },
+      {
+        "id": "USA_richards",
+        "name": "C·理查兹"
+      },
+      {
+        "id": "USA_robinson",
+        "name": "A·罗宾逊"
+      },
+      {
+        "id": "USA_scally",
+        "name": "J·斯卡利"
+      },
+      {
+        "id": "USA_trusty",
+        "name": "A·特拉斯蒂"
+      },
+      {
+        "id": "USA_mckenzie",
+        "name": "M·麦肯齐"
+      },
+      {
+        "id": "USA_adams",
+        "name": "T·亚当斯"
+      },
+      {
+        "id": "USA_mckennie",
+        "name": "W·麦肯尼"
+      },
+      {
+        "id": "USA_reyna",
+        "name": "G·雷纳"
+      },
+      {
+        "id": "USA_tillman",
+        "name": "M·蒂尔曼"
+      },
+      {
+        "id": "USA_roldan",
+        "name": "C·罗尔丹"
+      },
+      {
+        "id": "USA_pulisic",
+        "name": "C·普利西奇"
+      },
+      {
+        "id": "USA_balogun",
+        "name": "F·巴洛贡"
+      },
+      {
+        "id": "USA_pepi",
+        "name": "R·佩皮"
+      },
+      {
+        "id": "USA_weah",
+        "name": "T·维阿"
+      },
+      {
+        "id": "USA_aaronson",
+        "name": "B·阿伦森"
+      },
+      {
+        "id": "USA_wright",
+        "name": "H·赖特"
+      },
+      {
+        "id": "USA_zendejas",
+        "name": "A·曾德哈斯"
+      }
+    ]
+  },
+  {
+    "id": "PAR",
+    "name": "巴拉圭",
+    "group": "D",
+    "flag": "🇵🇾",
+    "players": [
+      {
+        "id": "PAR_fernandez",
+        "name": "R·费尔南德斯"
+      },
+      {
+        "id": "PAR_gill",
+        "name": "O·吉尔"
+      },
+      {
+        "id": "PAR_olveira",
+        "name": "G·奥尔韦拉"
+      },
+      {
+        "id": "PAR_alderete",
+        "name": "O·阿尔德雷特"
+      },
+      {
+        "id": "PAR_alonso",
+        "name": "J·阿隆索"
+      },
+      {
+        "id": "PAR_balbuena",
+        "name": "F·巴尔武埃纳"
+      },
+      {
+        "id": "PAR_caceres",
+        "name": "J·卡塞雷斯"
+      },
+      {
+        "id": "PAR_gomez",
+        "name": "G·戈麦斯"
+      },
+      {
+        "id": "PAR_velazquez",
+        "name": "G·贝拉斯克斯"
+      },
+      {
+        "id": "PAR_bobadilla",
+        "name": "D·博瓦迪利亚"
+      },
+      {
+        "id": "PAR_cubas",
+        "name": "A·库瓦斯"
+      },
+      {
+        "id": "PAR_gomez",
+        "name": "D·戈麦斯"
+      },
+      {
+        "id": "PAR_enciso",
+        "name": "J·恩西索"
+      },
+      {
+        "id": "PAR_romero",
+        "name": "A·罗梅罗"
+      },
+      {
+        "id": "PAR_almiron",
+        "name": "M·阿尔米隆"
+      },
+      {
+        "id": "PAR_sanabria",
+        "name": "A·萨纳夫里亚"
+      },
+      {
+        "id": "PAR_sosa",
+        "name": "R·索萨"
+      },
+      {
+        "id": "PAR_arce",
+        "name": "A·阿尔塞"
+      },
+      {
+        "id": "PAR_avalos",
+        "name": "G·阿瓦洛斯"
+      },
+      {
+        "id": "PAR_pitta",
+        "name": "I·皮塔"
+      }
+    ]
+  },
+  {
+    "id": "AUS",
+    "name": "澳大利亚",
+    "group": "D",
+    "flag": "🇦🇺",
+    "players": [
+      {
+        "id": "AUS_ryan",
+        "name": "M·瑞安"
+      },
+      {
+        "id": "AUS_izzo",
+        "name": "P·伊佐"
+      },
+      {
+        "id": "AUS_beach",
+        "name": "P·比奇"
+      },
+      {
+        "id": "AUS_behich",
+        "name": "A·贝希奇"
+      },
+      {
+        "id": "AUS_bos",
+        "name": "J·博斯"
+      },
+      {
+        "id": "AUS_burgess",
+        "name": "C·伯吉斯"
+      },
+      {
+        "id": "AUS_circati",
+        "name": "A·奇尔卡蒂"
+      },
+      {
+        "id": "AUS_souttar",
+        "name": "H·苏塔"
+      },
+      {
+        "id": "AUS_degenek",
+        "name": "M·德格内克"
+      },
+      {
+        "id": "AUS_devlin",
+        "name": "C·德夫林"
+      },
+      {
+        "id": "AUS_irvine",
+        "name": "J·欧文"
+      },
+      {
+        "id": "AUS_metcalfe",
+        "name": "C·梅特卡夫"
+      },
+      {
+        "id": "AUS_oneill",
+        "name": "A·奥尼尔"
+      },
+      {
+        "id": "AUS_hrustic",
+        "name": "A·赫鲁斯蒂奇"
+      },
+      {
+        "id": "AUS_leckie",
+        "name": "M·莱基"
+      },
+      {
+        "id": "AUS_mabil",
+        "name": "A·马比尔"
+      },
+      {
+        "id": "AUS_irankunda",
+        "name": "N·伊兰昆达"
+      },
+      {
+        "id": "AUS_toure",
+        "name": "M·图雷"
+      },
+      {
+        "id": "AUS_velupillay",
+        "name": "N·韦卢皮莱"
+      },
+      {
+        "id": "AUS_yengi",
+        "name": "T·延吉"
+      }
+    ]
+  },
+  {
+    "id": "TUR",
+    "name": "土耳其",
+    "group": "D",
+    "flag": "🇹🇷",
+    "players": [
+      {
+        "id": "TUR_bayindir",
+        "name": "A·巴因德尔"
+      },
+      {
+        "id": "TUR_gunok",
+        "name": "M·古诺克"
+      },
+      {
+        "id": "TUR_cakir",
+        "name": "U·恰基尔"
+      },
+      {
+        "id": "TUR_bardakci",
+        "name": "A·巴尔达克奇"
+      },
+      {
+        "id": "TUR_demiral",
+        "name": "M·德米拉尔"
+      },
+      {
+        "id": "TUR_kadioglu",
+        "name": "F·卡迪奥卢"
+      },
+      {
+        "id": "TUR_muldur",
+        "name": "M·米迪尔"
+      },
+      {
+        "id": "TUR_kabak",
+        "name": "O·卡巴克"
+      },
+      {
+        "id": "TUR_soyunuc",
+        "name": "C·瑟云聚"
+      },
+      {
+        "id": "TUR_celik",
+        "name": "Z·切利克"
+      },
+      {
+        "id": "TUR_calhanoglu",
+        "name": "H·恰尔汗奥卢"
+      },
+      {
+        "id": "TUR_yuksek",
+        "name": "I·于克塞克"
+      },
+      {
+        "id": "TUR_ozcan",
+        "name": "S·厄兹詹"
+      },
+      {
+        "id": "TUR_kokcu",
+        "name": "O·柯克曲"
+      },
+      {
+        "id": "TUR_guler",
+        "name": "A·居莱尔"
+      },
+      {
+        "id": "TUR_yildiz",
+        "name": "K·伊尔迪兹"
+      },
+      {
+        "id": "TUR_akturkoglu",
+        "name": "K·阿克蒂尔科奥卢"
+      },
+      {
+        "id": "TUR_yilmaz",
+        "name": "B·伊尔马兹"
+      },
+      {
+        "id": "TUR_kahveci",
+        "name": "I·卡赫韦奇"
+      },
+      {
+        "id": "TUR_gul",
+        "name": "D·居尔"
+      },
+      {
+        "id": "TUR_aydin",
+        "name": "O·艾丁"
+      }
+    ]
+  },
+  {
+    "id": "GER",
+    "name": "德国",
+    "group": "E",
+    "flag": "🇩🇪",
+    "players": [
+      {
+        "id": "GER_baumann",
+        "name": "O·鲍曼"
+      },
+      {
+        "id": "GER_neuer",
+        "name": "M·诺伊尔"
+      },
+      {
+        "id": "GER_nubel",
+        "name": "A·努贝尔"
+      },
+      {
+        "id": "GER_anton",
+        "name": "W·安东"
+      },
+      {
+        "id": "GER_raum",
+        "name": "D·劳姆"
+      },
+      {
+        "id": "GER_rudiger",
+        "name": "A·吕迪格"
+      },
+      {
+        "id": "GER_schlotterbeck",
+        "name": "N·施洛特贝克"
+      },
+      {
+        "id": "GER_tah",
+        "name": "J·塔"
+      },
+      {
+        "id": "GER_thiaw",
+        "name": "M·蒂奥"
+      },
+      {
+        "id": "GER_kimmich",
+        "name": "J·基米希"
+      },
+      {
+        "id": "GER_goretzka",
+        "name": "L·戈雷茨卡"
+      },
+      {
+        "id": "GER_wirtz",
+        "name": "F·维尔茨"
+      },
+      {
+        "id": "GER_musiala",
+        "name": "J·穆西亚拉"
+      },
+      {
+        "id": "GER_pavlovic",
+        "name": "A·帕夫洛维奇"
+      },
+      {
+        "id": "GER_stiller",
+        "name": "A·施蒂勒"
+      },
+      {
+        "id": "GER_sane",
+        "name": "L·萨内"
+      },
+      {
+        "id": "GER_havertz",
+        "name": "K·哈弗茨"
+      },
+      {
+        "id": "GER_undav",
+        "name": "D·翁达夫"
+      },
+      {
+        "id": "GER_beier",
+        "name": "M·拜尔"
+      },
+      {
+        "id": "GER_lewe",
+        "name": "J·莱韦林"
+      },
+      {
+        "id": "GER_woltemade",
+        "name": "N·沃尔特马德"
+      },
+      {
+        "id": "GER_karl",
+        "name": "L·卡尔"
+      }
+    ]
+  },
+  {
+    "id": "CUR",
+    "name": "库拉索",
+    "group": "E",
+    "flag": "🇨🇼",
+    "players": [
+      {
+        "id": "CUR_room",
+        "name": "E·罗姆"
+      },
+      {
+        "id": "CUR_bodak",
+        "name": "T·博达克"
+      },
+      {
+        "id": "CUR_doornbusch",
+        "name": "T·多恩布施"
+      },
+      {
+        "id": "CUR_bazoer",
+        "name": "R·巴佐尔"
+      },
+      {
+        "id": "CUR_brenet",
+        "name": "J·布雷内特"
+      },
+      {
+        "id": "CUR_gae",
+        "name": "J·加里"
+      },
+      {
+        "id": "CUR_sambo",
+        "name": "S·桑博"
+      },
+      {
+        "id": "CUR_floranus",
+        "name": "S·弗洛拉努斯"
+      },
+      {
+        "id": "CUR_obispo",
+        "name": "A·奥比斯波"
+      },
+      {
+        "id": "CUR_bacuna",
+        "name": "J·巴库纳"
+      },
+      {
+        "id": "CUR_bacunal",
+        "name": "L·巴库纳"
+      },
+      {
+        "id": "CUR_roemeratoe",
+        "name": "G·罗梅拉托"
+      },
+      {
+        "id": "CUR_noslin",
+        "name": "T·诺斯林"
+      },
+      {
+        "id": "CUR_chong",
+        "name": "T·钟"
+      },
+      {
+        "id": "CUR_gorre",
+        "name": "K·戈雷"
+      },
+      {
+        "id": "CUR_hansen",
+        "name": "S·汉森"
+      },
+      {
+        "id": "CUR_kastaneer",
+        "name": "G·卡斯塔尼尔"
+      },
+      {
+        "id": "CUR_janga",
+        "name": "J·扬加"
+      },
+      {
+        "id": "CUR_locadia",
+        "name": "J·洛卡迪亚"
+      },
+      {
+        "id": "CUR_margaritha",
+        "name": "J·马尔加里塔"
+      }
+    ]
+  },
+  {
+    "id": "CIV",
+    "name": "科特迪瓦",
+    "group": "E",
+    "flag": "🇨🇮",
+    "players": [
+      {
+        "id": "CIV_fofana",
+        "name": "Y·福法纳"
+      },
+      {
+        "id": "CIV_kone",
+        "name": "M·科内"
+      },
+      {
+        "id": "CIV_lafont",
+        "name": "A·拉丰"
+      },
+      {
+        "id": "CIV_agbadou",
+        "name": "E·阿格巴杜"
+      },
+      {
+        "id": "CIV_diomande",
+        "name": "O·迪奥曼德"
+      },
+      {
+        "id": "CIV_doue",
+        "name": "G·杜埃"
+      },
+      {
+        "id": "CIV_kossounou",
+        "name": "O·科苏努"
+      },
+      {
+        "id": "CIV_ndicka",
+        "name": "E·恩迪卡"
+      },
+      {
+        "id": "CIV_singo",
+        "name": "W·辛戈"
+      },
+      {
+        "id": "CIV_kessie",
+        "name": "F·凯西"
+      },
+      {
+        "id": "CIV_sangare",
+        "name": "I·桑加雷"
+      },
+      {
+        "id": "CIV_fofana",
+        "name": "S·福法纳"
+      },
+      {
+        "id": "CIV_seri",
+        "name": "J·塞里"
+      },
+      {
+        "id": "CIV_adringra",
+        "name": "S·阿丁格拉"
+      },
+      {
+        "id": "CIV_diallo",
+        "name": "阿马德·迪亚洛"
+      },
+      {
+        "id": "CIV_pepe",
+        "name": "N·佩佩"
+      },
+      {
+        "id": "CIV_diakite",
+        "name": "O·迪亚基特"
+      },
+      {
+        "id": "CIV_guessand",
+        "name": "E·盖桑"
+      },
+      {
+        "id": "CIV_toure",
+        "name": "B·图雷"
+      },
+      {
+        "id": "CIV_wahi",
+        "name": "E·瓦希"
+      },
+      {
+        "id": "CIV_bonny",
+        "name": "A·邦尼"
+      }
+    ]
+  },
+  {
+    "id": "ECU",
+    "name": "厄瓜多尔",
+    "group": "E",
+    "flag": "🇪🇨",
+    "players": [
+      {
+        "id": "ECU_galindez",
+        "name": "H·加林德斯"
+      },
+      {
+        "id": "ECU_ramirez",
+        "name": "M·拉米雷斯"
+      },
+      {
+        "id": "ECU_valle",
+        "name": "G·巴列"
+      },
+      {
+        "id": "ECU_hincapie",
+        "name": "P·因卡皮耶"
+      },
+      {
+        "id": "ECU_pacho",
+        "name": "W·帕乔"
+      },
+      {
+        "id": "ECU_estupinan",
+        "name": "P·埃斯图皮南"
+      },
+      {
+        "id": "ECU_torres",
+        "name": "F·托雷斯"
+      },
+      {
+        "id": "ECU_ordonez",
+        "name": "J·奥多涅斯"
+      },
+      {
+        "id": "ECU_preciado",
+        "name": "A·普雷西亚多"
+      },
+      {
+        "id": "ECU_caicedo",
+        "name": "M·凯塞多"
+      },
+      {
+        "id": "ECU_franco",
+        "name": "A·弗朗科"
+      },
+      {
+        "id": "ECU_paez",
+        "name": "K·派斯"
+      },
+      {
+        "id": "ECU_vite",
+        "name": "P·维特"
+      },
+      {
+        "id": "ECU_medina",
+        "name": "Y·梅迪纳"
+      },
+      {
+        "id": "ECU_valencia",
+        "name": "E·瓦伦西亚"
+      },
+      {
+        "id": "ECU_rodriguez",
+        "name": "K·罗德里格斯"
+      },
+      {
+        "id": "ECU_caicedoj",
+        "name": "J·凯塞多"
+      },
+      {
+        "id": "ECU_angulo",
+        "name": "N·安古洛"
+      },
+      {
+        "id": "ECU_arevalo",
+        "name": "J·阿雷瓦洛"
+      },
+      {
+        "id": "ECU_valenciaa",
+        "name": "A·瓦伦西亚"
+      }
+    ]
+  },
+  {
+    "id": "NED",
+    "name": "荷兰",
+    "group": "F",
+    "flag": "🇳🇱",
+    "players": [
+      {
+        "id": "NED_verbruggen",
+        "name": "B·费布鲁亨"
+      },
+      {
+        "id": "NED_flekken",
+        "name": "M·弗莱肯"
+      },
+      {
+        "id": "NED_roefs",
+        "name": "R·鲁夫斯"
+      },
+      {
+        "id": "NED_vandijk",
+        "name": "V·范迪克"
+      },
+      {
+        "id": "NED_vanhecke",
+        "name": "J·范赫克"
+      },
+      {
+        "id": "NED_ake",
+        "name": "N·阿克"
+      },
+      {
+        "id": "NED_vandeven",
+        "name": "M·范德文"
+      },
+      {
+        "id": "NED_dumfries",
+        "name": "D·邓弗里斯"
+      },
+      {
+        "id": "NED_hato",
+        "name": "J·哈托"
+      },
+      {
+        "id": "NED_timber",
+        "name": "J·廷贝尔"
+      },
+      {
+        "id": "NED_fdjong",
+        "name": "F·德容"
+      },
+      {
+        "id": "NED_reijnders",
+        "name": "T·赖因德斯"
+      },
+      {
+        "id": "NED_koopmeiners",
+        "name": "T·库普梅纳斯"
+      },
+      {
+        "id": "NED_gravenberch",
+        "name": "R·赫拉芬贝赫"
+      },
+      {
+        "id": "NED_deroon",
+        "name": "M·德容恩"
+      },
+      {
+        "id": "NED_gakpo",
+        "name": "C·加克波"
+      },
+      {
+        "id": "NED_malen",
+        "name": "D·马伦"
+      },
+      {
+        "id": "NED_depay",
+        "name": "M·德佩"
+      },
+      {
+        "id": "NED_weghorst",
+        "name": "W·韦格霍斯特"
+      },
+      {
+        "id": "NED_brobbey",
+        "name": "B·布罗比"
+      },
+      {
+        "id": "NED_lang",
+        "name": "N·朗"
+      },
+      {
+        "id": "NED_summerville",
+        "name": "C·萨默维尔"
+      }
+    ]
+  },
+  {
+    "id": "JPN",
+    "name": "日本",
+    "group": "F",
+    "flag": "🇯🇵",
+    "players": [
+      {
+        "id": "JPN_hayakawa",
+        "name": "早川友基"
+      },
+      {
+        "id": "JPN_osako",
+        "name": "大迫敬介"
+      },
+      {
+        "id": "JPN_suzukiz",
+        "name": "铃木彩艳"
+      },
+      {
+        "id": "JPN_nagatomo",
+        "name": "长友佑都"
+      },
+      {
+        "id": "JPN_taniguchi",
+        "name": "谷口彰悟"
+      },
+      {
+        "id": "JPN_itakura",
+        "name": "板仓滉"
+      },
+      {
+        "id": "JPN_tomiyasu",
+        "name": "富安健洋"
+      },
+      {
+        "id": "JPN_ito",
+        "name": "伊藤洋辉"
+      },
+      {
+        "id": "JPN_watanabe",
+        "name": "渡边刚"
+      },
+      {
+        "id": "JPN_sugawara",
+        "name": "菅原由势"
+      },
+      {
+        "id": "JPN_endo",
+        "name": "远藤航"
+      },
+      {
+        "id": "JPN_kamada",
+        "name": "镰田大地"
+      },
+      {
+        "id": "JPN_doan",
+        "name": "堂安律"
+      },
+      {
+        "id": "JPN_kubo",
+        "name": "久保建英"
+      },
+      {
+        "id": "JPN_tanaka",
+        "name": "田中碧"
+      },
+      {
+        "id": "JPN_itoj",
+        "name": "伊东纯也"
+      },
+      {
+        "id": "JPN_minamino",
+        "name": "南野拓实"
+      },
+      {
+        "id": "JPN_ueda",
+        "name": "上田绮世"
+      },
+      {
+        "id": "JPN_nakamura",
+        "name": "中村敬斗"
+      },
+      {
+        "id": "JPN_suzukiy",
+        "name": "铃木优磨"
+      },
+      {
+        "id": "JPN_maeda",
+        "name": "前田大然"
+      },
+      {
+        "id": "JPN_ogawa",
+        "name": "小川航基"
+      }
+    ]
+  },
+  {
+    "id": "SWE",
+    "name": "瑞典",
+    "group": "F",
+    "flag": "🇸🇪",
+    "players": [
+      {
+        "id": "SWE_johansson",
+        "name": "V·约翰松"
+      },
+      {
+        "id": "SWE_nordfeldt",
+        "name": "K·努德费尔特"
+      },
+      {
+        "id": "SWE_zetterstrom",
+        "name": "J·泽特斯特伦"
+      },
+      {
+        "id": "SWE_lindelof",
+        "name": "V·林德洛夫"
+      },
+      {
+        "id": "SWE_hien",
+        "name": "I·希恩"
+      },
+      {
+        "id": "SWE_starfelt",
+        "name": "C·斯塔费尔特"
+      },
+      {
+        "id": "SWE_gudmundsson",
+        "name": "G·古德蒙德松"
+      },
+      {
+        "id": "SWE_holm",
+        "name": "E·霍尔姆"
+      },
+      {
+        "id": "SWE_svensson",
+        "name": "D·斯文松"
+      },
+      {
+        "id": "SWE_ekdal",
+        "name": "H·埃克达尔"
+      },
+      {
+        "id": "SWE_svanberg",
+        "name": "M·斯万贝里"
+      },
+      {
+        "id": "SWE_olsson",
+        "name": "G·奥尔松"
+      },
+      {
+        "id": "SWE_ayari",
+        "name": "Y·阿亚里"
+      },
+      {
+        "id": "SWE_bergvall",
+        "name": "L·贝里瓦尔"
+      },
+      {
+        "id": "SWE_elanga",
+        "name": "A·埃兰加"
+      },
+      {
+        "id": "SWE_gyokeres",
+        "name": "V·约克雷斯"
+      },
+      {
+        "id": "SWE_isak",
+        "name": "A·伊萨克"
+      },
+      {
+        "id": "SWE_karlstrom",
+        "name": "J·卡尔斯特伦"
+      },
+      {
+        "id": "SWE_alit",
+        "name": "T·阿里"
+      },
+      {
+        "id": "SWE_nygren",
+        "name": "B·尼格伦"
+      },
+      {
+        "id": "SWE_zeneli",
+        "name": "B·泽内利"
+      }
+    ]
+  },
+  {
+    "id": "TUN",
+    "name": "突尼斯",
+    "group": "F",
+    "flag": "🇹🇳",
+    "players": [
+      {
+        "id": "TUN_dahmen",
+        "name": "A·达赫门"
+      },
+      {
+        "id": "TUN_ben",
+        "name": "B·本·赛义德"
+      },
+      {
+        "id": "TUN_hasan",
+        "name": "M·哈桑"
+      },
+      {
+        "id": "TUN_talbi",
+        "name": "M·塔尔比"
+      },
+      {
+        "id": "TUN_meriah",
+        "name": "Y·梅里亚"
+      },
+      {
+        "id": "TUN_bronn",
+        "name": "D·布朗"
+      },
+      {
+        "id": "TUN_abdi",
+        "name": "A·阿卜迪"
+      },
+      {
+        "id": "TUN_kechrida",
+        "name": "W·凯奇里达"
+      },
+      {
+        "id": "TUN_ghandri",
+        "name": "H·甘德里"
+      },
+      {
+        "id": "TUN_skhiri",
+        "name": "E·斯希里"
+      },
+      {
+        "id": "TUN_laidouni",
+        "name": "A·莱杜尼"
+      },
+      {
+        "id": "TUN_slimane",
+        "name": "N·斯利马内"
+      },
+      {
+        "id": "TUN_benromdhane",
+        "name": "F·本·罗姆丹"
+      },
+      {
+        "id": "TUN_rafia",
+        "name": "H·拉菲亚"
+      },
+      {
+        "id": "TUN_msakni",
+        "name": "Y·姆萨克尼"
+      },
+      {
+        "id": "TUN_jaziri",
+        "name": "S·贾齐里"
+      },
+      {
+        "id": "TUN_khenissi",
+        "name": "T·赫尼西"
+      },
+      {
+        "id": "TUN_benayed",
+        "name": "Y·本·阿耶德"
+      },
+      {
+        "id": "TUN_abdi",
+        "name": "A·阿卜迪"
+      },
+      {
+        "id": "TUN_mejbri",
+        "name": "H·梅杰布里"
+      }
+    ]
+  },
+  {
+    "id": "BEL",
+    "name": "比利时",
+    "group": "G",
+    "flag": "🇧🇪",
+    "players": [
+      {
+        "id": "BEL_courtois",
+        "name": "T·库尔图瓦"
+      },
+      {
+        "id": "BEL_lammens",
+        "name": "S·拉门斯"
+      },
+      {
+        "id": "BEL_penders",
+        "name": "M·彭德斯"
+      },
+      {
+        "id": "BEL_castagne",
+        "name": "T·卡斯塔涅"
+      },
+      {
+        "id": "BEL_debast",
+        "name": "Z·德巴斯特"
+      },
+      {
+        "id": "BEL_decuyper",
+        "name": "M·德克伊珀"
+      },
+      {
+        "id": "BEL_dwinter",
+        "name": "K·德温特"
+      },
+      {
+        "id": "BEL_meunier",
+        "name": "T·默尼耶"
+      },
+      {
+        "id": "BEL_theate",
+        "name": "A·蒂特"
+      },
+      {
+        "id": "BEL_debruyne",
+        "name": "K·德布劳内"
+      },
+      {
+        "id": "BEL_onana",
+        "name": "A·奥纳纳"
+      },
+      {
+        "id": "BEL_tielemans",
+        "name": "Y·蒂勒曼斯"
+      },
+      {
+        "id": "BEL_vanaken",
+        "name": "H·瓦纳肯"
+      },
+      {
+        "id": "BEL_witsel",
+        "name": "A·维特塞尔"
+      },
+      {
+        "id": "BEL_lukaku",
+        "name": "R·卢卡库"
+      },
+      {
+        "id": "BEL_doku",
+        "name": "J·多库"
+      },
+      {
+        "id": "BEL_trossard",
+        "name": "L·特罗萨德"
+      },
+      {
+        "id": "BEL_dketelaere",
+        "name": "C·德凯特拉雷"
+      },
+      {
+        "id": "BEL_lukebakio",
+        "name": "D·卢克巴吉奥"
+      },
+      {
+        "id": "BEL_openda",
+        "name": "L·奥蓬达"
+      },
+      {
+        "id": "BEL_saelemaekers",
+        "name": "A·萨勒马克尔斯"
+      }
+    ]
+  },
+  {
+    "id": "EGY",
+    "name": "埃及",
+    "group": "G",
+    "flag": "🇪🇬",
+    "players": [
+      {
+        "id": "EGY_elshenawy",
+        "name": "M·埃尔-舍纳维"
+      },
+      {
+        "id": "EGY_shobeir",
+        "name": "M·肖贝尔"
+      },
+      {
+        "id": "EGY_soliman",
+        "name": "E·索利曼"
+      },
+      {
+        "id": "EGY_abdelmonem",
+        "name": "M·阿卜杜勒莫内姆"
+      },
+      {
+        "id": "EGY_rabia",
+        "name": "R·拉比亚"
+      },
+      {
+        "id": "EGY_hany",
+        "name": "M·汉尼"
+      },
+      {
+        "id": "EGY_fatouh",
+        "name": "A·法图赫"
+      },
+      {
+        "id": "EGY_ibrahim",
+        "name": "Y·易卜拉欣"
+      },
+      {
+        "id": "EGY_ashour",
+        "name": "E·阿舒尔"
+      },
+      {
+        "id": "EGY_fathi",
+        "name": "H·法蒂"
+      },
+      {
+        "id": "EGY_lashin",
+        "name": "M·拉欣"
+      },
+      {
+        "id": "EGY_elsaid",
+        "name": "A·埃尔-赛义德"
+      },
+      {
+        "id": "EGY_zizo",
+        "name": "A·赛义德·齐齐"
+      },
+      {
+        "id": "EGY_marmoush",
+        "name": "O·马尔穆什"
+      },
+      {
+        "id": "EGY_salah",
+        "name": "M·萨拉赫"
+      },
+      {
+        "id": "EGY_trezeguet",
+        "name": "特雷泽盖"
+      },
+      {
+        "id": "EGY_adel",
+        "name": "I·阿德尔"
+      },
+      {
+        "id": "EGY_zico",
+        "name": "M·齐科"
+      },
+      {
+        "id": "EGY_mohamed",
+        "name": "T·穆罕默德"
+      }
+    ]
+  },
+  {
+    "id": "IRN",
+    "name": "伊朗",
+    "group": "G",
+    "flag": "🇮🇷",
+    "players": [
+      {
+        "id": "IRN_beiranvand",
+        "name": "A·贝兰万德"
+      },
+      {
+        "id": "IRN_hosseini",
+        "name": "H·侯赛尼"
+      },
+      {
+        "id": "IRN_niazmand",
+        "name": "P·尼亚兹曼德"
+      },
+      {
+        "id": "IRN_khalilzadeh",
+        "name": "S·哈利勒扎德"
+      },
+      {
+        "id": "IRN_kanaani",
+        "name": "H·卡纳尼"
+      },
+      {
+        "id": "IRN_hajsafi",
+        "name": "E·哈吉萨菲"
+      },
+      {
+        "id": "IRN_mohammadi",
+        "name": "M·穆罕默迪"
+      },
+      {
+        "id": "IRN_ezatolahi",
+        "name": "S·埃扎托拉希"
+      },
+      {
+        "id": "IRN_ghoddos",
+        "name": "S·古多斯"
+      },
+      {
+        "id": "IRN_jahanbakhsh",
+        "name": "A·贾汉巴赫什"
+      },
+      {
+        "id": "IRN_torabi",
+        "name": "M·托拉比"
+      },
+      {
+        "id": "IRN_ghayedi",
+        "name": "M·盖迪"
+      },
+      {
+        "id": "IRN_taremi",
+        "name": "M·塔雷米"
+      },
+      {
+        "id": "IRN_alipour",
+        "name": "A·阿利普尔"
+      },
+      {
+        "id": "IRN_ansarifard",
+        "name": "K·安萨里法德"
+      },
+      {
+        "id": "IRN_moghanlou",
+        "name": "S·莫汉卢"
+      },
+      {
+        "id": "IRN_mohebi",
+        "name": "M·莫赫比"
+      },
+      {
+        "id": "IRN_razzaghinia",
+        "name": "A·拉扎吉尼亚"
+      }
+    ]
+  },
+  {
+    "id": "NZL",
+    "name": "新西兰",
+    "group": "G",
+    "flag": "🇳🇿",
+    "players": [
+      {
+        "id": "NZL_crocombe",
+        "name": "M·克罗科姆"
+      },
+      {
+        "id": "NZL_paulsen",
+        "name": "A·保尔森"
+      },
+      {
+        "id": "NZL_woud",
+        "name": "M·伍德"
+      },
+      {
+        "id": "NZL_cacace",
+        "name": "L·卡卡切"
+      },
+      {
+        "id": "NZL_boxall",
+        "name": "M·博克索尔"
+      },
+      {
+        "id": "NZL_pijnaker",
+        "name": "N·皮纳克尔"
+      },
+      {
+        "id": "NZL_smith",
+        "name": "T·史密斯"
+      },
+      {
+        "id": "NZL_payne",
+        "name": "T·佩恩"
+      },
+      {
+        "id": "NZL_surman",
+        "name": "F·苏尔曼"
+      },
+      {
+        "id": "NZL_stamenic",
+        "name": "M·斯塔梅尼奇"
+      },
+      {
+        "id": "NZL_just",
+        "name": "E·贾斯特"
+      },
+      {
+        "id": "NZL_garbett",
+        "name": "M·加贝特"
+      },
+      {
+        "id": "NZL_bell",
+        "name": "J·贝尔"
+      },
+      {
+        "id": "NZL_singh",
+        "name": "S·辛格"
+      },
+      {
+        "id": "NZL_wood",
+        "name": "C·伍德"
+      },
+      {
+        "id": "NZL_waine",
+        "name": "B·韦恩"
+      },
+      {
+        "id": "NZL_barbarouses",
+        "name": "K·巴巴鲁塞斯"
+      },
+      {
+        "id": "NZL_mccowatt",
+        "name": "C·麦科瓦特"
+      },
+      {
+        "id": "NZL_randall",
+        "name": "J·兰德尔"
+      }
+    ]
+  },
+  {
+    "id": "ESP",
+    "name": "西班牙",
+    "group": "H",
+    "flag": "🇪🇸",
+    "players": [
+      {
+        "id": "ESP_simon",
+        "name": "乌奈·西蒙"
+      },
+      {
+        "id": "ESP_raya",
+        "name": "大卫·拉亚"
+      },
+      {
+        "id": "ESP_garcia",
+        "name": "霍安·加西亚"
+      },
+      {
+        "id": "ESP_cucurella",
+        "name": "M·库库雷利亚"
+      },
+      {
+        "id": "ESP_grimaldo",
+        "name": "A·格里马尔多"
+      },
+      {
+        "id": "ESP_cubarsi",
+        "name": "P·库巴西"
+      },
+      {
+        "id": "ESP_laporte",
+        "name": "A·拉波尔特"
+      },
+      {
+        "id": "ESP_garciae",
+        "name": "埃里克·加西亚"
+      },
+      {
+        "id": "ESP_porro",
+        "name": "P·波罗"
+      },
+      {
+        "id": "ESP_rodri",
+        "name": "罗德里"
+      },
+      {
+        "id": "ESP_pedri",
+        "name": "佩德里"
+      },
+      {
+        "id": "ESP_ruiz",
+        "name": "法比安·鲁伊斯"
+      },
+      {
+        "id": "ESP_zubimendi",
+        "name": "M·苏维门迪"
+      },
+      {
+        "id": "ESP_gavi",
+        "name": "加维"
+      },
+      {
+        "id": "ESP_olmo",
+        "name": "达尼·奥尔莫"
+      },
+      {
+        "id": "ESP_yamal",
+        "name": "L·亚马尔"
+      },
+      {
+        "id": "ESP_nico",
+        "name": "尼科·威廉斯"
+      },
+      {
+        "id": "ESP_torres",
+        "name": "F·托雷斯"
+      },
+      {
+        "id": "ESP_morata",
+        "name": "Á·莫拉塔"
+      },
+      {
+        "id": "ESP_oyarzabal",
+        "name": "M·奥亚萨瓦尔"
+      },
+      {
+        "id": "ESP_pino",
+        "name": "Y·皮诺"
+      },
+      {
+        "id": "ESP_iglesias",
+        "name": "B·伊格莱西亚斯"
+      }
+    ]
+  },
+  {
+    "id": "CPV",
+    "name": "佛得角",
+    "group": "H",
+    "flag": "🇨🇻",
+    "players": [
+      {
+        "id": "CPV_sousa",
+        "name": "J·索萨"
+      },
+      {
+        "id": "CPV_dias",
+        "name": "I·迪亚斯"
+      },
+      {
+        "id": "CPV_furtado",
+        "name": "F·富尔塔多"
+      },
+      {
+        "id": "CPV_stopira",
+        "name": "S·斯托皮拉"
+      },
+      {
+        "id": "CPV_costa",
+        "name": "D·科斯塔"
+      },
+      {
+        "id": "CPV_furtadod",
+        "name": "D·富尔塔多"
+      },
+      {
+        "id": "CPV_ponck",
+        "name": "P·蓬克"
+      },
+      {
+        "id": "CPV_roberto",
+        "name": "J·罗伯托"
+      },
+      {
+        "id": "CPV_duarte",
+        "name": "R·杜阿尔特"
+      },
+      {
+        "id": "CPV_cabral",
+        "name": "J·卡布拉尔"
+      },
+      {
+        "id": "CPV_monteiro",
+        "name": "K·蒙泰罗"
+      },
+      {
+        "id": "CPV_almeida",
+        "name": "N·阿尔梅达"
+      },
+      {
+        "id": "CPV_andrade",
+        "name": "W·安德拉德"
+      },
+      {
+        "id": "CPV_mendes",
+        "name": "R·门德斯"
+      },
+      {
+        "id": "CPV_gomes",
+        "name": "R·戈麦斯"
+      },
+      {
+        "id": "CPV_tavares",
+        "name": "J·塔瓦雷斯"
+      },
+      {
+        "id": "CPV_fortes",
+        "name": "G·福尔特斯"
+      },
+      {
+        "id": "CPV_borges",
+        "name": "L·博尔赫斯"
+      }
+    ]
+  },
+  {
+    "id": "KSA",
+    "name": "沙特阿拉伯",
+    "group": "H",
+    "flag": "🇸🇦",
+    "players": [
+      {
+        "id": "KSA_owais",
+        "name": "M·奥韦斯"
+      },
+      {
+        "id": "KSA_akyd",
+        "name": "N·阿尔-阿基迪"
+      },
+      {
+        "id": "KSA_alshehri",
+        "name": "M·阿尔-谢赫里"
+      },
+      {
+        "id": "KSA_ambarki",
+        "name": "A·阿姆里"
+      },
+      {
+        "id": "KSA_bulayhi",
+        "name": "A·布拉伊希"
+      },
+      {
+        "id": "KSA_alshahrani",
+        "name": "Y·阿尔-沙赫拉尼"
+      },
+      {
+        "id": "KSA_tambakti",
+        "name": "H·坦巴克蒂"
+      },
+      {
+        "id": "KSA_abdulhamid",
+        "name": "S·阿卜杜勒哈米德"
+      },
+      {
+        "id": "KSA_kanno",
+        "name": "M·坎诺"
+      },
+      {
+        "id": "KSA_almaliki",
+        "name": "A·阿尔-马勒基"
+      },
+      {
+        "id": "KSA_alnaji",
+        "name": "M·阿尔-纳吉"
+      },
+      {
+        "id": "KSA_alshehrim",
+        "name": "A·阿尔-谢赫里"
+      },
+      {
+        "id": "KSA_dawsari",
+        "name": "S·阿尔-多萨里"
+      },
+      {
+        "id": "KSA_albrikan",
+        "name": "F·阿尔-布里坎"
+      },
+      {
+        "id": "KSA_bahebri",
+        "name": "H·巴赫卜里"
+      },
+      {
+        "id": "KSA_alshehria",
+        "name": "S·阿尔-谢赫里"
+      },
+      {
+        "id": "KSA_radif",
+        "name": "A·拉迪夫"
+      },
+      {
+        "id": "KSA_alghannam",
+        "name": "A·阿尔-甘纳姆"
+      },
+      {
+        "id": "KSA_alshamrani",
+        "name": "Y·阿尔-沙姆拉尼"
+      }
+    ]
+  },
+  {
+    "id": "URU",
+    "name": "乌拉圭",
+    "group": "H",
+    "flag": "🇺🇾",
+    "players": [
+      {
+        "id": "URU_rochet",
+        "name": "S·罗切特"
+      },
+      {
+        "id": "URU_muslera",
+        "name": "F·穆斯莱拉"
+      },
+      {
+        "id": "URU_mele",
+        "name": "S·梅莱"
+      },
+      {
+        "id": "URU_araújo",
+        "name": "R·阿劳霍"
+      },
+      {
+        "id": "URU_gimenez",
+        "name": "J·希门尼斯"
+      },
+      {
+        "id": "URU_varela",
+        "name": "G·巴雷拉"
+      },
+      {
+        "id": "URU_olivera",
+        "name": "M·奥利韦拉"
+      },
+      {
+        "id": "URU_vinha",
+        "name": "M·比尼亚"
+      },
+      {
+        "id": "URU_sanabria",
+        "name": "J·萨纳布里亚"
+      },
+      {
+        "id": "URU_ugarte",
+        "name": "M·乌加特"
+      },
+      {
+        "id": "URU_valverde",
+        "name": "F·巴尔韦德"
+      },
+      {
+        "id": "URU_bentancur",
+        "name": "R·本坦库尔"
+      },
+      {
+        "id": "URU_aracajo",
+        "name": "A·阿劳霍"
+      },
+      {
+        "id": "URU_arrascaeta",
+        "name": "G·德阿拉斯卡埃塔"
+      },
+      {
+        "id": "URU_delacruz",
+        "name": "N·德拉克鲁斯"
+      },
+      {
+        "id": "URU_pellistri",
+        "name": "F·佩利斯特里"
+      },
+      {
+        "id": "URU_nunez",
+        "name": "D·努涅斯"
+      },
+      {
+        "id": "URU_aguirre",
+        "name": "R·阿吉雷"
+      },
+      {
+        "id": "URU_vinas",
+        "name": "F·比尼亚斯"
+      },
+      {
+        "id": "URU_rodriguez",
+        "name": "B·罗德里格斯"
+      }
+    ]
+  },
+  {
+    "id": "FRA",
+    "name": "法国",
+    "group": "I",
+    "flag": "🇫🇷",
+    "players": [
+      {
+        "id": "FRA_maignan",
+        "name": "M·迈尼昂"
+      },
+      {
+        "id": "FRA_risser",
+        "name": "R·里塞尔"
+      },
+      {
+        "id": "FRA_samba",
+        "name": "B·桑巴"
+      },
+      {
+        "id": "FRA_digne",
+        "name": "L·迪涅"
+      },
+      {
+        "id": "FRA_gusto",
+        "name": "M·古斯托"
+      },
+      {
+        "id": "FRA_konate",
+        "name": "I·科纳特"
+      },
+      {
+        "id": "FRA_kounde",
+        "name": "J·孔德"
+      },
+      {
+        "id": "FRA_saliba",
+        "name": "W·萨利巴"
+      },
+      {
+        "id": "FRA_upamecano",
+        "name": "D·于帕梅卡诺"
+      },
+      {
+        "id": "FRA_lacroix",
+        "name": "M·拉克鲁瓦"
+      },
+      {
+        "id": "FRA_hernandez",
+        "name": "T·埃尔南德斯"
+      },
+      {
+        "id": "FRA_kante",
+        "name": "N·坎特"
+      },
+      {
+        "id": "FRA_rabiot",
+        "name": "A·拉比奥"
+      },
+      {
+        "id": "FRA_tchouameni",
+        "name": "A·楚阿梅尼"
+      },
+      {
+        "id": "FRA_zaire",
+        "name": "W·扎伊尔-埃梅里"
+      },
+      {
+        "id": "FRA_mbappe",
+        "name": "K·姆巴佩"
+      },
+      {
+        "id": "FRA_dembele",
+        "name": "O·登贝莱"
+      },
+      {
+        "id": "FRA_olise",
+        "name": "M·奥利斯"
+      },
+      {
+        "id": "FRA_thuram",
+        "name": "M·图拉姆"
+      },
+      {
+        "id": "FRA_kolo",
+        "name": "R·科洛-穆阿尼"
+      },
+      {
+        "id": "FRA_barcola",
+        "name": "B·巴尔科拉"
+      },
+      {
+        "id": "FRA_mateta",
+        "name": "J·马特塔"
+      }
+    ]
+  },
+  {
+    "id": "SEN",
+    "name": "塞内加尔",
+    "group": "I",
+    "flag": "🇸🇳",
+    "players": [
+      {
+        "id": "SEN_mendy",
+        "name": "E·门迪"
+      },
+      {
+        "id": "SEN_gomis",
+        "name": "A·戈米斯"
+      },
+      {
+        "id": "SEN_diallo",
+        "name": "B·迪亚洛"
+      },
+      {
+        "id": "SEN_koulibaly",
+        "name": "K·库利巴利"
+      },
+      {
+        "id": "SEN_niakhate",
+        "name": "M·尼亚卡特"
+      },
+      {
+        "id": "SEN_jakobs",
+        "name": "I·雅各布斯"
+      },
+      {
+        "id": "SEN_diatta",
+        "name": "K·迪亚塔"
+      },
+      {
+        "id": "SEN_cisse",
+        "name": "P·西塞"
+      },
+      {
+        "id": "SEN_mpy",
+        "name": "F·姆帕伊"
+      },
+      {
+        "id": "SEN_sar",
+        "name": "I·萨尔"
+      },
+      {
+        "id": "SEN_ndiaye",
+        "name": "P·恩迪亚耶"
+      },
+      {
+        "id": "SEN_guerre",
+        "name": "P·盖耶"
+      },
+      {
+        "id": "SEN_mendes",
+        "name": "N·门德斯"
+      },
+      {
+        "id": "SEN_diouf",
+        "name": "P·迪乌夫"
+      },
+      {
+        "id": "SEN_mane",
+        "name": "S·马内"
+      },
+      {
+        "id": "SEN_dia",
+        "name": "B·迪亚"
+      },
+      {
+        "id": "SEN_diong",
+        "name": "F·迪昂"
+      },
+      {
+        "id": "SEN_jackson",
+        "name": "N·杰克逊"
+      },
+      {
+        "id": "SEN_ndiaye",
+        "name": "A·恩迪亚耶"
+      },
+      {
+        "id": "SEN_balde",
+        "name": "K·巴尔德"
+      }
+    ]
+  },
+  {
+    "id": "IRQ",
+    "name": "伊拉克",
+    "group": "I",
+    "flag": "🇮🇶",
+    "players": [
+      {
+        "id": "IRQ_hasan",
+        "name": "J·哈桑"
+      },
+      {
+        "id": "IRQ_talib",
+        "name": "F·塔利卜"
+      },
+      {
+        "id": "IRQ_ahmed",
+        "name": "M·艾哈迈德"
+      },
+      {
+        "id": "IRQ_natiq",
+        "name": "S·纳提克"
+      },
+      {
+        "id": "IRQ_attwan",
+        "name": "M·阿特万"
+      },
+      {
+        "id": "IRQ_adnan",
+        "name": "A·阿德南"
+      },
+      {
+        "id": "IRQ_hassan",
+        "name": "A·哈桑"
+      },
+      {
+        "id": "IRQ_kareem",
+        "name": "H·卡里姆"
+      },
+      {
+        "id": "IRQ_alial",
+        "name": "A·阿里"
+      },
+      {
+        "id": "IRQ_bayesh",
+        "name": "I·巴耶什"
+      },
+      {
+        "id": "IRQ_amari",
+        "name": "M·阿马里"
+      },
+      {
+        "id": "IRQ_hassein",
+        "name": "K·侯赛因"
+      },
+      {
+        "id": "IRQ_mohsen",
+        "name": "A·莫赫森"
+      },
+      {
+        "id": "IRQ_hussein",
+        "name": "A·侯赛因"
+      },
+      {
+        "id": "IRQ_ali",
+        "name": "M·阿里"
+      },
+      {
+        "id": "IRQ_jasim",
+        "name": "A·贾西姆"
+      },
+      {
+        "id": "IRQ_abdulkareem",
+        "name": "M·阿卜杜勒卡里姆"
+      },
+      {
+        "id": "IRQ_alialaa",
+        "name": "A·阿拉"
+      }
+    ]
+  },
+  {
+    "id": "NOR",
+    "name": "挪威",
+    "group": "I",
+    "flag": "🇳🇴",
+    "players": [
+      {
+        "id": "NOR_nyland",
+        "name": "Ø·尼兰德"
+      },
+      {
+        "id": "NOR_selvik",
+        "name": "E·塞尔维克"
+      },
+      {
+        "id": "NOR_tangvik",
+        "name": "S·坦格维克"
+      },
+      {
+        "id": "NOR_ryerson",
+        "name": "J·瑞尔森"
+      },
+      {
+        "id": "NOR_pedersen",
+        "name": "M·佩德森"
+      },
+      {
+        "id": "NOR_hincape",
+        "name": "D·沃尔费"
+      },
+      {
+        "id": "NOR_bjorkan",
+        "name": "F·比约坎"
+      },
+      {
+        "id": "NOR_ajer",
+        "name": "K·阿耶"
+      },
+      {
+        "id": "NOR_ostigard",
+        "name": "L·厄斯蒂高"
+      },
+      {
+        "id": "NOR_odegaard",
+        "name": "M·厄德高"
+      },
+      {
+        "id": "NOR_berge",
+        "name": "S·贝尔格"
+      },
+      {
+        "id": "NOR_aursnes",
+        "name": "F·奥尔斯内斯"
+      },
+      {
+        "id": "NOR_thorsby",
+        "name": "M·托尔斯比"
+      },
+      {
+        "id": "NOR_thorstvedt",
+        "name": "K·索尔斯比"
+      },
+      {
+        "id": "NOR_haaland",
+        "name": "E·哈兰德"
+      },
+      {
+        "id": "NOR_sorloth",
+        "name": "A·索尔洛特"
+      },
+      {
+        "id": "NOR_nusa",
+        "name": "A·努萨"
+      },
+      {
+        "id": "NOR_larsen",
+        "name": "J·拉尔森"
+      },
+      {
+        "id": "NOR_bobb",
+        "name": "O·博布"
+      },
+      {
+        "id": "NOR_schjelderup",
+        "name": "A·谢尔德鲁普"
+      }
+    ]
+  },
+  {
+    "id": "ARG",
+    "name": "阿根廷",
+    "group": "J",
+    "flag": "🇦🇷",
+    "players": [
+      {
+        "id": "ARG_emartinez",
+        "name": "E·马丁内斯"
+      },
+      {
+        "id": "ARG_musso",
+        "name": "J·穆索"
+      },
+      {
+        "id": "ARG_rulli",
+        "name": "G·鲁利"
+      },
+      {
+        "id": "ARG_romero",
+        "name": "C·罗梅罗"
+      },
+      {
+        "id": "ARG_martinezl",
+        "name": "L·马丁内斯"
+      },
+      {
+        "id": "ARG_molina",
+        "name": "N·莫利纳"
+      },
+      {
+        "id": "ARG_tagliafico",
+        "name": "N·塔利亚菲科"
+      },
+      {
+        "id": "ARG_otamendi",
+        "name": "N·奥塔门迪"
+      },
+      {
+        "id": "ARG_medina",
+        "name": "F·梅迪纳"
+      },
+      {
+        "id": "ARG_depaul",
+        "name": "R·德保罗"
+      },
+      {
+        "id": "ARG_fernandez",
+        "name": "E·费尔南德斯"
+      },
+      {
+        "id": "ARG_macallister",
+        "name": "A·麦卡利斯特"
+      },
+      {
+        "id": "ARG_lo Celso",
+        "name": "G·洛塞尔索"
+      },
+      {
+        "id": "ARG_palacios",
+        "name": "E·帕拉西奥斯"
+      },
+      {
+        "id": "ARG_paredes",
+        "name": "L·帕雷德斯"
+      },
+      {
+        "id": "ARG_messi",
+        "name": "L·梅西"
+      },
+      {
+        "id": "ARG_alvarez",
+        "name": "J·阿尔瓦雷斯"
+      },
+      {
+        "id": "ARG_martinezli",
+        "name": "L·马丁内斯（国米）"
+      },
+      {
+        "id": "ARG_gonzalez",
+        "name": "N·冈萨雷斯"
+      },
+      {
+        "id": "ARG_almada",
+        "name": "T·阿尔马达"
+      },
+      {
+        "id": "ARG_simeone",
+        "name": "G·西蒙尼"
+      }
+    ]
+  },
+  {
+    "id": "ALG",
+    "name": "阿尔及利亚",
+    "group": "J",
+    "flag": "🇩🇿",
+    "players": [
+      {
+        "id": "ALG_mandrea",
+        "name": "A·曼德雷亚"
+      },
+      {
+        "id": "ALG_guendouz",
+        "name": "T·甘杜兹"
+      },
+      {
+        "id": "ALG_asselah",
+        "name": "A·阿塞拉"
+      },
+      {
+        "id": "ALG_mandi",
+        "name": "A·曼迪"
+      },
+      {
+        "id": "ALG_touba",
+        "name": "M·图巴"
+      },
+      {
+        "id": "ALG_aitnouri",
+        "name": "R·艾特-努里"
+      },
+      {
+        "id": "ALG_bensebaini",
+        "name": "R·本塞拜尼"
+      },
+      {
+        "id": "ALG_bedrane",
+        "name": "A·贝德兰"
+      },
+      {
+        "id": "ALG_tahrat",
+        "name": "M·塔赫拉特"
+      },
+      {
+        "id": "ALG_bentaleb",
+        "name": "N·本塔莱布"
+      },
+      {
+        "id": "ALG_zerrouki",
+        "name": "R·泽鲁基"
+      },
+      {
+        "id": "ALG_bendebka",
+        "name": "S·本德布卡"
+      },
+      {
+        "id": "ALG_bennacer",
+        "name": "I·本纳塞尔"
+      },
+      {
+        "id": "ALG_chaibi",
+        "name": "F·沙伊比"
+      },
+      {
+        "id": "ALG_mahrez",
+        "name": "R·马赫雷斯"
+      },
+      {
+        "id": "ALG_bounedjah",
+        "name": "B·布内贾"
+      },
+      {
+        "id": "ALG_ounas",
+        "name": "A·乌纳斯"
+      },
+      {
+        "id": "ALG_slimani",
+        "name": "I·斯利马尼"
+      },
+      {
+        "id": "ALG_amoura",
+        "name": "M·阿穆拉"
+      },
+      {
+        "id": "ALG_benrahma",
+        "name": "S·本拉赫马"
+      }
+    ]
+  },
+  {
+    "id": "AUT",
+    "name": "奥地利",
+    "group": "J",
+    "flag": "🇦🇹",
+    "players": [
+      {
+        "id": "AUT_lindner",
+        "name": "H·林德纳"
+      },
+      {
+        "id": "AUT_schlager",
+        "name": "A·施拉格"
+      },
+      {
+        "id": "AUT_pentz",
+        "name": "P·彭茨"
+      },
+      {
+        "id": "AUT_danjuma",
+        "name": "S·丹朱马"
+      },
+      {
+        "id": "AUT_lainer",
+        "name": "S·莱纳"
+      },
+      {
+        "id": "AUT_posch",
+        "name": "S·波施"
+      },
+      {
+        "id": "AUT_dragovic",
+        "name": "A·德拉戈维奇"
+      },
+      {
+        "id": "AUT_friedl",
+        "name": "M·弗里德尔"
+      },
+      {
+        "id": "AUT_mwene",
+        "name": "P·姆韦内"
+      },
+      {
+        "id": "AUT_sabitzer",
+        "name": "M·萨比策"
+      },
+      {
+        "id": "AUT_baumgartner",
+        "name": "C·鲍姆加特纳"
+      },
+      {
+        "id": "AUT_laimer",
+        "name": "K·莱默尔"
+      },
+      {
+        "id": "AUT_seiwald",
+        "name": "N·赛瓦尔德"
+      },
+      {
+        "id": "AUT_schlager",
+        "name": "X·施拉格"
+      },
+      {
+        "id": "AUT_wimmer",
+        "name": "P·维默尔"
+      },
+      {
+        "id": "AUT_arnautovic",
+        "name": "M·阿瑙托维奇"
+      },
+      {
+        "id": "AUT_gregoritsch",
+        "name": "M·格雷戈里奇"
+      },
+      {
+        "id": "AUT_kalajdzic",
+        "name": "S·卡拉伊季奇"
+      },
+      {
+        "id": "AUT_weimann",
+        "name": "A·魏曼"
+      },
+      {
+        "id": "AUT_schmidt",
+        "name": "R·施密特"
+      }
+    ]
+  },
+  {
+    "id": "JOR",
+    "name": "约旦",
+    "group": "J",
+    "flag": "🇯🇴",
+    "players": [
+      {
+        "id": "JOR_ablayeh",
+        "name": "Y·阿布莱"
+      },
+      {
+        "id": "JOR_abuhawa",
+        "name": "A·阿布哈瓦"
+      },
+      {
+        "id": "JOR_alshaqran",
+        "name": "M·阿尔-沙克兰"
+      },
+      {
+        "id": "JOR_aldardour",
+        "name": "A·阿尔-达多尔"
+      },
+      {
+        "id": "JOR_sami",
+        "name": "A·萨米"
+      },
+      {
+        "id": "JOR_khattab",
+        "name": "T·哈塔卜"
+      },
+      {
+        "id": "JOR_nasib",
+        "name": "Y·纳西卜"
+      },
+      {
+        "id": "JOR_marei",
+        "name": "I·马雷"
+      },
+      {
+        "id": "JOR_alajalin",
+        "name": "M·阿尔-阿贾林"
+      },
+      {
+        "id": "JOR_altamari",
+        "name": "M·阿尔-塔马里"
+      },
+      {
+        "id": "JOR_alrawabdeh",
+        "name": "R·阿尔-拉瓦布德"
+      },
+      {
+        "id": "JOR_ayesh",
+        "name": "N·阿耶什"
+      },
+      {
+        "id": "JOR_almardi",
+        "name": "Y·阿尔-马尔迪"
+      },
+      {
+        "id": "JOR_alnaimat",
+        "name": "A·阿尔-奈马特"
+      },
+      {
+        "id": "JOR_aldarar",
+        "name": "Y·阿尔-达拉尔"
+      },
+      {
+        "id": "JOR_arab",
+        "name": "A·阿拉伯"
+      },
+      {
+        "id": "JOR_alshawabkeh",
+        "name": "A·阿尔-沙瓦布凯"
+      },
+      {
+        "id": "JOR_aburiziq",
+        "name": "O·阿布里齐克"
+      }
+    ]
+  },
+  {
+    "id": "POR",
+    "name": "葡萄牙",
+    "group": "K",
+    "flag": "🇵🇹",
+    "players": [
+      {
+        "id": "POR_diogocosta",
+        "name": "迪奥戈·科斯塔"
+      },
+      {
+        "id": "POR_sa",
+        "name": "若泽·萨"
+      },
+      {
+        "id": "POR_velho",
+        "name": "R·维洛"
+      },
+      {
+        "id": "POR_dalot",
+        "name": "D·达洛特"
+      },
+      {
+        "id": "POR_semedo",
+        "name": "N·塞梅多"
+      },
+      {
+        "id": "POR_cancelo",
+        "name": "J·坎塞洛"
+      },
+      {
+        "id": "POR_mendes",
+        "name": "努诺·门德斯"
+      },
+      {
+        "id": "POR_dias",
+        "name": "鲁本·迪亚斯"
+      },
+      {
+        "id": "POR_araujo",
+        "name": "T·阿劳霍"
+      },
+      {
+        "id": "POR_inacio",
+        "name": "G·伊纳西奥"
+      },
+      {
+        "id": "POR_fernandes",
+        "name": "B·费尔南德斯"
+      },
+      {
+        "id": "POR_silva",
+        "name": "贝尔纳多·席尔瓦"
+      },
+      {
+        "id": "POR_vitinha",
+        "name": "维蒂尼亚"
+      },
+      {
+        "id": "POR_neves",
+        "name": "R·内维斯"
+      },
+      {
+        "id": "POR_jneves",
+        "name": "J·内维斯"
+      },
+      {
+        "id": "POR_cronaldo",
+        "name": "C·罗纳尔多"
+      },
+      {
+        "id": "POR_leao",
+        "name": "R·莱奥"
+      },
+      {
+        "id": "POR_neto",
+        "name": "P·内托"
+      },
+      {
+        "id": "POR_ramos",
+        "name": "G·拉莫斯"
+      },
+      {
+        "id": "POR_felix",
+        "name": "J·费利克斯"
+      },
+      {
+        "id": "POR_conceicao",
+        "name": "F·孔塞桑"
+      },
+      {
+        "id": "POR_trincao",
+        "name": "F·特林康"
+      }
+    ]
+  },
+  {
+    "id": "COD",
+    "name": "刚果(金)",
+    "group": "K",
+    "flag": "🇨🇩",
+    "players": [
+      {
+        "id": "COD_mpasi",
+        "name": "L·姆帕西"
+      },
+      {
+        "id": "COD_mbark",
+        "name": "A·姆巴尔克"
+      },
+      {
+        "id": "COD_kibamba",
+        "name": "B·基班巴"
+      },
+      {
+        "id": "COD_kalulu",
+        "name": "P·卡卢卢"
+      },
+      {
+        "id": "COD_masengo",
+        "name": "J·马森戈"
+      },
+      {
+        "id": "COD_ikoko",
+        "name": "J·伊科科"
+      },
+      {
+        "id": "COD_moke",
+        "name": "A·莫克"
+      },
+      {
+        "id": "COD_owona",
+        "name": "M·奥沃纳"
+      },
+      {
+        "id": "COD_mputu",
+        "name": "T·姆普图"
+      },
+      {
+        "id": "COD_otala",
+        "name": "F·奥塔拉"
+      },
+      {
+        "id": "COD_mokonzi",
+        "name": "R·莫孔齐"
+      },
+      {
+        "id": "COD_bope",
+        "name": "M·博佩"
+      },
+      {
+        "id": "COD_bakambu",
+        "name": "C·巴坎布"
+      },
+      {
+        "id": "COD_mbongo",
+        "name": "S·姆邦戈"
+      },
+      {
+        "id": "COD_bongonga",
+        "name": "J·邦贡加"
+      },
+      {
+        "id": "COD_elanga",
+        "name": "A·埃兰加"
+      },
+      {
+        "id": "COD_malu",
+        "name": "K·马卢"
+      },
+      {
+        "id": "COD_bolingi",
+        "name": "J·博林吉"
+      }
+    ]
+  },
+  {
+    "id": "UZB",
+    "name": "乌兹别克斯坦",
+    "group": "K",
+    "flag": "🇺🇿",
+    "players": [
+      {
+        "id": "UZB_yusupov",
+        "name": "R·尤苏波夫"
+      },
+      {
+        "id": "UZB_nekmatov",
+        "name": "A·内克马托夫"
+      },
+      {
+        "id": "UZB_erkin",
+        "name": "U·埃尔金"
+      },
+      {
+        "id": "UZB_ashurmatov",
+        "name": "R·阿舒尔马托夫"
+      },
+      {
+        "id": "UZB_almazbek",
+        "name": "K·阿尔马兹别克"
+      },
+      {
+        "id": "UZB_sayfiyev",
+        "name": "S·赛菲耶夫"
+      },
+      {
+        "id": "UZB_nasrulayev",
+        "name": "O·纳斯鲁拉耶夫"
+      },
+      {
+        "id": "UZB_kobilov",
+        "name": "A·科比洛夫"
+      },
+      {
+        "id": "UZB_hamrobek",
+        "name": "M·哈姆罗别克"
+      },
+      {
+        "id": "UZB_shukurov",
+        "name": "O·舒库洛夫"
+      },
+      {
+        "id": "UZB_urunkhodjayev",
+        "name": "D·乌伦霍贾耶夫"
+      },
+      {
+        "id": "UZB_abdullayev",
+        "name": "A·阿卜杜拉耶夫"
+      },
+      {
+        "id": "UZB_ibragimov",
+        "name": "A·伊布拉吉莫夫"
+      },
+      {
+        "id": "UZB_sergeev",
+        "name": "I·谢尔盖耶夫"
+      },
+      {
+        "id": "UZB_abdixolikov",
+        "name": "B·阿布迪霍利科夫"
+      },
+      {
+        "id": "UZB_shomurodov",
+        "name": "E·绍穆罗多夫"
+      },
+      {
+        "id": "UZB_aliyev",
+        "name": "K·阿利耶夫"
+      },
+      {
+        "id": "UZB_khaydarov",
+        "name": "S·海达罗夫"
+      }
+    ]
+  },
+  {
+    "id": "COL",
+    "name": "哥伦比亚",
+    "group": "K",
+    "flag": "🇨🇴",
+    "players": [
+      {
+        "id": "COL_ospina",
+        "name": "D·奥斯皮纳"
+      },
+      {
+        "id": "COL_vargas",
+        "name": "C·巴尔加斯"
+      },
+      {
+        "id": "COL_montero",
+        "name": "A·蒙特罗"
+      },
+      {
+        "id": "COL_sanchez",
+        "name": "D·桑切斯"
+      },
+      {
+        "id": "COL_mina",
+        "name": "Y·米纳"
+      },
+      {
+        "id": "COL_machado",
+        "name": "J·马查多"
+      },
+      {
+        "id": "COL_munoz",
+        "name": "D·穆尼奥斯"
+      },
+      {
+        "id": "COL_cuesta",
+        "name": "C·奎斯塔"
+      },
+      {
+        "id": "COL_arias",
+        "name": "S·阿里亚斯"
+      },
+      {
+        "id": "COL_rodriguez",
+        "name": "J·罗德里格斯"
+      },
+      {
+        "id": "COL_rios",
+        "name": "M·里奥斯"
+      },
+      {
+        "id": "COL_uribe",
+        "name": "M·乌里韦"
+      },
+      {
+        "id": "COL_carrascal",
+        "name": "J·卡拉斯卡尔"
+      },
+      {
+        "id": "COL_lema",
+        "name": "K·莱马"
+      },
+      {
+        "id": "COL_diaz",
+        "name": "L·迪亚斯"
+      },
+      {
+        "id": "COL_duran",
+        "name": "J·杜兰"
+      },
+      {
+        "id": "COL_borre",
+        "name": "R·博雷"
+      },
+      {
+        "id": "COL_arias",
+        "name": "J·阿里亚斯"
+      },
+      {
+        "id": "COL_muriel",
+        "name": "L·穆列尔"
+      },
+      {
+        "id": "COL_sinisterra",
+        "name": "L·西尼斯特拉"
+      }
+    ]
+  },
+  {
+    "id": "ENG",
+    "name": "英格兰",
+    "group": "L",
+    "flag": "ENG",
+    "players": [
+      {
+        "id": "ENG_pickford",
+        "name": "J·皮克福德"
+      },
+      {
+        "id": "ENG_henderson",
+        "name": "D·亨德森"
+      },
+      {
+        "id": "ENG_trafford",
+        "name": "J·特拉福德"
+      },
+      {
+        "id": "ENG_spence",
+        "name": "D·斯彭斯"
+      },
+      {
+        "id": "ENG_guehi",
+        "name": "M·格希"
+      },
+      {
+        "id": "ENG_konsa",
+        "name": "E·孔萨"
+      },
+      {
+        "id": "ENG_james",
+        "name": "R·詹姆斯"
+      },
+      {
+        "id": "ENG_livramento",
+        "name": "T·利夫拉门托"
+      },
+      {
+        "id": "ENG_stones",
+        "name": "J·斯通斯"
+      },
+      {
+        "id": "ENG_burn",
+        "name": "D·伯恩"
+      },
+      {
+        "id": "ENG_rice",
+        "name": "D·赖斯"
+      },
+      {
+        "id": "ENG_bellingham",
+        "name": "J·贝林厄姆"
+      },
+      {
+        "id": "ENG_maddison",
+        "name": "J·麦迪逊"
+      },
+      {
+        "id": "ENG_mainoo",
+        "name": "K·梅努"
+      },
+      {
+        "id": "ENG_anderson",
+        "name": "E·安德森"
+      },
+      {
+        "id": "ENG_kane",
+        "name": "H·凯恩"
+      },
+      {
+        "id": "ENG_saka",
+        "name": "B·萨卡"
+      },
+      {
+        "id": "ENG_gordon",
+        "name": "A·戈登"
+      },
+      {
+        "id": "ENG_watkins",
+        "name": "O·沃特金斯"
+      },
+      {
+        "id": "ENG_toney",
+        "name": "I·托尼"
+      },
+      {
+        "id": "ENG_rashford",
+        "name": "M·拉什福德"
+      },
+      {
+        "id": "ENG_madueke",
+        "name": "N·马杜埃克"
+      }
+    ]
+  },
+  {
+    "id": "CRO",
+    "name": "克罗地亚",
+    "group": "L",
+    "flag": "🇭🇷",
+    "players": [
+      {
+        "id": "CRO_livakovic",
+        "name": "D·利瓦科维奇"
+      },
+      {
+        "id": "CRO_kotarski",
+        "name": "D·科塔尔斯基"
+      },
+      {
+        "id": "CRO_pandur",
+        "name": "I·潘杜尔"
+      },
+      {
+        "id": "CRO_gvardiol",
+        "name": "J·格瓦迪奥尔"
+      },
+      {
+        "id": "CRO_caleta",
+        "name": "D·卡莱塔-卡尔"
+      },
+      {
+        "id": "CRO_sutalo",
+        "name": "J·舒塔洛"
+      },
+      {
+        "id": "CRO_stanisic",
+        "name": "J·斯塔尼希奇"
+      },
+      {
+        "id": "CRO_pongracic",
+        "name": "M·庞格拉契奇"
+      },
+      {
+        "id": "CRO_erlic",
+        "name": "M·埃尔利奇"
+      },
+      {
+        "id": "CRO_modric",
+        "name": "L·莫德里奇"
+      },
+      {
+        "id": "CRO_kovacic",
+        "name": "M·科瓦契奇"
+      },
+      {
+        "id": "CRO_pasalic",
+        "name": "M·帕沙利奇"
+      },
+      {
+        "id": "CRO_vlasic",
+        "name": "N·弗拉希奇"
+      },
+      {
+        "id": "CRO_sucic",
+        "name": "L·苏契奇"
+      },
+      {
+        "id": "CRO_baturina",
+        "name": "M·巴图里纳"
+      },
+      {
+        "id": "CRO_perisic",
+        "name": "I·佩里西奇"
+      },
+      {
+        "id": "CRO_kramaric",
+        "name": "A·克拉马里奇"
+      },
+      {
+        "id": "CRO_budimir",
+        "name": "A·布迪米尔"
+      },
+      {
+        "id": "CRO_matanovic",
+        "name": "I·马塔诺维奇"
+      },
+      {
+        "id": "CRO_musa",
+        "name": "P·穆萨"
+      },
+      {
+        "id": "CRO_fruk",
+        "name": "T·弗鲁克"
+      }
+    ]
+  },
+  {
+    "id": "GHA",
+    "name": "加纳",
+    "group": "L",
+    "flag": "🇬🇭",
+    "players": [
+      {
+        "id": "GHA_atizigi",
+        "name": "J·阿蒂齐吉"
+      },
+      {
+        "id": "GHA_owusu",
+        "name": "W·奥乌苏"
+      },
+      {
+        "id": "GHA_baah",
+        "name": "F·巴"
+      },
+      {
+        "id": "GHA_salisu",
+        "name": "M·萨利苏"
+      },
+      {
+        "id": "GHA_djiku",
+        "name": "A·吉库"
+      },
+      {
+        "id": "GHA_amartey",
+        "name": "D·阿马泰"
+      },
+      {
+        "id": "GHA_opoku",
+        "name": "M·奥波库"
+      },
+      {
+        "id": "GHA_osei",
+        "name": "G·奥塞"
+      },
+      {
+        "id": "GHA_babajide",
+        "name": "B·巴巴吉德"
+      },
+      {
+        "id": "GHA_partey",
+        "name": "T·帕尔特伊"
+      },
+      {
+        "id": "GHA_ayew",
+        "name": "J·阿尤"
+      },
+      {
+        "id": "GHA_kudus",
+        "name": "M·库杜斯"
+      },
+      {
+        "id": "GHA_abu",
+        "name": "I·阿布"
+      },
+      {
+        "id": "GHA_owusu",
+        "name": "E·奥乌苏"
+      },
+      {
+        "id": "GHA_afriyie",
+        "name": "K·阿弗里耶"
+      },
+      {
+        "id": "GHA_ayew",
+        "name": "A·阿尤"
+      },
+      {
+        "id": "GHA_gyasi",
+        "name": "E·贾西"
+      },
+      {
+        "id": "GHA_nikoi",
+        "name": "K·尼科伊"
+      },
+      {
+        "id": "GHA_antwi",
+        "name": "F·安特维"
+      },
+      {
+        "id": "GHA_adowa",
+        "name": "B·阿多瓦"
+      }
+    ]
+  },
+  {
+    "id": "PAN",
+    "name": "巴拿马",
+    "group": "L",
+    "flag": "🇵🇦",
+    "players": [
+      {
+        "id": "PAN_mejia",
+        "name": "H·梅希亚"
+      },
+      {
+        "id": "PAN_mosquera",
+        "name": "O·莫斯克拉"
+      },
+      {
+        "id": "PAN_guerra",
+        "name": "C·格拉"
+      },
+      {
+        "id": "PAN_escobar",
+        "name": "F·埃斯科瓦尔"
+      },
+      {
+        "id": "PAN_andrade",
+        "name": "R·安德拉德"
+      },
+      {
+        "id": "PAN_murillo",
+        "name": "M·穆里略"
+      },
+      {
+        "id": "PAN_perdomo",
+        "name": "L·佩尔多莫"
+      },
+      {
+        "id": "PAN_blackman",
+        "name": "J·布莱克曼"
+      },
+      {
+        "id": "PAN_valencia",
+        "name": "K·瓦伦西亚"
+      },
+      {
+        "id": "PAN_godoy",
+        "name": "A·戈多伊"
+      },
+      {
+        "id": "PAN_carrasquilla",
+        "name": "A·卡拉斯奎利亚"
+      },
+      {
+        "id": "PAN_barcenas",
+        "name": "E·巴尔塞纳斯"
+      },
+      {
+        "id": "PAN_arauz",
+        "name": "C·阿劳斯"
+      },
+      {
+        "id": "PAN_castillo",
+        "name": "J·卡斯蒂略"
+      },
+      {
+        "id": "PAN_quintero",
+        "name": "A·金特罗"
+      },
+      {
+        "id": "PAN_fajardo",
+        "name": "J·法哈多"
+      },
+      {
+        "id": "PAN_waterman",
+        "name": "C·沃特曼"
+      },
+      {
+        "id": "PAN_diaz",
+        "name": "I·迪亚斯"
+      },
+      {
+        "id": "PAN_tejada",
+        "name": "L·特哈达"
+      },
+      {
+        "id": "PAN_reyes",
+        "name": "A·雷耶斯"
+      }
+    ]
+  }
+]

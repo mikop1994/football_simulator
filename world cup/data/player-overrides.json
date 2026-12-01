@@ -1,0 +1,2283 @@
+{
+  "MEX_07": {
+    "rating": 76,
+    "positions": [
+      "CDM",
+      "CM",
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "MEX_08": {
+    "rating": 79,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "MEX_14": {
+    "rating": 75,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "MEX_15": {
+    "rating": 77,
+    "positions": [
+      "CB",
+      "RB"
+    ],
+    "source": "game-estimate"
+  },
+  "MEX_19": {
+    "rating": 76,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "MEX_22": {
+    "rating": 73,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "MEX_24": {
+    "rating": 77,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_02": {
+    "rating": 68,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_03": {
+    "rating": 68,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_04": {
+    "rating": 76,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_05": {
+    "rating": 72,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_06": {
+    "rating": 73,
+    "positions": [
+      "LB",
+      "LWB",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_07": {
+    "rating": 74,
+    "positions": [
+      "LW",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_08": {
+    "rating": 70,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_10": {
+    "rating": 75,
+    "positions": [
+      "LW",
+      "CAM",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_11": {
+    "rating": 72,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_12": {
+    "rating": 69,
+    "positions": [
+      "LW",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_14": {
+    "rating": 73,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_15": {
+    "rating": 72,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_17": {
+    "rating": 71,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_19": {
+    "rating": 71,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_20": {
+    "rating": 74,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_23": {
+    "rating": 73,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_25": {
+    "rating": 69,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_26": {
+    "rating": 70,
+    "positions": [
+      "LB",
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "KOR_14": {
+    "rating": 70,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "KOR_22": {
+    "rating": 76,
+    "positions": [
+      "RB",
+      "LB",
+      "RWB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "CZE_08": {
+    "rating": 75,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "CZE_24": {
+    "rating": 68,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "CZE_25": {
+    "rating": 65,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "BIH_13": {
+    "rating": 71,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "BIH_14": {
+    "rating": 74,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "BIH_21": {
+    "rating": 73,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "BIH_26": {
+    "rating": 69,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "QAT_04": {
+    "rating": 66,
+    "positions": [
+      "CB",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "QAT_07": {
+    "rating": 68,
+    "positions": [
+      "ST",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "QAT_13": {
+    "rating": 64,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "QAT_18": {
+    "rating": 66,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "QAT_24": {
+    "rating": 63,
+    "positions": [
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "QAT_25": {
+    "rating": 63,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "QAT_26": {
+    "rating": 62,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "BRA_10": {
+    "rating": 84,
+    "positions": [
+      "CAM",
+      "LW",
+      "CF"
+    ],
+    "source": "game-estimate"
+  },
+  "BRA_12": {
+    "rating": 79,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "BRA_13": {
+    "rating": 78,
+    "positions": [
+      "CB",
+      "RB"
+    ],
+    "source": "game-estimate"
+  },
+  "BRA_15": {
+    "rating": 80,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "BRA_16": {
+    "rating": 81,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "BRA_18": {
+    "rating": 78,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "BRA_21": {
+    "rating": 82,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "source": "game-estimate"
+  },
+  "BRA_26": {
+    "rating": 77,
+    "positions": [
+      "RW",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "MAR_19": {
+    "rating": 73,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "MAR_26": {
+    "rating": 76,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_03": {
+    "rating": 61,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_06": {
+    "rating": 65,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_09": {
+    "rating": 70,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_13": {
+    "rating": 66,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_14": {
+    "rating": 65,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_15": {
+    "rating": 65,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_19": {
+    "rating": 64,
+    "positions": [
+      "ST",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_25": {
+    "rating": 65,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_26": {
+    "rating": 66,
+    "positions": [
+      "RW",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "SCO_08": {
+    "rating": 64,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_04": {
+    "rating": 74,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_05": {
+    "rating": 75,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_06": {
+    "rating": 77,
+    "positions": [
+      "CB",
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_07": {
+    "rating": 76,
+    "positions": [
+      "LW",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_11": {
+    "rating": 75,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_15": {
+    "rating": 81,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_16": {
+    "rating": 75,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_24": {
+    "rating": 70,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "PAR_25": {
+    "rating": 74,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "AUS_02": {
+    "rating": 72,
+    "positions": [
+      "CB",
+      "RB"
+    ],
+    "source": "game-estimate"
+  },
+  "AUS_06": {
+    "rating": 71,
+    "positions": [
+      "RB",
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_03": {
+    "rating": 65,
+    "positions": [
+      "RB",
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_04": {
+    "rating": 64,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_06": {
+    "rating": 65,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_09": {
+    "rating": 69,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_10": {
+    "rating": 67,
+    "positions": [
+      "CM",
+      "RB",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_11": {
+    "rating": 66,
+    "positions": [
+      "LW",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_12": {
+    "rating": 70,
+    "positions": [
+      "RW",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_14": {
+    "rating": 66,
+    "positions": [
+      "LW",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_16": {
+    "rating": 66,
+    "positions": [
+      "RW",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_19": {
+    "rating": 65,
+    "positions": [
+      "ST",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_20": {
+    "rating": 68,
+    "positions": [
+      "RB",
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_22": {
+    "rating": 64,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "CIV_04": {
+    "rating": 74,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "ECU_02": {
+    "rating": 75,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "ECU_13": {
+    "rating": 79,
+    "positions": [
+      "ST",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "ECU_15": {
+    "rating": 75,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "ECU_19": {
+    "rating": 77,
+    "positions": [
+      "RW",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "ECU_21": {
+    "rating": 76,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "ECU_25": {
+    "rating": 71,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "JPN_05": {
+    "rating": 70,
+    "positions": [
+      "LB",
+      "RB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "JPN_22": {
+    "rating": 78,
+    "positions": [
+      "CB",
+      "RB",
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_04": {
+    "rating": 68,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_09": {
+    "rating": 67,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_14": {
+    "rating": 65,
+    "positions": [
+      "LW",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_18": {
+    "rating": 64,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_19": {
+    "rating": 68,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_21": {
+    "rating": 69,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_24": {
+    "rating": 65,
+    "positions": [
+      "RW",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_02": {
+    "rating": 73,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_03": {
+    "rating": 73,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_04": {
+    "rating": 73,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_07": {
+    "rating": 78,
+    "positions": [
+      "LW",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_08": {
+    "rating": 76,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_09": {
+    "rating": 64,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_11": {
+    "rating": 71,
+    "positions": [
+      "LW",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_13": {
+    "rating": 74,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_14": {
+    "rating": 75,
+    "positions": [
+      "CDM",
+      "CM",
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_15": {
+    "rating": 70,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_17": {
+    "rating": 72,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_18": {
+    "rating": 72,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_19": {
+    "rating": 74,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_20": {
+    "rating": 76,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_21": {
+    "rating": 69,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_24": {
+    "rating": 68,
+    "positions": [
+      "RB"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_25": {
+    "rating": 77,
+    "positions": [
+      "RW",
+      "RM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_02": {
+    "rating": 71,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_03": {
+    "rating": 70,
+    "positions": [
+      "LB",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_04": {
+    "rating": 72,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_05": {
+    "rating": 71,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_06": {
+    "rating": 75,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_07": {
+    "rating": 74,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_08": {
+    "rating": 75,
+    "positions": [
+      "LW",
+      "RW",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_10": {
+    "rating": 76,
+    "positions": [
+      "LW",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_11": {
+    "rating": 71,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_13": {
+    "rating": 73,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_14": {
+    "rating": 74,
+    "positions": [
+      "CAM",
+      "CM",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_15": {
+    "rating": 72,
+    "positions": [
+      "CDM",
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_16": {
+    "rating": 74,
+    "positions": [
+      "LW",
+      "LM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_17": {
+    "rating": 67,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_18": {
+    "rating": 73,
+    "positions": [
+      "CAM",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_19": {
+    "rating": 70,
+    "positions": [
+      "CB",
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_20": {
+    "rating": 72,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_21": {
+    "rating": 73,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_23": {
+    "rating": 72,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_24": {
+    "rating": 71,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_25": {
+    "rating": 62,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_26": {
+    "rating": 62,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "NZL_10": {
+    "rating": 67,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "NZL_26": {
+    "rating": 65,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_02": {
+    "rating": 65,
+    "positions": [
+      "CB",
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_03": {
+    "rating": 66,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_06": {
+    "rating": 68,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_09": {
+    "rating": 67,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_11": {
+    "rating": 70,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_14": {
+    "rating": 71,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_15": {
+    "rating": 72,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_16": {
+    "rating": 65,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_17": {
+    "rating": 68,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_20": {
+    "rating": 71,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_25": {
+    "rating": 65,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_26": {
+    "rating": 69,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "KSA_02": {
+    "rating": 71,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "KSA_17": {
+    "rating": 69,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "KSA_19": {
+    "rating": 68,
+    "positions": [
+      "ST",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_03": {
+    "rating": 78,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_07": {
+    "rating": 81,
+    "positions": [
+      "CM",
+      "CAM",
+      "RM"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_10": {
+    "rating": 84,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_13": {
+    "rating": 75,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_14": {
+    "rating": 78,
+    "positions": [
+      "LW",
+      "RW",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_17": {
+    "rating": 75,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_18": {
+    "rating": 75,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_19": {
+    "rating": 73,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_22": {
+    "rating": 80,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_25": {
+    "rating": 73,
+    "positions": [
+      "CM",
+      "LM",
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "SEN_02": {
+    "rating": 76,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "SEN_04": {
+    "rating": 73,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_02": {
+    "rating": 67,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_03": {
+    "rating": 68,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_04": {
+    "rating": 67,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_05": {
+    "rating": 67,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_06": {
+    "rating": 67,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_07": {
+    "rating": 66,
+    "positions": [
+      "CAM",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_10": {
+    "rating": 71,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_13": {
+    "rating": 65,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_15": {
+    "rating": 66,
+    "positions": [
+      "RW",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_18": {
+    "rating": 74,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_24": {
+    "rating": 63,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_25": {
+    "rating": 65,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_26": {
+    "rating": 66,
+    "positions": [
+      "RB",
+      "CB",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "ALG_03": {
+    "rating": 68,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "ALG_04": {
+    "rating": 72,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "ALG_05": {
+    "rating": 70,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "ALG_12": {
+    "rating": 71,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "ALG_20": {
+    "rating": 72,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "AUT_07": {
+    "rating": 78,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_02": {
+    "rating": 65,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_03": {
+    "rating": 67,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_04": {
+    "rating": 64,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_06": {
+    "rating": 64,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_07": {
+    "rating": 68,
+    "positions": [
+      "RW",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_08": {
+    "rating": 66,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_09": {
+    "rating": 72,
+    "positions": [
+      "ST",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_11": {
+    "rating": 65,
+    "positions": [
+      "LW",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_13": {
+    "rating": 68,
+    "positions": [
+      "LW",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_14": {
+    "rating": 65,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_15": {
+    "rating": 66,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_16": {
+    "rating": 64,
+    "positions": [
+      "CB",
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_17": {
+    "rating": 63,
+    "positions": [
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_18": {
+    "rating": 63,
+    "positions": [
+      "CM",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_19": {
+    "rating": 64,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_20": {
+    "rating": 65,
+    "positions": [
+      "LM",
+      "LWB",
+      "LB"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_21": {
+    "rating": 68,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_23": {
+    "rating": 67,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_24": {
+    "rating": 62,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_25": {
+    "rating": 63,
+    "positions": [
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_26": {
+    "rating": 62,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "COD_08": {
+    "rating": 73,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "COD_10": {
+    "rating": 75,
+    "positions": [
+      "RW",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "COD_11": {
+    "rating": 72,
+    "positions": [
+      "CAM",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "COD_15": {
+    "rating": 68,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "COD_19": {
+    "rating": 75,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "COD_24": {
+    "rating": 71,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_03": {
+    "rating": 70,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_04": {
+    "rating": 68,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_05": {
+    "rating": 68,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_06": {
+    "rating": 65,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_07": {
+    "rating": 72,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_08": {
+    "rating": 70,
+    "positions": [
+      "CAM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_09": {
+    "rating": 69,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_10": {
+    "rating": 68,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_11": {
+    "rating": 73,
+    "positions": [
+      "LW",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_13": {
+    "rating": 68,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_15": {
+    "rating": 68,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_17": {
+    "rating": 70,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_18": {
+    "rating": 67,
+    "positions": [
+      "CB",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_19": {
+    "rating": 69,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_20": {
+    "rating": 67,
+    "positions": [
+      "LW",
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_21": {
+    "rating": 71,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_23": {
+    "rating": 65,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_24": {
+    "rating": 63,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_25": {
+    "rating": 65,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_26": {
+    "rating": 62,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "COL_04": {
+    "rating": 74,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "COL_08": {
+    "rating": 77,
+    "positions": [
+      "CAM",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "COL_09": {
+    "rating": 80,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "COL_10": {
+    "rating": 81,
+    "positions": [
+      "CAM",
+      "CM",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "COL_18": {
+    "rating": 75,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "COL_19": {
+    "rating": 79,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "COL_26": {
+    "rating": 75,
+    "positions": [
+      "RW",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "GHA_23": {
+    "rating": 71,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_02": {
+    "rating": 68,
+    "positions": [
+      "RB",
+      "RWB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_04": {
+    "rating": 69,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_05": {
+    "rating": 68,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_06": {
+    "rating": 66,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_07": {
+    "rating": 69,
+    "positions": [
+      "LW",
+      "LM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_08": {
+    "rating": 74,
+    "positions": [
+      "CM",
+      "CDM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_09": {
+    "rating": 66,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_10": {
+    "rating": 70,
+    "positions": [
+      "ST",
+      "LW"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_11": {
+    "rating": 69,
+    "positions": [
+      "RW",
+      "RM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_13": {
+    "rating": 65,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_15": {
+    "rating": 67,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_18": {
+    "rating": 68,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_19": {
+    "rating": 67,
+    "positions": [
+      "LW",
+      "RW"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_21": {
+    "rating": 66,
+    "positions": [
+      "LW",
+      "CAM"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_25": {
+    "rating": 66,
+    "positions": [
+      "CB"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_26": {
+    "rating": 66,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "source": "game-estimate"
+  },
+  "ARG_21": {
+    "rating": 80,
+    "positions": [
+      "ST"
+    ],
+    "source": "game-estimate"
+  },
+  "MEX_12": {
+    "rating": 76,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "MEX_13": {
+    "rating": 73,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_01": {
+    "rating": 76,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_16": {
+    "rating": 70,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "RSA_22": {
+    "rating": 68,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_01": {
+    "rating": 75,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_12": {
+    "rating": 72,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "IRN_22": {
+    "rating": 72,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_01": {
+    "rating": 75,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_16": {
+    "rating": 69,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "EGY_23": {
+    "rating": 73,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_01": {
+    "rating": 71,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_12": {
+    "rating": 64,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "JOR_22": {
+    "rating": 67,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_01": {
+    "rating": 65,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_12": {
+    "rating": 71,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "IRQ_22": {
+    "rating": 65,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_01": {
+    "rating": 79,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "URU_12": {
+    "rating": 75,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "COL_12": {
+    "rating": 79,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_01": {
+    "rating": 71,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_12": {
+    "rating": 66,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "UZB_16": {
+    "rating": 65,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "ALG_01": {
+    "rating": 65,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "ALG_16": {
+    "rating": 71,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_01": {
+    "rating": 68,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_12": {
+    "rating": 62,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "CPV_23": {
+    "rating": 65,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_01": {
+    "rating": 68,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "CUR_26": {
+    "rating": 62,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "ECU_12": {
+    "rating": 71,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "PAN_12": {
+    "rating": 65,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_01": {
+    "rating": 63,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_16": {
+    "rating": 73,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "TUN_22": {
+    "rating": 65,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_12": {
+    "rating": 62,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "HAI_23": {
+    "rating": 61,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "GHA_16": {
+    "rating": 68,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  },
+  "KSA_21": {
+    "rating": 70,
+    "positions": [
+      "GK"
+    ],
+    "source": "game-estimate"
+  }
+}

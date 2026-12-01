@@ -1,332 +1,115 @@
-// ============================================================
-// 2026 世界杯足球小游戏 - 球员选秀逻辑（首发 + 替补）
-// ============================================================
-
 let selectedSlotIndex = -1;
 let slotAssignments = [];
 let assignedPlayerIds = new Set();
-let currentFilter = 'ALL';
+let currentFilter = 'FIT';
 let currentFormation = null;
 let allTeamPlayers = [];
 let playersByPos = { GK: [], DEF: [], MID: [], FWD: [] };
 
-// 替补相关状态
-let draftPhase = 'starters';        // 'starters' | 'bench'
-let benchAssignments = [];          // 5个替补槽位
-let selectedBenchIndex = -1;        // 选中的替补槽位
-const BENCH_SIZE = 5;
-
-function startDraft() {
+function startDraft(options = {}) {
   const team = TEAMS_DATA.find(t => t.id === Game.selectedTeam);
-  const formation = FORMATIONS.find(f => f.id === Game.selectedFormation);
-  if (!team || !formation) return;
-
-  Game.lineup = [];
-  Game.bench = [];
-  selectedSlotIndex = -1;
-  selectedBenchIndex = -1;
-  currentFormation = formation;
-  currentFilter = 'ALL';
-  draftPhase = 'starters';
-
-  // 获取所选球队的全部球员
-  allTeamPlayers = [...team.players];
-
-  // 按位置分组，每组按评分降序排列
+  currentFormation = FORMATIONS.find(f => f.id === Game.selectedFormation);
+  if (!team || !currentFormation) return;
+  allTeamPlayers = team.players;
+  if(Game.draftFormation && Game.draftFormation !== Game.selectedFormation)Game.draftUndo=null;
   playersByPos = { GK: [], DEF: [], MID: [], FWD: [] };
-  allTeamPlayers.forEach(p => {
-    if (playersByPos[p.position]) {
-      playersByPos[p.position].push(p);
-    }
+  allTeamPlayers.forEach(p => playersByPos[p.position].push(p));
+  const existing = options.preserve && (!Game.draftFormation || Game.draftFormation === Game.selectedFormation) ? (Game.draftSlots?.length ? Game.draftSlots : Game.lineup) : [];
+  const used = new Set();
+  slotAssignments = currentFormation.positions.map((slot, i) => {
+    const source = allTeamPlayers.find(p => p.id === existing[i]?.id);
+    if (!source || used.has(source.id)) return null;
+    used.add(source.id); return assignToPosition(source, slot);
   });
-  Object.keys(playersByPos).forEach(pos => {
-    playersByPos[pos].sort((a, b) => b.rating - a.rating);
-  });
-
-  // 初始化槽位
-  slotAssignments = new Array(formation.positions.length).fill(null);
-  benchAssignments = new Array(BENCH_SIZE).fill(null);
-  assignedPlayerIds = new Set();
-
-  // 显示球队信息
-  const draftTeam = $('draft-team');
-  const isTextFlag = /^[A-Za-z]{2,4}$/.test(team.flag);
-  draftTeam.innerHTML = `
-    <div class="draft-team-flag${isTextFlag ? ' text-flag' : ''}">${team.flag}</div>
-    <div class="draft-team-name">${team.name} · 选择阵容</div>
-  `;
-
-  // 界面阶段切换：显示首发槽位，隐藏替补槽位
-  $('slot-grid-section').style.display = '';
-  $('bench-grid-section').style.display = 'none';
-  const hint = $('draft-phase-hint');
-  hint.textContent = '先选出11名首发球员';
-  hint.className = 'draft-phase-hint';
-
-  // 渲染选择界面
-  renderPoolTabs();
-  renderPlayerPool();
-  renderSlotGrid();
-  updateProgress();
-  $('draft-complete').classList.add('hidden');
+  selectedSlotIndex = slotAssignments.findIndex(p => !p);
+  currentFilter = selectedSlotIndex >= 0 ? 'FIT' : 'ALL';
+  $('draft-team').innerHTML = `<span class="draft-team-name">${h(team.flag)} ${h(team.name)} · ${h(currentFormation.name)}</span>`;
+  updateDraft();
 }
-
-// ========== 球员池 ==========
-
+function updateDraft() {
+  assignedPlayerIds = new Set(slotAssignments.filter(Boolean).map(p => p.id));
+  Game.draftSlots = cloneMatchValue(slotAssignments);
+  Game.draftFormation = Game.selectedFormation;
+  Game.lineup = slotAssignments.every(Boolean) ? cloneMatchValue(slotAssignments) : [];
+  Game.bench = allTeamPlayers.filter(p => !assignedPlayerIds.has(p.id));
+  renderSlotGrid(); renderPoolTabs(); renderPlayerPool(); updateProgress(); saveGame();
+}
 function renderPoolTabs() {
-  const container = $('pool-tabs');
-  const total = Object.values(playersByPos).reduce((sum, arr) => sum + arr.length, 0);
+  const slot = currentFormation?.positions[selectedSlotIndex];
+  if ($('pool-current-slot')) $('pool-current-slot').textContent = slot ? `为${slot.label}选择球员` : '球员名单';
   const tabs = [
-    { key: 'ALL', label: '全部', count: total },
-    { key: 'GK', label: '🧤 门将', count: playersByPos.GK.length },
-    { key: 'DEF', label: '🛡️ 后卫', count: playersByPos.DEF.length },
-    { key: 'MID', label: '⚡ 中场', count: playersByPos.MID.length },
-    { key: 'FWD', label: '⚽ 前锋', count: playersByPos.FWD.length },
+    ...(slot ? [{ key: 'FIT', label: `适配${slot.label}`, count: allTeamPlayers.filter(p => positionFactor(p, slot) === 1).length }] : []),
+    { key: 'ALL', label: '全部', count: allTeamPlayers.length },
+    ...Object.entries({ GK:'门将', DEF:'后卫', MID:'中场', FWD:'前锋' }).map(([key,label]) => ({ key, label, count: playersByPos[key].length }))
   ];
-
-  container.innerHTML = tabs.map(t => `
-    <div class="pool-tab ${currentFilter === t.key ? 'active' : ''}" data-filter="${t.key}" onclick="onFilterClick('${t.key}')">
-      ${t.label} <span class="tab-count">${t.count}</span>
-    </div>
-  `).join('');
+  $('pool-tabs').innerHTML = tabs.map(t => `<button class="pool-tab ${currentFilter === t.key ? 'active' : ''}" aria-pressed="${currentFilter === t.key}" onclick="onFilterClick('${t.key}')">${h(t.label)} <span class="tab-count">${t.count}</span></button>`).join('');
 }
-
-function onFilterClick(filter) {
-  currentFilter = filter;
-  renderPoolTabs();
-  renderPlayerPool();
-}
-
+function onFilterClick(filter) { currentFilter = filter; renderPoolTabs(); renderPlayerPool(); }
 function renderPlayerPool() {
-  const grid = $('player-grid');
-
-  let players;
-  if (currentFilter === 'ALL') {
-    players = [...playersByPos.GK, ...playersByPos.DEF, ...playersByPos.MID, ...playersByPos.FWD];
-  } else {
-    players = playersByPos[currentFilter] || [];
-  }
-
-  if (players.length === 0) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text-muted);font-size:0.85rem">该位置暂无球员</div>`;
-    return;
-  }
-
-  grid.innerHTML = players.map(p => {
-    const isAssigned = assignedPlayerIds.has(p.id);
-    return `
-      <div class="player-card ${isAssigned ? 'assigned' : ''}" onclick="${isAssigned ? '' : `onPlayerClick('${p.id}')`}" title="${p.name}">
-        <div class="pc-name">${p.name}</div>
-        <div class="pc-pos ${p.position}">${p.position}</div>
-        <div class="pc-rating">${p.rating}</div>
-        <div class="pc-stars">${stars(p.rating)}</div>
-      </div>
-    `;
-  }).join('');
+  const slot = currentFormation?.positions[selectedSlotIndex];
+  let players = allTeamPlayers.filter(p => currentFilter === 'ALL' || (currentFilter === 'FIT' ? !slot || positionFactor(p, slot) === 1 : p.position === currentFilter));
+  const search = ($('player-search')?.value || '').trim().toLowerCase();
+  if (search) players = players.filter(p => `${p.name} ${p.officialName} ${positionsText(p)} ${preferredPositions(p).join(' ')}`.toLowerCase().includes(search));
+  players = [...players].sort((a, b) => Number(assignedPlayerIds.has(a.id)) - Number(assignedPlayerIds.has(b.id)) ||
+    (slot ? effectiveRating(b, slot) - effectiveRating(a, slot) : b.rating - a.rating));
+  $('player-grid').innerHTML = players.length ? players.map(p => {
+    const used = assignedPlayerIds.has(p.id), factor = slot ? positionFactor(p, slot) : 1;
+    return `<button class="player-card ${used ? 'assigned' : ''} ${factor < 1 ? 'out-of-position' : ''}" data-player-id="${p.id}" ${used ? 'disabled' : ''} onclick="onPlayerClick('${p.id}')" title="${h(p.name)} · ${h(positionsText(p))}">
+      <span class="pc-name">${h(p.name)}</span><span class="pc-positions">${h(positionsText(p))}</span>
+      <strong class="pc-rating">${displayRating(slot ? effectiveRating(p, slot) : p.rating)}</strong>
+      <span class="${factor === 1 ? 'fit-good' : 'fit-warning'}">${used ? '已在首发' : slot ? (factor === 1 ? '适配 · 100%' : `原能力${p.rating} · 60%`) : '基础能力'}</span></button>`;
+  }).join('') : '<p class="empty-state">没有符合筛选的球员，可切换“全部”或修改搜索。</p>';
 }
-
-// ========== 首发槽位 ==========
-
 function renderSlotGrid() {
-  const grid = $('slot-grid');
-  const formation = currentFormation;
-  if (!formation) return;
-
-  grid.innerHTML = formation.positions.map((pos, i) => {
-    const player = slotAssignments[i];
-    const isSelected = selectedSlotIndex === i;
-    const isFilled = player !== null;
-    const icon = pos.role === 'GK' ? '🧤' : pos.role === 'DEF' ? '🛡️' : pos.role === 'MID' ? '⚡' : '⚽';
-
-    let content;
-    if (isFilled) {
-      content = `
-        <div class="slot-icon">${icon}</div>
-        <div class="slot-label">${pos.label}</div>
-        <div class="slot-player-name">${player.name}</div>
-        <div class="slot-player-rating">${player.rating}</div>
-        <div class="slot-pos-tag ${player.position}">${player.position}</div>
-      `;
-    } else {
-      content = `
-        <div class="slot-icon">${icon}</div>
-        <div class="slot-label">${pos.label}</div>
-        <div class="slot-empty-text">点击选择</div>
-        <div class="slot-pos-tag ${pos.role}">${pos.role}</div>
-      `;
-    }
-
-    return `
-      <div class="slot-card ${isSelected ? 'selected' : ''} ${isFilled ? 'filled' : ''}" onclick="onSlotClick(${i})">
-        ${content}
-      </div>
-    `;
+  $('slot-grid').innerHTML = currentFormation.positions.map((slot, i) => {
+    const p = slotAssignments[i];
+    return `<div class="slot-cell"><button class="slot-card ${selectedSlotIndex === i ? 'selected' : ''} ${p ? 'filled' : ''}" aria-pressed="${selectedSlotIndex === i}" onclick="onSlotClick(${i})">
+      <span class="slot-label">${h(slot.label)} <small>${slot.code}</small></span>
+      <span class="slot-player-name">${p ? h(p.name) : '选择球员'}</span>
+      ${p ? `<strong class="slot-player-rating">${displayRating(p.rating)}</strong><span class="${p.adaptation === 1 ? 'fit-good' : 'fit-warning'}">${p.adaptation === 1 ? '适配 · 100%' : '非适配 · 60%'}</span>` : '<span class="slot-empty-text">点击后推荐适配球员</span>'}
+      </button>${p ? `<button class="slot-remove" aria-label="移除${h(p.name)}" onclick="removeDraftPlayer(${i})">×</button>` : ''}</div>`;
   }).join('');
 }
-
-// ========== 替补槽位 ==========
-
-function renderBenchGrid() {
-  const grid = $('bench-grid');
-  if (!grid) return;
-
-  grid.innerHTML = benchAssignments.map((player, i) => {
-    const isSelected = selectedBenchIndex === i;
-    const isFilled = player !== null;
-
-    let content;
-    if (isFilled) {
-      content = `
-        <div class="slot-icon">🪑</div>
-        <div class="slot-label">替补 ${i + 1}</div>
-        <div class="slot-player-name">${player.name}</div>
-        <div class="slot-player-rating">${player.rating}</div>
-        <div class="slot-pos-tag ${player.position}">${player.position}</div>
-      `;
-    } else {
-      content = `
-        <div class="slot-icon">🪑</div>
-        <div class="slot-label">替补 ${i + 1}</div>
-        <div class="slot-empty-text">点击选择</div>
-      `;
-    }
-
-    return `
-      <div class="slot-card bench-card ${isSelected ? 'selected' : ''} ${isFilled ? 'filled' : ''}" onclick="onBenchSlotClick(${i})">
-        ${content}
-      </div>
-    `;
-  }).join('');
-}
-
-// ========== 交互事件 ==========
-
 function onSlotClick(index) {
-  if (draftPhase !== 'starters') return;
-
-  const player = slotAssignments[index];
-
-  if (player !== null) {
-    // 槽位已有球员 → 取消分配
-    assignedPlayerIds.delete(player.id);
-    slotAssignments[index] = null;
-    selectedSlotIndex = -1;
-    renderSlotGrid();
-    renderPlayerPool();
-    updateProgress();
-    return;
-  }
-
-  // 切换选中状态
-  selectedSlotIndex = (selectedSlotIndex === index) ? -1 : index;
-  renderSlotGrid();
+  selectedSlotIndex = index; currentFilter = 'FIT';
+  if ($('player-search')) $('player-search').value = '';
+  renderSlotGrid(); renderPoolTabs(); renderPlayerPool(); updateProgress();
+  if(window.innerWidth < 760)document.querySelector('.player-pool-section').scrollIntoView({behavior:'smooth',block:'start'});
 }
-
-function onBenchSlotClick(index) {
-  if (draftPhase !== 'bench') return;
-
-  const player = benchAssignments[index];
-
-  if (player !== null) {
-    // 槽位已有球员 → 取消分配
-    assignedPlayerIds.delete(player.id);
-    benchAssignments[index] = null;
-    selectedBenchIndex = -1;
-    renderBenchGrid();
-    renderPlayerPool();
-    updateProgress();
-    return;
-  }
-
-  // 切换选中状态
-  selectedBenchIndex = (selectedBenchIndex === index) ? -1 : index;
-  renderBenchGrid();
+function removeDraftPlayer(index) {
+  slotAssignments[index] = null; selectedSlotIndex = index; currentFilter = 'FIT'; updateDraft();
 }
-
-function onPlayerClick(playerId) {
-  const player = allTeamPlayers.find(p => p.id === playerId);
-  if (!player) return;
-
-  // 球员已被分配（首发或替补）
-  if (assignedPlayerIds.has(player.id)) return;
-
-  if (draftPhase === 'starters') {
-    if (selectedSlotIndex === -1) return; // 没有选中任何槽位
-    slotAssignments[selectedSlotIndex] = player;
-    assignedPlayerIds.add(player.id);
-    selectedSlotIndex = -1;
-    renderSlotGrid();
-  } else if (draftPhase === 'bench') {
-    // 未选中槽位 → 自动填入第一个空位；已选中 → 填入该槽位
-    let targetIndex = selectedBenchIndex;
-    if (targetIndex === -1) {
-      targetIndex = benchAssignments.findIndex(s => s === null);
-      if (targetIndex === -1) return; // 替补已满
-    }
-    benchAssignments[targetIndex] = player;
-    assignedPlayerIds.add(player.id);
-    selectedBenchIndex = -1;
-    renderBenchGrid();
-  } else {
-    return;
-  }
-
-  renderPlayerPool();
-  updateProgress();
+function onPlayerClick(id) {
+  if (assignedPlayerIds.has(id)) return;
+  if (selectedSlotIndex < 0) selectedSlotIndex = slotAssignments.findIndex(p => !p);
+  const player = allTeamPlayers.find(p => p.id === id);
+  if (selectedSlotIndex < 0 || !player) { $('draft-phase-hint').textContent = '先选择要替换的首发位置'; return; }
+  slotAssignments[selectedSlotIndex] = assignToPosition(player, currentFormation.positions[selectedSlotIndex]);
+  const next = slotAssignments.findIndex((p, i) => !p && i > selectedSlotIndex);
+  selectedSlotIndex = next >= 0 ? next : slotAssignments.findIndex(p => !p);
+  currentFilter = selectedSlotIndex >= 0 ? 'FIT' : 'ALL';
+  if ($('player-search')) $('player-search').value = '';
+  updateDraft();
 }
-
-// ========== 阶段切换 ==========
-
-function enterBenchPhase() {
-  draftPhase = 'bench';
-  selectedSlotIndex = -1;
-  selectedBenchIndex = -1;
-
-  // 切换界面：隐藏首发槽位，显示替补槽位
-  $('slot-grid-section').style.display = 'none';
-  $('bench-grid-section').style.display = '';
-
-  const hint = $('draft-phase-hint');
-  hint.textContent = '首发已就位！再从剩余球员中选出5名替补';
-  hint.className = 'draft-phase-hint bench';
-
-  // 重置筛选并重新渲染
-  currentFilter = 'ALL';
-  renderPoolTabs();
-  renderBenchGrid();
-  renderPlayerPool();
+function recommendDraft() {
+  Game.draftUndo = cloneMatchValue(slotAssignments);
+  slotAssignments = generateAILineup(TEAMS_DATA.find(t => t.id === Game.selectedTeam), Game.selectedFormation);
+  selectedSlotIndex = -1; currentFilter = 'ALL'; updateDraft();
 }
-
-// ========== 进度与完成 ==========
-
+function undoRecommendedDraft() {
+  if (!Game.draftUndo) return;
+  slotAssignments = cloneMatchValue(Game.draftUndo); Game.draftUndo = null;
+  selectedSlotIndex = slotAssignments.findIndex(p => !p); currentFilter = selectedSlotIndex >= 0 ? 'FIT' : 'ALL'; updateDraft();
+}
 function updateProgress() {
-  if (draftPhase === 'starters') {
-    const filled = slotAssignments.filter(s => s !== null).length;
-    const total = slotAssignments.length;
-    $('selection-count').textContent = `${filled}/${total}`;
-
-    if (filled === total) {
-      // 全部填满，保存阵容到 Game.lineup，进入替补阶段
-      Game.lineup = slotAssignments.map(s => ({ ...s }));
-      enterBenchPhase();
-      return;
-    }
-    $('draft-complete').classList.add('hidden');
-  } else {
-    const filled = benchAssignments.filter(s => s !== null).length;
-    $('bench-selection-count').textContent = `${filled}/${BENCH_SIZE}`;
-
-    if (filled === BENCH_SIZE) {
-      // 替补选满，保存到 Game.bench
-      Game.bench = benchAssignments.map(s => ({ ...s }));
-      $('draft-complete').classList.remove('hidden');
-    } else {
-      $('draft-complete').classList.add('hidden');
-    }
-  }
+  const count = slotAssignments.filter(Boolean).length;
+  $('selection-count').textContent = `${count}/11`;
+  $('draft-phase-hint').textContent = selectedSlotIndex >= 0 ? `正在选择${currentFormation.positions[selectedSlotIndex].label} · 适配100%，其余60%` : '首发已就位，点击任意位置仍可调整';
+  $('draft-complete').classList.toggle('hidden', count !== 11);
+  $('undo-recommend').disabled = !Game.draftUndo;
+  $('bench-grid-section').style.display = count === 11 ? '' : 'none';
+  $('bench-selection-count').textContent = `${Game.bench.length}人`;
+  $('bench-grid').innerHTML = Game.bench.map(p => `<span class="bench-item">${h(p.name)} <small>${h(preferredPositions(p).join('/'))}</small> <strong>${p.rating}</strong></span>`).join('');
 }
-
-// 查看阵容
-function viewLineup() {
-  showLineup();
-}
+function viewLineup() { if (slotAssignments.every(Boolean) && slotAssignments.length === 11) { showLineup(); saveGame(); } }
+function editLineup() { showScreen('screen-draft'); startDraft({ preserve: true }); }
