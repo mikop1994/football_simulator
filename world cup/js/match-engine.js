@@ -6,6 +6,7 @@ const TACTICS = {
   defense: { name: '防守', intensity: -0.5, possession: 0.98, description: '适度回收，保留部分进攻出口' },
   'all-defense': { name: '全力防守', intensity: -1, possession: 0.96, description: '深度回收，明显牺牲进攻机会' }
 };
+const FITNESS_RULES_VERSION=2;
 
 function cloneMatchValue(value) { return JSON.parse(JSON.stringify(value)); }
 function liveRandom(match) {
@@ -13,6 +14,131 @@ function liveRandom(match) {
   return match.rngState / 4294967296;
 }
 function activePlayers(side) { return side.lineup.filter(Boolean); }
+function matchFormationId(side) {
+  return FORMATIONS.find(f => f.positions.map(p => p.code).join(',') === side.slotCodes.join(','))?.id || null;
+}
+function ensureMatchFitness(match) {
+  for (const side of Object.values(match.sides)) {
+    side.formationId ||= matchFormationId(side);
+    if (side.fitness) continue;
+    const present = [...activePlayers(side), ...side.bench];
+    const missingIds = [...side.sentOff, ...side.substitutedOut].filter(id => !present.some(p => p.id === id));
+    const missing = typeof TEAMS_DATA === 'undefined' ? [] : TEAMS_DATA.flatMap(t => t.players).filter(p => missingIds.includes(p.id));
+    side.squad = cloneMatchValue([...present, ...missing]);
+    side.fitness = Object.fromEntries(side.squad.map(p => [p.id, { stamina: 100, minutes: 0 }]));
+    // Older saves have no fitness. Replay only participation, without rerolling events.
+    const onField = new Map(activePlayers(side).map(p => [p.id, p.slotPosition]));
+    const teamEvents = match.events.filter(e => e.team === side.teamId);
+    for (const e of [...teamEvents].reverse()) {
+      if (e.type === 'substitution') { onField.delete(e.player_id); onField.set(e.outId, e.slotPosition); }
+      if (e.type === 'red') onField.set(e.player_id, 'CM');
+    }
+    for (let minute = 1; minute <= match.minute; minute++) {
+      teamEvents.filter(e => e.minute === minute).forEach(e => {
+        if (e.type === 'substitution') { onField.delete(e.outId); onField.set(e.player_id, e.slotPosition); }
+        if (e.type === 'red') onField.delete(e.player_id);
+      });
+      for (const [id, slot] of onField) {
+        const p = side.squad.find(p => p.id === id);
+        if (!p) continue;
+        side.fitness[id].minutes++;
+        side.fitness[id].stamina = Math.max(0, side.fitness[id].stamina - staminaLoss(p, slot, minute));
+      }
+    }
+  }
+  if(match.fitnessRulesVersion!==FITNESS_RULES_VERSION){
+    for(const side of Object.values(match.sides))for(const p of activePlayers(side)){
+      if(p.slotPosition!=='GK'||!preferredPositions(p).includes('GK'))continue;
+      const fitness=side.fitness[p.id];let consumed=0;
+      for(let minute=Math.max(1,match.minute-fitness.minutes+1);minute<=match.minute;minute++)consumed+=staminaLoss(p,'GK',minute);
+      fitness.stamina=Math.max(fitness.stamina,100-consumed);
+    }
+    match.fitnessRulesVersion=FITNESS_RULES_VERSION;
+  }
+}
+function staminaLoss(player, slot, minute) {
+  const physical = player.baseAttributes?.physical ?? player.physical ?? 75;
+  if(slot==='GK'){
+    const load=Math.max(.9,Math.min(1.1,1+(65-physical)*.002));
+    return (minute<=45?.045:minute<=90?.07:.085)*load;
+  }
+  const endurance=Math.max(.6,Math.min(1.6,Math.exp((75-physical)*.02)));
+  return (minute <= 45 ? 0.28 : minute <= 90 ? 0.72 : 0.84) * endurance;
+}
+function matchPlayerAttributes(side, player, slot = player.slotPosition) {
+  const base=player.baseAttributes||player,factor=positionFactor(player,slot);
+  const assigned={...player,baseAttributes:base,position:POSITION_ROLES[slot],slotPosition:slot,adaptation:factor,rating:base.rating*factor};
+  const stamina=Math.max(0,Math.min(100,side.fitness?.[player.id]?.stamina??100));
+  for(const [key,floor] of Object.entries({pace:.6,shooting:.8,passing:.8,dribbling:.8,defending:.6})){
+    assigned[key]=(base[key]??base.rating)*factor*(floor+(1-floor)*stamina/100);
+  }
+  // Physical is a fixed, original attribute: neither fatigue nor a formation
+  // change may alter the endurance input.
+  assigned.physical=base.physical??base.rating;
+  assigned.rating=positionContribution(assigned);
+  return assigned;
+}
+function matchPlayerRating(side, player, slot = player.slotPosition) { return matchPlayerAttributes(side,player,slot).rating; }
+function matchPlayerStats(match, sideKey, player) {
+  const side = match.sides[sideKey], events = match.events;
+  const goals = events.filter(e => e.type === 'goal' && e.player_id === player.id && !e.isOwnGoal).length;
+  const assists = events.filter(e => e.type === 'goal' && e.assist_id === player.id).length;
+  const yellows = side.yellows[player.id] || 0, red = side.sentOff.includes(player.id);
+  const ownGoals = events.filter(e => e.type === 'goal' && e.player_id === player.id && e.isOwnGoal).length;
+  const fitness = side.fitness?.[player.id] || { stamina: 100, minutes: 0 };
+  return { ...fitness, goals, assists, yellows, red,
+    rating: Math.max(1, Math.min(10, 6 + goals + assists * 0.6 - yellows * 0.3 - (red ? 1.2 : 0) - ownGoals * 0.8)) };
+}
+function changeMatchFormation(match, sideKey, formationId, playerIds = null) {
+  const side = match.sides[sideKey], formation = FORMATIONS.find(f => f.id === formationId);
+  if (!side || !formation || !canManageMatch(match)) return { ok: false, message: '请先暂停比赛' };
+  const currentIds=side.lineup.map(p=>p?.id||null),ids=playerIds??currentIds;
+  const normalized=list=>JSON.stringify([...list].map(id=>id??'').sort());
+  if(!Array.isArray(ids)||ids.length!==11||normalized(ids)!==normalized(currentIds))return {ok:false,message:'请使用当前场上球员，保留红牌空位'};
+  if(side.formationId===formationId&&ids.every((id,i)=>id===currentIds[i]))return {ok:true,message:''};
+  const players=new Map(activePlayers(side).map(p=>[p.id,p]));
+  const reposition=side.formationId===formationId;
+  side.lineup=ids.map((id,i)=>id?assignToPosition(players.get(id),formation.positions[i]):null);
+  side.slotCodes = formation.positions.map(p => p.code); side.formationId = formationId;
+  liveEvent(match, 'formation', { side: sideKey, team: side.teamId, formation: formationId, reposition });
+  return { ok: true, message: reposition?'站位已调整':`已改为 ${formationId}` };
+}
+function applyMatchPlan(match,sideKey,formationId,playerIds,replacementPairs=[]) {
+  const side=match.sides[sideKey],formation=FORMATIONS.find(f=>f.id===formationId);
+  if(!side||!formation||!canManageMatch(match))return {ok:false,message:'请先暂停比赛'};
+  if(!Array.isArray(playerIds)||playerIds.length!==11)return {ok:false,message:'阵容不完整'};
+  const current=activePlayers(side),ids=playerIds.filter(Boolean),allowed=new Map([...current,...side.bench].map(p=>[p.id,p]));
+  if(ids.length!==current.length)return {ok:false,message:'红牌空位不能补人'};
+  if(new Set(ids).size!==ids.length||ids.some(id=>!allowed.has(id)||side.sentOff.includes(id)||side.substitutedOut.includes(id)))return {ok:false,message:'球员不可重复或重新登场'};
+  const currentIds=new Set(current.map(p=>p.id)),incoming=ids.filter(id=>!currentIds.has(id));
+  const outgoing=current.filter(p=>!ids.includes(p.id));
+  if(incoming.length!==outgoing.length)return {ok:false,message:'换人名单不完整'};
+  if(match.status!=='prematch'&&side.usedSubs+incoming.length>substitutionLimit(match))return {ok:false,message:`只剩${substitutionLimit(match)-side.usedSubs}个换人名额`};
+  // Validate the whole plan before touching the live state. Substitutions and
+  // repositioning share one transaction, so a forward can replace a defender
+  // and take any final slot without an intermediate position penalty.
+  const next=cloneMatchValue(match),nextSide=next.sides[sideKey],subStart=nextSide.substitutions.length,eventStart=next.events.length;
+  const replaced=new Set();
+  for(let i=0;i<incoming.length;i++){
+    const requested=Array.isArray(replacementPairs)?replacementPairs.find(pair=>pair.inId===incoming[i]):null;
+    const out=outgoing.find(p=>p.id===requested?.outId&&!replaced.has(p.id))||outgoing.find(p=>!replaced.has(p.id));
+    const outIndex=nextSide.lineup.findIndex(p=>p?.id===out.id);replaced.add(out.id);
+    const result=substituteMatchPlayer(next,sideKey,outIndex,incoming[i]);
+    if(!result.ok)return result;
+  }
+  const changed=changeMatchFormation(next,sideKey,formationId,playerIds);
+  if(!changed.ok)return changed;
+  for(const record of nextSide.substitutions.slice(subStart)){
+    const index=playerIds.indexOf(record.in.id),p=nextSide.lineup[index];
+    record.slotPosition=formation.positions[index].code;
+    record.in={...compactMatchPlayer(p),matchRating:matchPlayerRating(nextSide,p)};
+  }
+  for(const event of next.events.slice(eventStart).filter(e=>e.type==='substitution')){
+    const index=playerIds.indexOf(event.player_id);event.slotPosition=formation.positions[index].code;event.adaptation=nextSide.lineup[index].adaptation;
+  }
+  Object.assign(side,nextSide);match.events=next.events;
+  return {ok:true,message:incoming.length?`已换${incoming.length}人`:changed.message,substitutions:incoming.length};
+}
 function liveEvent(match, type, details = {}) {
   const event = { id: match.events.length + 1, minute: match.minute, phase: match.phase, type, ...details };
   match.events.push(event);
@@ -27,12 +153,14 @@ function createMatchState(home, away, homeLineup, awayLineup, homeBench, awayBen
       usedSubs: 0, substitutions: [], substitutedOut: [], sentOff: [], yellows: {}, possessionTotal: 0,
       shots: 0, shotsOnTarget: 0 };
   }
-  return { id: options.id || `${home}-${away}-${Date.now()}`, descriptor: options.descriptor || null,
+  const match = { id: options.id || `${home}-${away}-${Date.now()}`, descriptor: options.descriptor || null,
     home, away, knockout: Boolean(options.knockout), userSide: options.userSide || null,
     minute: 0, phase: 'regular', status: 'prematch', breakType: null,
     extraTimeStarted: false, regularScore: null, score: { home: 0, away: 0 }, penalties: null,
     events: [], committed: false, rngState: (options.seed ?? Math.floor(Math.random() * 4294967295)) >>> 0,
     sides: { home: side(home, homeLineup, homeBench, options.homeTactic), away: side(away, awayLineup, awayBench, options.awayTactic) } };
+  ensureMatchFitness(match);
+  return match;
 }
 function canManageMatch(match) { return ['prematch', 'paused', 'break'].includes(match.status) && match.phase !== 'penalties'; }
 function substitutionLimit(match) { return match.extraTimeStarted ? 6 : 5; }
@@ -63,14 +191,17 @@ function substituteMatchPlayer(match, sideKey, outIndex, inId, targetIndex = out
   } else {
     side.usedSubs++;
     side.substitutedOut.push(out.id);
-    side.substitutions.push({ minute: match.minute, slotPosition: slot, reason, in: compactMatchPlayer(assigned), out: compactMatchPlayer(out) });
+    side.substitutions.push({ minute: match.minute, slotPosition: slot, reason,
+      in: { ...compactMatchPlayer(assigned), matchRating: matchPlayerRating(side, assigned) },
+      out: { ...compactMatchPlayer(out), matchRating: matchPlayerRating(side, out) } });
     liveEvent(match, 'substitution', { side: sideKey, team: side.teamId, player_id: incoming.id, player_name: incoming.name,
       outId: out.id, outName: out.name, slotPosition: slot, adaptation: assigned.adaptation, reason });
   }
   return { ok: true, message: beforeKickoff ? '首发已调整，不占换人名额' : `换人完成，剩余${substitutionLimit(match) - side.usedSubs}个名额` };
 }
 function compactMatchPlayer(player) {
-  return { id: player.id, name: player.name, rating: player.rating, position: player.position, slotPosition: player.slotPosition };
+  return { id: player.id, name: player.name, rating: player.rating, shooting: player.shooting,
+    position: player.position, slotPosition: player.slotPosition };
 }
 function resumeMatchState(match) {
   if (match.status === 'finished' || match.status === 'playing') return false;
@@ -84,9 +215,9 @@ function resumeMatchState(match) {
   return true;
 }
 function pauseMatchState(match) { if (match.status === 'playing') { match.status = 'paused'; return true; } return false; }
-function chooseLivePlayer(match, players, weights) {
+function chooseLivePlayer(match, players, weights, attribute = 'rating') {
   if (!players.length) return null;
-  const chances = players.map(p => (weights[p.position] ?? 1) * Math.max(1, p.rating));
+  const chances = players.map(p => (weights[p.position] ?? 1) * Math.pow(Math.max(1, p[attribute]??p.rating),2));
   let roll = liveRandom(match) * chances.reduce((a, b) => a + b, 0);
   for (let i = 0; i < players.length; i++) { roll -= chances[i]; if (roll < 0) return players[i]; }
   return players[players.length - 1];
@@ -105,14 +236,15 @@ function issueLiveCard(match, sideKey, playerId, directRed = false) {
   }
 }
 function liveStrength(side) {
-  const players = activePlayers(side), tactic = TACTICS[side.tactic];
+  const players = activePlayers(side).map(p => matchPlayerAttributes(side,p)), tactic = TACTICS[side.tactic];
   const numbers = Math.pow(players.length / 11, 0.9);
   const goalkeeper = players.some(p => p.slotPosition === 'GK');
   // Separate actual ability from tactical intent. Tactics change opportunity
   // volume once; they do not multiply accuracy and finishing a second/third time.
-  return { attack: calcAttackStrength(players) * numbers,
-    defense: calcDefenseStrength(players) * numbers * (goalkeeper ? 1 : 0.62),
-    possession: Math.max(1, weightedStrength(players, { GK: 0.1, DEF: 0.6, MID: 1.4, FWD: 0.8 }) * tactic.possession * numbers), tactic };
+  const average=(weights,formula)=>weightedStrength(players.map(p=>({...p,rating:formula(p)})),weights);
+  return { attack: average({GK:.05,DEF:.3,MID:.9,FWD:1.2},p=>p.pace*.4+p.dribbling*.4+p.passing*.2)*numbers,
+    defense: average({GK:1.3,DEF:1.2,MID:.6,FWD:.15},p=>p.defending)*numbers*(goalkeeper?1:.62),
+    possession: Math.max(1,average({GK:.05,DEF:.6,MID:1.4,FWD:.8},p=>p.pace*.25+p.dribbling*.45+p.passing*.3)*tactic.possession*numbers), tactic };
 }
 function liveShotQuality(attack, defense) {
   const difference = attack - defense;
@@ -159,19 +291,23 @@ function liveChances(match) {
 }
 function simulateLiveShot(match, sideKey, attack, defense) {
   const side = match.sides[sideKey], otherKey = sideKey === 'home' ? 'away' : 'home', other = match.sides[otherKey];
-  const players = activePlayers(side), opponents = activePlayers(other);
+  const players = activePlayers(side).map(p=>matchPlayerAttributes(side,p)), opponents = activePlayers(other).map(p=>matchPlayerAttributes(other,p));
   if (!players.length || !opponents.length) return;
   side.shots++;
-  const { accuracy, conversion } = liveShotQuality(attack, defense);
+  // Choose the shooter before resolving the attempt. Finishing uses his current
+  // shooting, rather than rolling a goal from the team's overall rating.
+  const shooter=chooseLivePlayer(match,players,{GK:.015,DEF:1,MID:3,FWD:6},'shooting');
+  const { accuracy, conversion } = liveShotQuality(shooter.shooting, defense);
   if (liveRandom(match) >= accuracy) return;
   side.shotsOnTarget++;
   if (liveRandom(match) >= conversion) return;
   const ownGoal = liveRandom(match) < 0.03;
-  const scorer = ownGoal ? chooseLivePlayer(match, opponents, { GK: 0.5, DEF: 8, MID: 3, FWD: 1 })
-    : chooseLivePlayer(match, players, { GK: 0.015, DEF: 1, MID: 3, FWD: 6 });
+  const scorer = ownGoal ? chooseLivePlayer(match, opponents, { GK: 0.5, DEF: 8, MID: 3, FWD: 1 }) : shooter;
   match.score[sideKey]++;
+  const assistant = ownGoal ? null : chooseLivePlayer(match, players.filter(p => p.id !== scorer.id), { GK: 0.05, DEF: 1, MID: 4, FWD: 3 },'passing');
   liveEvent(match, 'goal', { side: sideKey, team: side.teamId, playerTeam: ownGoal ? other.teamId : side.teamId,
     player_id: scorer.id, player_name: scorer.name, isOwnGoal: ownGoal,
+    assist_id: assistant?.id || null, assist_name: assistant?.name || null,
     score: { ...match.score } });
 }
 function liveAutoManager(match, sideKey) {
@@ -179,8 +315,8 @@ function liveAutoManager(match, sideKey) {
   const side = match.sides[sideKey], otherKey = sideKey === 'home' ? 'away' : 'home';
   const emptyKeeper = side.slotCodes.findIndex((code,i) => code === 'GK' && !side.lineup[i]);
   if (emptyKeeper >= 0 && side.usedSubs < substitutionLimit(match)) {
-    const keeper = side.bench.filter(p => positionFactor(p,'GK') === 1).sort((a,b) => b.rating-a.rating)[0];
-    const out = side.lineup.map((p,i)=>({p,i})).filter(x=>x.p).sort((a,b)=>a.p.rating-b.p.rating)[0];
+    const keeper = side.bench.filter(p => positionFactor(p,'GK') === 1).sort((a,b) => matchPlayerRating(side,b,'GK')-matchPlayerRating(side,a,'GK'))[0];
+    const out = side.lineup.map((p,i)=>({p,i})).filter(x=>x.p).sort((a,b)=>matchPlayerRating(side,a.p)-matchPlayerRating(side,b.p))[0];
     if (keeper && out) substituteMatchPlayer(match,sideKey,out.i,keeper.id,emptyKeeper,true,'goalkeeper-cover');
   }
   if (match.minute === 60 || match.minute === 75) {
@@ -194,14 +330,11 @@ function liveAutoManager(match, sideKey) {
     let best = null;
     side.bench.forEach(player => side.lineup.forEach((out, index) => {
       if (!out || side.slotCodes[index] === 'GK' || positionFactor(player, side.slotCodes[index]) !== 1) return;
-      const gain = effectiveRating(player, side.slotCodes[index]) - out.rating;
-      // With no fatigue model, a weaker fresh substitute has no fitness benefit.
-      // A small (<=2 points) drop is justified only to protect a booked player
-      // when level/ahead, reducing the risk of a second yellow.
+      const gain = matchPlayerRating(side, player, side.slotCodes[index]) - matchPlayerRating(side, out);
       const protectBooking = (side.yellows[out.id] || 0) > 0 && gain >= -2 && match.score[sideKey] >= match.score[otherKey];
       if (gain <= 0 && !protectBooking) return;
       const value = gain + (protectBooking ? 3 : 0);
-      if (!best || value > best.value) best = { index, id: player.id, value, reason: protectBooking ? 'protect-booking' : 'upgrade' };
+      if (!best || value > best.value) best = { index, id: player.id, value, reason: protectBooking ? 'protect-booking' : player.rating <= out.rating ? 'fresh-legs' : 'upgrade' };
     }));
     if (!best) break;
     substituteMatchPlayer(match, sideKey, best.index, best.id, best.index, true, best.reason);
@@ -213,14 +346,14 @@ function finishMatchState(match, reason = null) {
 }
 function beginLivePenalties(match) {
   const count = Math.min(activePlayers(match.sides.home).length, activePlayers(match.sides.away).length);
-  function takers(side) { return activePlayers(side).sort((a, b) => b.shooting - a.shooting).slice(0, count).map(compactMatchPlayer); }
+  function takers(side) { return activePlayers(side).map(p=>matchPlayerAttributes(side,p)).sort((a,b)=>b.shooting-a.shooting||a.id.localeCompare(b.id)).slice(0,count).map(compactMatchPlayer); }
   match.penalties = { home: 0, away: 0, log: [], winner: null, takers: { home: takers(match.sides.home), away: takers(match.sides.away) } };
   liveEvent(match, 'penalties-start');
 }
 function stepLivePenalty(match) {
   const p = match.penalties, index = p.log.length, sideKey = index % 2 === 0 ? 'home' : 'away';
   const round = Math.floor(index / 2), takers = p.takers[sideKey], player = takers[round % takers.length];
-  const scored = liveRandom(match) < Math.max(0.55, Math.min(0.92, 0.75 + (player.rating - 75) * 0.006));
+  const scored = liveRandom(match) < Math.max(0.45, Math.min(0.92, 0.75 + ((player.shooting??player.rating) - 75) * 0.006));
   if (scored) p[sideKey]++;
   p.log.push({ team: sideKey, player: player.name, player_id: player.id, scored, round: round + 1 });
   liveEvent(match, 'penalty', { side: sideKey, team: match.sides[sideKey].teamId, player_name: player.name, player_id: player.id, scored, round: round + 1 });
@@ -234,7 +367,13 @@ function stepLivePenalty(match) {
 function stepMatchState(match) {
   if (match.status !== 'playing') return false;
   if (match.phase === 'penalties') { stepLivePenalty(match); return true; }
+  ensureMatchFitness(match);
   match.minute++;
+  for (const side of Object.values(match.sides)) for (const p of activePlayers(side)) {
+    const fitness = side.fitness[p.id];
+    fitness.minutes++;
+    fitness.stamina = Math.max(0, fitness.stamina - staminaLoss(p, p.slotPosition, match.minute));
+  }
   ['home', 'away'].forEach(key => {
     liveAutoManager(match, key);
     const player = chooseLivePlayer(match, activePlayers(match.sides[key]), { GK: 0.1, DEF: 1.5, MID: 1.4, FWD: 1 });
@@ -279,6 +418,12 @@ function matchStateResult(match) {
   const result = { id: match.id, home: match.home, away: match.away, homeScore: regular.home, awayScore: regular.away,
     simulated: true, minute: match.minute, scorers, events: cloneMatchValue(match.events), stats: liveMatchStats(match),
     substitutions: { home: cloneMatchValue(match.sides.home.substitutions), away: cloneMatchValue(match.sides.away.substitutions) } };
+  if (match.userSide) {
+    const side = match.sides[match.userSide];
+    result.playerReport = { teamId: side.teamId, slots: side.lineup.map(p => p?.id || null), slotCodes: [...side.slotCodes],
+      players: side.squad.filter(p => side.fitness[p.id].minutes > 0 || activePlayers(side).some(a => a.id === p.id))
+        .map(p => ({ id: p.id, name: p.name, ...matchPlayerStats(match, match.userSide, p) })) };
+  }
   if (match.extraTimeStarted) result.extraTime = { home: match.score.home - regular.home, away: match.score.away - regular.away };
   if (match.penalties?.winner) result.penalties = { home: match.penalties.home, away: match.penalties.away, winner: match.penalties.winner, log: cloneMatchValue(match.penalties.log) };
   if (match.forfeitWinner) result.forfeitWinner = match.forfeitWinner;

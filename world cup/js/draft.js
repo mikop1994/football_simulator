@@ -10,7 +10,7 @@ function startDraft(options = {}) {
   const team = TEAMS_DATA.find(t => t.id === Game.selectedTeam);
   currentFormation = FORMATIONS.find(f => f.id === Game.selectedFormation);
   if (!team || !currentFormation) return;
-  allTeamPlayers = team.players;
+  allTeamPlayers = team.players.filter(p => isPlayerAvailable(team.id, p.id));
   if(Game.draftFormation && Game.draftFormation !== Game.selectedFormation)Game.draftUndo=null;
   playersByPos = { GK: [], DEF: [], MID: [], FWD: [] };
   allTeamPlayers.forEach(p => Object.keys(playersByPos).forEach(role => {
@@ -25,7 +25,7 @@ function startDraft(options = {}) {
   });
   selectedSlotIndex = slotAssignments.findIndex(p => !p);
   currentFilter = selectedSlotIndex >= 0 ? 'FIT' : 'ALL';
-  $('draft-team').innerHTML = `<span class="draft-team-name">${h(team.flag)} ${h(team.name)} · ${h(currentFormation.name)}</span>`;
+  $('draft-team').innerHTML = `<span class="draft-team-name">${teamFlagHTML(team)} ${h(team.name)} · ${h(currentFormation.name)}</span>`;
   updateDraft();
 }
 function updateDraft() {
@@ -53,13 +53,13 @@ function renderPlayerPool() {
   const search = ($('player-search')?.value || '').trim().toLowerCase();
   if (search) players = players.filter(p => `${p.name} ${p.officialName} ${positionsText(p)} ${preferredPositions(p).join(' ')}`.toLowerCase().includes(search));
   players = [...players].sort((a, b) => Number(assignedPlayerIds.has(a.id)) - Number(assignedPlayerIds.has(b.id)) ||
-    (slot ? effectiveRating(b, slot) - effectiveRating(a, slot) : b.rating - a.rating));
+    (slot ? effectiveContribution(b, slot) - effectiveContribution(a, slot) : b.rating - a.rating));
   $('player-grid').innerHTML = players.length ? players.map(p => {
     const used = assignedPlayerIds.has(p.id), factor = slot ? positionFactor(p, slot) : 1;
-    return `<button class="player-card ${used ? 'assigned' : ''} ${factor < 1 ? 'out-of-position' : ''}" data-player-id="${p.id}" ${used ? 'disabled' : ''} onclick="onPlayerClick('${p.id}')" title="${h(p.name)} · ${h(positionsText(p))}">
+    return `<div class="player-pool-entry"><button class="player-card ${used ? 'assigned' : ''} ${factor < 1 ? 'out-of-position' : ''}" data-player-id="${p.id}" ${used ? 'disabled' : ''} onclick="onPlayerClick('${p.id}')" title="${h(p.name)} · ${h(positionsText(p))}">
       <span class="pc-name">${h(p.name)}</span><span class="pc-positions">${h(preferredPositions(p).join(' / '))}</span>
       <strong class="pc-rating">${displayRating(slot ? effectiveRating(p, slot) : p.rating)}</strong>
-      <span class="pc-fit ${factor === 1 ? 'fit-good' : 'fit-warning'}" title="${h(positionFitText(factor))}">${used ? '已选' : slot && factor < 1 ? positionPercent(factor) : ''}</span></button>`;
+      <span class="pc-fit ${factor === 1 ? 'fit-good' : 'fit-warning'}" title="${h(positionFitText(factor))}">${used ? '已选' : slot && factor < 1 ? positionPercent(factor) : ''}</span></button>${playerAttributesHTML(slot?assignToPosition(p,slot):p)}</div>`;
   }).join('') : '<p class="empty-state">没有符合筛选的球员，可切换“全部”或修改搜索。</p>';
 }
 function renderSlotGrid() {
@@ -100,7 +100,7 @@ function recommendDraft() {
 }
 function undoRecommendedDraft() {
   if (!Game.draftUndo) return;
-  slotAssignments = cloneMatchValue(Game.draftUndo); Game.draftUndo = null;
+  slotAssignments = cloneMatchValue(Game.draftUndo).map(p => p && isPlayerAvailable(Game.selectedTeam, p.id) ? p : null); Game.draftUndo = null;
   selectedSlotIndex = slotAssignments.findIndex(p => !p); currentFilter = selectedSlotIndex >= 0 ? 'FIT' : 'ALL'; updateDraft();
 }
 function updateProgress() {

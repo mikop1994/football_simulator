@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🏆 世界杯足球经理 2026</title>
+  <title>世界杯足球经理 2026</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,19 +14,18 @@
     <section id="home" class="screen active">
       <div class="home-logo">🏆</div>
       <h1 class="home-title">世界杯足球经理</h1>
-      <p class="home-sub">选择球队 · 挑选阵型 · 自由选择球员 · 模拟世界杯征程</p>
-      <button id="start-game" class="btn btn-gold home-btn">⚽ 开始游戏</button>
+      <p class="home-sub">2026 · 美加墨世界杯</p>
+      <button id="start-game" class="btn btn-gold home-btn">开始游戏</button>
       <div id="continue-card" class="continue-card hidden"><span class="eyebrow">你的存档</span><h2 id="continue-title"></h2><p id="continue-detail"></p><button id="continue-game" class="btn btn-primary" onclick="continueGame()">继续游戏 →</button></div><p id="home-storage-message" class="fit-warning" role="status"></p>
       <p style="margin-top:40px;color:var(--text-muted);font-size:0.8rem">
-        2026 FIFA World Cup · 48支球队 · 真实球员数据
+        48支球队 · FC26能力数据
       </p>
     </section>
 
     <!-- ============ 球队选择 ============ -->
     <section id="screen-teams" class="screen">
       <div class="page-header">
-        <h1>🌍 选择你的球队</h1>
-        <p>从48支世界杯参赛队中挑选一支</p>
+        <h1>选择球队</h1>
       </div>
 
       <div id="group-tabs" class="group-tabs"></div>
@@ -36,8 +35,7 @@
     <!-- ============ 阵型选择 ============ -->
     <section id="screen-formation" class="screen">
       <div class="page-header">
-        <h1>📋 选择阵型</h1>
-        <p>决定你的球队在球场上的站位</p>
+        <h1>选择阵型</h1>
       </div>
 
       <div id="formation-grid" class="formation-grid"></div>
@@ -49,7 +47,7 @@
     <!-- ============ 球员选秀 ============ -->
     <section id="screen-draft" class="screen">
       <div class="page-header">
-        <h1>👕 挑选阵容</h1>
+        <h1>首发名单</h1>
       </div>
 
       <div class="draft-container">
@@ -66,7 +64,7 @@
     <!-- ============ 阵容总览 ============ -->
     <section id="screen-lineup" class="screen">
       <div class="page-header">
-        <h1>👕 你的球队阵容</h1>
+        <h1>球队阵容</h1>
       </div>
 
       <div id="lineup-pitch" class="lineup-pitch"></div>
@@ -75,15 +73,14 @@
 
       <div style="text-align:center;margin-top:16px">
         <button class="btn btn-ghost" id="edit-lineup" onclick="editLineup()">返回调整阵容</button>
-        <button id="start-tournament" class="btn btn-gold">🏆 开始世界杯征程！</button>
+        <button id="start-tournament" class="btn btn-gold">进入赛程</button>
       </div>
     </section>
 
     <!-- ============ 世界杯征程 ============ -->
     <section id="screen-tournament" class="screen">
       <div class="page-header">
-        <h1>🏆 世界杯征程</h1>
-        <p>小组赛 → 淘汰赛 → 冠军之路</p>
+        <h1>赛程</h1>
       </div>
 
       <div id="tournament-container"></div>
@@ -103,6 +100,7 @@
   <script src="js/rosters.js"></script>
   <script src="js/positions.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/tournament-rules.js"></script>
   <script src="js/simulation.js"></script>
   <script src="js/match-engine.js"></script>
   <script src="js/draft.js"></script>

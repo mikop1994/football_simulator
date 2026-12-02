@@ -4,7 +4,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const ctx=vm.createContext({assert,console,document:{addEventListener(){}}});
-for(const file of ['rosters','positions','data','simulation','match-engine','app','tournament','persistence']){
+for(const file of ['rosters','positions','data','tournament-rules','simulation','match-engine','app','tournament','persistence']){
   vm.runInContext(fs.readFileSync(path.join(root,`js/${file}.js`),'utf8'),ctx,{filename:file});
 }
 vm.runInContext(`
@@ -44,14 +44,14 @@ assert.equal(wide[7].code,'RM');assert.equal(wide[9].code,'LM');
 assert(wide[7].x-wide[9].x>=50,'wide attacking midfielders remain on the flanks');
 console.log('PASS: 10 authentic formation variants, consistent slot roles and 480 unique recommended lineups');
 
-const attributes={rating:87,pace:81,shooting:79,passing:88,defending:66,physical:75};
+const attributes={rating:87,pace:81,shooting:79,passing:88,dribbling:85,defending:66,physical:75};
 for(const natural of Object.keys(POSITION_ROLES)){
   const p={id:'matrix',name:'matrix',positions:[natural],position:POSITION_ROLES[natural],...attributes};
   for(const target of Object.keys(POSITION_ROLES)){
     const factor=natural===target?1:natural==='GK'||target==='GK'?.4:POSITION_ROLES[natural]===POSITION_ROLES[target]?.9:.7;
     const assigned=assignToPosition(p,target);
     assert.equal(positionFactor(p,target),factor,natural+' -> '+target);
-    for(const key of ABILITY_ATTRIBUTES)assert.equal(assigned[key],attributes[key]*factor);
+    for(const key of ABILITY_ATTRIBUTES)assert.equal(assigned[key],attributes[key]*(key==='physical'?1:factor));
     assert.equal(assignToPosition(assigned,natural).rating,attributes.rating,'natural role restores base ability');
     assert.equal(assignToPosition(assigned,target).rating,assigned.rating,'no repeated discount');
   }

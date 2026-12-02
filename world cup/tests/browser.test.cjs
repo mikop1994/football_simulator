@@ -14,13 +14,22 @@ async function snapshot(page,label,width){
   assert.deepEqual(duplicates,[],`${label} has duplicate control IDs`);
   const overflow=await page.evaluate(()=>{
     const bad=[];document.querySelectorAll('.screen.active *').forEach(el=>{
-      const r=el.getBoundingClientRect(),scrollBox=el.closest('.table-scroll,.player-grid,.event-timeline');
+      const r=el.getBoundingClientRect(),scrollBox=el.closest('.table-scroll,.player-grid,.event-timeline,.match-bench-tray');
       if(!scrollBox&&r.width>0&&(r.left<-.5||r.right>innerWidth+.5))bad.push(el.id||el.className);
     });return bad;
   });
   assert.deepEqual(overflow,[],`${label} overflows at ${width}px`);
   await page.screenshot({path:path.join(output,`${label}-${width}.png`),fullPage:true,animations:'disabled'});
 }
+async function planReplacement(page,index,incomingId=null){
+  const id=incomingId||await page.evaluate(i=>{
+    const side=Game.liveMatch.sides[Game.liveMatch.userSide],slot=side.slotCodes[i];
+    return [...side.bench].sort((a,b)=>matchPlayerRating(side,b,slot)-matchPlayerRating(side,a,slot))[0].id;
+  },index);
+  await page.locator('.position-list').evaluate(el=>el.open=true);
+  await page.locator(`[data-match-position="${index}"]`).selectOption(id);
+}
+async function replacePlayer(page,index){await planReplacement(page,index);await page.locator('#apply-match-formation').click();}
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try{
@@ -63,16 +72,15 @@ async function snapshot(page,label,width){
       assert.equal(await page.locator('.tactic-option').count(),5);assert.equal(await page.locator('.live-stat').count(),3);
       assert.equal(await page.locator('#screen-match canvas,#screen-match .lineup-pitch').count(),0);
       await page.locator('[data-tactic="all-attack"]').click();
-      await page.locator('#sub-out').selectOption('1');
       const wrong=await page.evaluate(()=>Game.liveMatch.sides.home.bench.find(p=>p.positions.includes('ST')).id);
-      await page.locator('#sub-in').selectOption(wrong);assert.match(await page.locator('#substitution-preview').innerText(),/70%/);
-      await page.locator('#confirm-substitution').click();assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),0);
+      await planReplacement(page,1,wrong);assert.match(await page.locator('[data-pitch-slot="1"] .pitch-role').innerText(),/70%/);
+      await page.locator('#apply-match-formation').click();assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),0);
       await page.locator('#match-speed').selectOption('200');await page.locator('#toggle-match').click();
       await page.waitForFunction(()=>Game.liveMatch.minute>=2);await page.locator('#toggle-match').click();
       const paused=await page.evaluate(()=>({minute:Game.liveMatch.minute,rng:Game.liveMatch.rngState,score:Game.liveMatch.score}));
       await page.waitForTimeout(550);assert.deepEqual(await page.evaluate(()=>({minute:Game.liveMatch.minute,rng:Game.liveMatch.rngState,score:Game.liveMatch.score})),paused);
-      await page.locator('[data-tactic="defense"]').click();await page.locator('#sub-out').selectOption('1');
-      await page.locator('#confirm-substitution').click();assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),1);
+      await page.locator('[data-tactic="defense"]').click();await replacePlayer(page,1);
+      assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),1);
       assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.substitutions[0].minute),paused.minute);
       await snapshot(page,'live-paused',viewport.width);
       await page.getByRole('button',{name:'保存并返回首页'}).click();await page.reload();await page.locator('#continue-game').click();
@@ -83,15 +91,21 @@ async function snapshot(page,label,width){
       await page.reload();await page.locator('#continue-game').click();assert.equal(await page.evaluate(()=>Game.liveMatch.status),'paused');
       await page.evaluate(()=>{stopMatchClock();resumeMatchState(Game.liveMatch);while(Game.liveMatch.minute<45&&Game.liveMatch.status==='playing')stepMatchState(Game.liveMatch);renderMatchView();saveGame();});
       assert.match(await page.locator('#match-clock').innerText(),/中场/);
-      for(let n=1;n<5;n++){await page.locator('#sub-out').selectOption('1');await page.locator('#confirm-substitution').click();}
-      assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),5);assert.equal(await page.locator('#confirm-substitution').isDisabled(),true);
+      for(let n=1;n<5;n++)await replacePlayer(page,1);
+      assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),5);
+      await planReplacement(page,1);await page.locator('#apply-match-formation').click();
+      assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),5);
+      assert.match(await page.locator('.manager-message').innerText(),/只剩0个换人名额/);
+      await page.getByRole('button',{name:'还原',exact:true}).click();
       // Pick a naturally simulated draw from this half-time state to test the ET UI.
       await page.evaluate(()=>{
         const template=cloneMatchValue(Game.liveMatch);template.knockout=true;
         // A controlled round-of-32 fixture uses these same two teams. Normal
         // progression from all 72 group games is covered by the logic tests.
         const entrants=[teamById('MEX'),...TEAMS_DATA.filter(t=>!['MEX','RSA'].includes(t.id)).slice(0,30),teamById('RSA')];
-        showKnockoutBracket(entrants.map((team,i)=>({team,pts:32-i,gd:0,gf:0,group:team.group})));
+        // Controlled UI-only bracket; the official 495 allocations and full
+        // tournament progression are covered by the logic tests.
+        Game.knockoutBracket={rounds:KNOCKOUT_NAMES.map((name,ri)=>({name,matches:ri===0?Array.from({length:16},(_,i)=>({home:{team:entrants[i]},away:{team:entrants[31-i]},result:null})):[]})),currentRound:0,userEliminated:false};
         template.descriptor=koDescriptor(0,0);template.id=fixtureId(template.descriptor);
         if(template.descriptor.home!==template.home||template.descriptor.away!==template.away)throw new Error('Controlled bracket mismatch');
         let chosen=null;
@@ -103,9 +117,8 @@ async function snapshot(page,label,width){
         if(!chosen)throw new Error('No controlled extra-time fixture');
         Game.liveMatch=chosen;renderMatchView();saveGame();
       });
-      assert.match(await page.locator('#match-clock').innerText(),/加时/);assert.equal(await page.locator('#confirm-substitution').isDisabled(),false);
-      await page.locator('#sub-out').selectOption('1');await page.locator('#confirm-substitution').click();
-      assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),6);assert.equal(await page.locator('#confirm-substitution').isDisabled(),true);
+      assert.match(await page.locator('#match-clock').innerText(),/加时/);
+      await replacePlayer(page,1);assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),6);
       await snapshot(page,'extra-time',viewport.width);
       // Use valid minute-by-minute continuations to reach a penalty shootout.
       await page.evaluate(()=>{
@@ -121,7 +134,7 @@ async function snapshot(page,label,width){
         Game.liveMatch=chosen;renderMatchView();saveGame();
       });
       await page.locator('#toggle-match').click();await page.waitForFunction(()=>Game.liveMatch.penalties?.log.length>=1);
-      await page.locator('#toggle-match').click();assert.equal(await page.locator('#sub-out').count(),0);
+      await page.locator('#toggle-match').click();assert.equal(await page.locator('[data-match-position]').count(),0);
       await snapshot(page,'penalties',viewport.width);
       await page.locator('#toggle-match').click();await page.waitForFunction(()=>Game.liveMatch.status==='finished',null,{timeout:20000});
       const count=await page.evaluate(()=>Game.matchHistory.length);assert.equal(count,3);

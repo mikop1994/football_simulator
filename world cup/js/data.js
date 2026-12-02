@@ -72,6 +72,6 @@ TEAMS_DATA.forEach(t => {
 // Each group plays six games across three rounds.
 const GROUP_MATCHES = 'ABCDEFGHIJKL'.split('').flatMap(group => {
   const teams = TEAMS_DATA.filter(t => t.group === group);
-  return [[0,1,1], [2,3,1], [0,2,2], [1,3,2], [0,3,3], [1,2,3]]
+  return [[0,1,1], [2,3,1], [0,2,2], [3,1,2], [3,0,3], [1,2,3]]
     .map(([h, a, round]) => ({ group, home: teams[h].id, away: teams[a].id, round }));
 });

@@ -36,6 +36,38 @@ function saveGame() {
   }catch(error){storageMessage='本机存档写入失败，请检查浏览器的本地存储权限';}
   renderSaveStatus();
 }
+function migratePlayerData(game) {
+  if(game.playerDataVersion===PLAYER_DATA_VERSION)return;
+  const players=new Map(TEAMS_DATA.flatMap(t=>t.players.map(p=>[p.id,p])));
+  const refresh=p=>p?assignToPosition(players.get(p.id)||p,p.slotPosition||preferredPositions(p)[0]):null;
+  for(const key of ['lineup','draftSlots','draftUndo'])if(game[key])game[key]=game[key].map(refresh);
+  game.bench=(game.bench||[]).map(p=>cloneMatchValue(players.get(p.id)||p));
+  if(game.liveMatch){
+    for(const side of Object.values(game.liveMatch.sides)){
+      side.lineup=side.lineup.map(refresh);
+      side.bench=side.bench.map(p=>cloneMatchValue(players.get(p.id)||p));
+      if(side.squad)side.squad=side.squad.map(p=>cloneMatchValue(players.get(p.id)||p));
+    }
+  }
+  game.playerDataVersion=PLAYER_DATA_VERSION;
+}
+function migrateTournament(game) {
+  game.fixtureSeeds ||= {};
+  if(game.quickSimulation&&!Array.isArray(game.quickSimulation.completed))game.quickSimulation.completed=[];
+  const bracket=game.knockoutBracket;if(!bracket)return;
+  const semis=bracket.rounds[3]?.matches;
+  if(semis?.length===2&&semis.every(m=>m.result)){
+    if(!bracket.thirdPlace)bracket.thirdPlace={home:semis[0].loser,away:semis[1].loser,result:null,matchNumber:103};
+    const existing=game.matchHistory.find(m=>m.stage==='third-place');
+    if(existing&&!bracket.thirdPlace.result){
+      const entry=bracket.thirdPlace,side=resultWinnerSide(existing);entry.result=existing;entry.winner=entry[side];entry.loser=entry[side==='home'?'away':'home'];
+    }
+    if(!bracket.thirdPlace.result){
+      game.knockoutComplete=false;
+      if([bracket.thirdPlace.home.team.id,bracket.thirdPlace.away.team.id].includes(game.selectedTeam))bracket.userEliminated=false;
+    }
+  }
+}
 function loadStoredGame() {
   try{
     const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;
@@ -59,7 +91,13 @@ function loadStoredGame() {
     const screens=['screen-teams','screen-formation','screen-draft','screen-lineup','screen-tournament','screen-match','screen-result'];
     if(!screens.includes(g.resumeScreen))throw new Error('invalid-screen');
     migratePositionRules(g);
+    migratePlayerData(g);
+    migrateTournament(g);
+    rebuildDiscipline(g);
+    if(g.liveMatch)ensureMatchFitness(g.liveMatch);
     Object.assign(Game,createInitialGame(),g);
+    const availability=repairPrematchAvailability(Game.liveMatch);
+    if(!availability.ok)Game.managerMessage=availability.message;
     Game.state='home';Game.hasStarted=true;
     lastSavedAt=saved.savedAt;storageMessage='';
     return true;
@@ -85,7 +123,7 @@ function renderHomeResume() {
   card.classList.toggle('hidden',!Game.hasStarted);
   if(Game.hasStarted){
     const team=Game.selectedTeam?teamById(Game.selectedTeam):null;
-    $('continue-title').textContent=team?`${team.flag} ${team.name}的世界杯征程`:'继续挑选球队';
+    $('continue-title').innerHTML=team?`${teamFlagHTML(team)} ${h(team.name)}的世界杯征程`:'继续挑选球队';
     const match=Game.liveMatch;
     $('continue-detail').textContent=match&&match.status!=='finished'?`${matchClockLabel(match)} · ${match.score.home} : ${match.score.away} · 恢复后保持暂停`:Game.tournamentStarted?`已完成${Game.matchHistory.filter(m=>m.home===Game.selectedTeam||m.away===Game.selectedTeam).length}场比赛`:Game.lineup.length===11?'阵容已就位':'继续组建阵容';
   }

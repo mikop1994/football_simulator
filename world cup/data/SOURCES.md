@@ -19,10 +19,12 @@
 - [逐人现实位置核对](position-reviews.json)记录 23 人的生日、位置与一手来源，包含基米希等已有位置的确认，以及中卫、边后卫、翼卫、后腰和前锋等职责的补充。职责到代码的映射由本游戏制定；`+reality-reviewed` 和 `positionReview` 标记与 FC26 原始字段区分。筛选按所有自然位置覆盖的职能归类，不只看 FIFA 名册中的单一主职能。
 - 为支持宽版 4-2-3-1 等阵型，本游戏额外允许同侧边锋打边前卫（LW→LM、RW→RM），共补充 87 名球员的 111 个位置。该规则来自对边路职责的游戏适配判断，**不是声称 FC26 逐人原始字段都列有新增位置**；在 `positionsSource` 后附 `+wide-role`，并用 `positionExtensions` 逐人记录。原始 FC26 字段仍可通过 `fc26Id` 查询缓存，未匹配者继续标注为游戏估计。不自动反向添加 LM→LW／RM→RW，不添加对侧位置或 CAM，也不把边锋和边后卫合并。
 - [EA FC26 官方玩法说明](https://www.ea.com/games/ea-sports-fc/fc-26/news/pitch-notes-fc26-gameplay-deep-dive)说明 FC26 扩展球员位置与角色的灵活性；[FIFA 边路训练方案](https://www.fifatrainingcentre.com/media/native/test/FIFA_Session_Plan_Boothroyd3.pdf)列出 4-2-3-1 的两名边前卫、单前腰和单中锋。游戏明确采用这一宽版，避免把两个边路位置误标为 CAM。
-- 世界杯表现调整参考 [FIFA 2026 世界杯个人奖项](https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/award-winners)：Rodri 94、Mbappé 94、Messi 92、Unai Simón 90、Pau Cubarsí 88。这些分值由本游戏制定，并非来源网站给出的能力值。
-- 未覆盖球员采用 `player-overrides.json` 中可编辑的游戏估计，按常见位置、球队角色及实力层级配置。**这些精细位置和分数不宣称为逐人核验的世界杯历史事实**；应与官方名单身份数据分开看待。未手动调整的少量门将以国家队出场次数、俱乐部所在联赛作保守估计。`ratingSource` / `positionsSource` 标明基础数据、表现调整或估计。
+- 2026-12-02 六属性版本取消此前的世界杯表现加分和属性等比放大。938名已匹配球员使用该 FC26 快照的原始 OVR；其中841名外场球员的 PAC／SHO／PAS／DRI／DEF／PHY直接对应速度、射门、传球、盘带、防守、身体，不把五项属性简单平均冒充 EA 的总评公式。
+- 97名已匹配门将的六项外场面板在源数据中为空，使用 FC26 门将的详细字段换算：速度=加速与冲刺均值；射门=射门力量50%+终结35%+远射15%；传球=短传45%+开球30%+长传15%+视野10%；盘带=控球40%+敏捷30%+反应30%；防守=扑救、接球、站位、反应四项均值；身体=力量50%+耐力25%+弹跳25%。这些换算是本游戏映射，标为 `fc26-gk-derived`，不是 EA 官方的门将六项外场面板。另保留原始 `goalkeeping` 字段。
+- 其余310名未匹配球员以原有人工评级作为估计锚点，取24名 FC26 同自然位置、最接近评级的球员，按与其 OVR 的差值平移后平均补全六属性；再按门将／后卫／中场／前锋的职责权重和 FC26 同位置残差中位数计算总结性 OVR。`ratingEstimateAnchor` 固定锚点，重复重建不会漂移。全部标为 `fc26-role-estimate`，不宣称是这些球员本人的 EA 官方评分。
+- 全量覆盖和逐人七项数值见 `attributes-audit.json`；对应实现为 `scripts/fill_attributes.py`。`ratingSource`、`attributesSource`、`positionsSource` 分别记录总评、属性、位置来源。
 - 手工配置的生成脚本为 `scripts/calibrate_players.py`。后续人工校正可直接编辑 `player-overrides.json`，再运行名单导入脚本；不要重新运行校准脚本覆盖人工修改。
-- 所有五项能力和总评分以同一适配系数计算：可踢位置 ×1；未列出但属于任一自然位置同一职能（后卫／中场／前锋）的客串 ×0.9；跨职能 ×0.7；门将与其他职能互串 ×0.4。翼卫归后卫，边前卫归中场，边锋归前锋。内部保留精确计算结果，界面最多显示一位小数；恢复到适配位置时恢复原能力，不重复折扣。
+- 总评、速度、射门、传球、盘带、防守使用位置适配：适配×1、同职能客串×0.9、跨职能×0.7、门将互串×0.4；身体始终保留原值。场上再从原始值推导体力影响：速度／防守在0体力时为60%，射门／传球／盘带为80%，中间线性插值；身体只参与体力消耗。每分钟和变阵都重新推导，不累乘折损。
 - 位置补全规则位于 `scripts/position_rules.py`，名单导入时自动执行。十种阵型均显式定义位置代码，新增 4-3-1-2、4-3-2-1、5-4-1；其中 4-3-1-2 的三 CM／单 CAM，以及 4-3-2-1 的窄型三中场与双支援点参考 [EA 阵型说明](https://www.easports.com/fifa/ultimate-team/tips-and-tricks/formations-guide)。站位坐标为本游戏的示意布局，不宣称是唯一有效变体。
 
 ## 本地重建与校验
@@ -36,3 +38,11 @@
 - `roster-audit.json`：匹配审计信息。
 
 分组沿用原项目。`team-metadata.json` 中的旧名单只用于恢复中文显示名；不会作为参赛资格依据。
+
+## 官方赛制与离线国旗
+
+- [FIFA 2026年5月赛事条例](https://digitalhub.fifa.com/m/636f5c9c6f29771f/original/FWC2026_regulations_EN.pdf)第12—14条及附录C：本地缓存 `world-cup-2026-regulations.pdf`；`scripts/import_tournament_rules.py` 逐表提取全部495种第三名落位，并检查8组唯一、覆盖全部12选8组合；生成 `tournament-rules-2026.json` 与离线脚本 `js/tournament-rules.js`。32强M73—M88、16强M89—M96、八强M97—M100、半决赛M101—M102、季军赛M103、决赛M104均沿固定路线。
+- 同分排名按相互战绩（仍同分的子集重算）→全部比赛净胜球→进球→公平竞赛分→赛前 FIFA 排名；最佳第三名按积分、净胜球、进球、公平竞赛分、FIFA排名。公平竞赛每名球员每场只扣一次：黄牌−1、两黄红−3、直接红−4、黄牌加直接红−5。未建模教练领牌，不虚构该项事件。
+- [FIFA 官方排名接口](https://inside.fifa.com/api/live-world-ranking/get-rankings?mode=schedule&gender=1&locale=en&scheduleId=FRS_Male_Football_20260401&count=300&rankingType=football)提供2026年6月11日赛前快照；发布日期由官方页面的 `allAvailableDates` 核实，不按接口ID中的日期猜测。48队排名唯一，最终判据已能分出先后，无须再查上一期。保存于 `rankings-2026.json`，导入脚本 `scripts/import_rankings.py`。
+- 保留玩家明确指定的“每三黄停赛一场、红牌次场停赛”游戏纪律规则，不冒称完整 FIFA 纪律处罚；这是比赛赛制之外的主动简化。
+- 48队旗帜来自 [flag-icons](https://github.com/lipis/flag-icons)，使用 MIT 许可，本地许可证在 `assets/flags/LICENSE`。`scripts/fetch_phase2_sources.py` 下载静态SVG并拒绝脚本和外链资源；`offline-assets.json` 记录 FIFA代码与资源代码映射及SHA256，包括 ENG→gb-eng、SCO→gb-sct、GER→de、RSA→za、CUR→cw。游戏运行期间不联网取图；选队卡保持三位大写代码，其余场景统一使用本地SVG，失败时回退队伍代码。

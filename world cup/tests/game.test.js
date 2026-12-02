@@ -13,16 +13,16 @@ function element(id){
 const ctx=vm.createContext({assert,console,setTimeout(){},setInterval(){return 1},clearInterval(){},
   window:{scrollTo(){},addEventListener(){}},document:{addEventListener(){},getElementById:element,querySelector:element,querySelectorAll(){return []},createElement(){return element(Symbol())}},
   localStorage:{getItem(k){return storage.get(k)||null},setItem(k,v){storage.set(k,v)},removeItem(k){storage.delete(k)}}});
-for(const file of ['rosters','positions','data','simulation','match-engine','draft','app','tournament','match-view','persistence']){
+for(const file of ['rosters','positions','data','tournament-rules','simulation','match-engine','draft','app','tournament','match-view','persistence']){
   vm.runInContext(fs.readFileSync(path.join(root,`js/${file}.js`),'utf8'),ctx,{filename:file});
 }
 vm.runInContext(`
 const all=TEAMS_DATA.flatMap(t=>t.players);
 assert.equal(TEAMS_DATA.length,48);assert.equal(all.length,1248);assert.equal(new Set(all.map(p=>p.id)).size,1248);
 TEAMS_DATA.forEach(t=>{assert.equal(t.players.length,26);t.players.forEach(p=>p.positions.forEach(pos=>assert(POSITION_LABELS[pos])))});
-const example={id:'test',name:'Test',position:'MID',positions:['CM','CAM'],rating:87,pace:81,shooting:79,passing:88,defending:66,physical:75};
+const example={id:'test',name:'Test',position:'MID',positions:['CM','CAM'],rating:87,pace:81,shooting:79,passing:88,dribbling:85,defending:66,physical:75};
 const bad=assignToPosition(example,'GK');
-ABILITY_ATTRIBUTES.forEach(a=>assert.equal(bad[a],example[a]*0.4));
+ABILITY_ATTRIBUTES.forEach(a=>assert.equal(bad[a],example[a]*(a==='physical'?1:0.4)));
 assert.equal(assignToPosition(bad,'CAM').rating,87);assert.equal(assignToPosition(bad,'GK').rating,87*0.4);
 assert.equal(assignToPosition(bad,'CDM').rating,87*0.9);assert.equal(assignToPosition(bad,'CB').rating,87*0.7);
 const lineups=TEAMS_DATA.map(t=>generateAILineup(t));
@@ -93,10 +93,10 @@ for(let i=0;i<10000;i++){
       assert(active[e.side].has(e.outId));
       const sub=state.sides[e.side].substitutions.find(s=>s.in.id===e.player_id&&s.out.id===e.outId);
       if(state.userSide!==e.side){
-        assert(['upgrade','protect-booking','goalkeeper-cover'].includes(e.reason));
-        if(e.reason==='upgrade')assert(sub.in.rating>sub.out.rating);
+        assert(['upgrade','fresh-legs','protect-booking','goalkeeper-cover'].includes(e.reason));
+        if(['upgrade','fresh-legs'].includes(e.reason))assert(sub.in.matchRating>sub.out.matchRating);
         if(e.reason==='protect-booking'){
-          assert(yellows[e.side].has(e.outId));assert(sub.in.rating>=sub.out.rating-2);
+          assert(yellows[e.side].has(e.outId));assert(sub.in.matchRating>=sub.out.matchRating-2);
           assert(scoreAtEvent[e.side]>=scoreAtEvent[e.side==='home'?'away':'home']);
         }
       }
@@ -150,10 +150,10 @@ for(const teamId of ['MEX','ESP','CUR']){
   assert(Game.groupStageCompleted);assert.equal(Game.matchHistory.length,72);assert.equal(getKnockoutQualifiers().length,32);
   proceedToKnockout();
   while(!Game.knockoutComplete){
-    const ri=Game.knockoutBracket.currentRound,fixtures=Game.knockoutBracket.rounds[ri].matches.map((_,i)=>koDescriptor(ri,i));
+    const fixtures=currentRoundFixtures().filter(d=>!playedFixture(d));
     for(const d of fixtures){const state=createFixtureMatch(d);runMatchToEnd(state);commitFinishedMatch(state);}
   }
-  assert.equal(Game.matchHistory.length,103);assert.equal(new Set(Game.matchHistory.map(m=>m.id)).size,103);
+  assert.equal(Game.matchHistory.length,104);assert.equal(new Set(Game.matchHistory.map(m=>m.id)).size,104);
   assert(Game.knockoutBracket.champion);assert.equal(Game.knockoutBracket.rounds[4].matches.length,1);
   recomputeUserStats();const own=Game.matchHistory.filter(m=>m.home===teamId||m.away===teamId);
   assert.equal(Game.stats.wins+Game.stats.draws+Game.stats.losses,own.length);
@@ -161,9 +161,9 @@ for(const teamId of ['MEX','ESP','CUR']){
   // Group rankings must exclude knockout fixtures even after the final.
   assert(computeGroupStandings(teamById(teamId).group).every(s=>s.played===3));
   saveGame();const raw=localStorage.getItem(SAVE_KEY);maximumBytes=Math.max(maximumBytes,raw.length*2);
-  assert(raw.length*2<4.5*1024*1024);assert(loadStoredGame());assert.equal(Game.matchHistory.length,103);
+  assert(raw.length*2<4.5*1024*1024);assert(loadStoredGame());assert.equal(Game.matchHistory.length,104);
 }
-console.log('PASS: three complete 103-match tournaments, all knockout rounds and group-only standings; largest save '+Math.round(maximumBytes/1024)+' KiB');
+console.log('PASS: three complete 104-match tournaments, fixed bracket/third place and group-only standings; largest save '+Math.round(maximumBytes/1024)+' KiB');
 
 setup();const descriptor=groupDescriptor(GROUP_MATCHES[0]);Game.liveMatch=createFixtureMatch(descriptor);Game.state='screen-match';Game.resumeScreen='screen-match';
 resumeMatchState(Game.liveMatch);advance(Game.liveMatch,32);saveGame();

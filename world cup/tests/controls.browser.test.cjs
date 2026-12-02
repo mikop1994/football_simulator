@@ -51,9 +51,9 @@ fs.mkdirSync(output,{recursive:true});
       for(const id of ['ENG','SCO']){
         const flag=page.locator(`#match-scoreboard [data-team-flag="${id}"]`);
         assert.equal(await flag.getAttribute('role'),'img');
-        assert.equal(await flag.locator('svg').count(),1);
+        assert.equal(await flag.locator('img').count(),1);
         assert.equal(await flag.innerText(),'','the match icon must contain a flag, not letters');
-        assert.equal(await page.locator(`.event-team [data-team-flag="${id}"] svg`).count(),1);
+        assert.equal(await page.locator(`.event-team [data-team-flag="${id}"] img`).count(),1);
         const box=await flag.boundingBox();assert(box.width>0&&box.height>0);
       }
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
@@ -64,7 +64,7 @@ fs.mkdirSync(output,{recursive:true});
         const report=matchStateResult(Game.liveMatch);
         Game.liveMatch=null;Game.matchReport=report;renderMatchView();
       });
-      assert.equal(await page.locator('#match-scoreboard .team-flag-icon svg').count(),2,'replays also retain both flags');
+      assert.equal(await page.locator('#match-scoreboard .team-flag-icon img').count(),2,'replays also retain both flags');
       await page.evaluate(()=>{Game.liveMatch=null;Game.matchReport=null;});
       console.log(`PASS: match flags ${viewport.width}px: ENG/SCO render local SVGs in the scoreboard, event timeline and replay`);
       await page.evaluate(()=>{

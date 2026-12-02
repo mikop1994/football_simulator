@@ -5,3 +5,4 @@ __pycache__/
 # Downloadable source caches; the offline game uses js/rosters.js.
 /data/fifa-squads-2026.pdf
 /data/fc26-reference.csv.gz
+/data/world-cup-2026-regulations.pdf

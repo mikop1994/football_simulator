@@ -4,14 +4,15 @@
 
 // ---------- 全局状态 ----------
 function createInitialGame() {
-  return { state: 'home', hasStarted: false, positionRulesVersion: POSITION_RULES_VERSION, resumeScreen: 'screen-teams', selectedTeam: null, selectedFormation: null,
+  return { state: 'home', hasStarted: false, positionRulesVersion: POSITION_RULES_VERSION, playerDataVersion: PLAYER_DATA_VERSION, resumeScreen: 'screen-teams', selectedTeam: null, selectedFormation: null,
     lineup: [], bench: [], draftSlots: [], draftUndo: null, currentGroup: 'A', tactic: 'balanced',
     tournamentStarted: false, groupRound: 1, viewedGroupRound: 1, scheduleScope: 'group',
     groupStageCompleted: false, knockoutBracket: null, knockoutComplete: false, isChampion: false,
-    matchHistory: [], liveMatch: null, matchReport: null, matchQueue: null, matchSpeed: 600,
+    matchHistory: [], discipline: {}, liveMatch: null, matchReport: null, matchQueue: null, matchSpeed: 600, fixtureSeeds: {}, quickSimulation: null, formationDraft: null,
     stats: { goals: 0, wins: 0, draws: 0, losses: 0, topScorer: '暂无', topScorerGoals: 0 } };
 }
 const Game = createInitialGame();
+function isPlayerAvailable(teamId, playerId) { return !(Game.discipline?.[teamId]?.[playerId]?.ban > 0); }
 
 // ---------- 工具函数 ----------
 function $(id) { return document.getElementById(id); }
@@ -20,15 +21,8 @@ function qsa(s) { return document.querySelectorAll(s); }
 function h(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function teamFlagHTML(team) {
-  // Local vector flags also work where subdivision flag emoji are unsupported.
-  const shapes = team?.id === 'ENG'
-    ? '<rect width="30" height="20" fill="#fff"/><path d="M13 0h4v20h-4zM0 8h30v4H0z" fill="#ce1124"/>'
-    : team?.id === 'SCO'
-      ? '<rect width="30" height="20" fill="#0065bd"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/>'
-      : null;
-  return shapes
-    ? `<span class="team-flag-icon" role="img" aria-label="${h(team.name)}旗帜" data-team-flag="${h(team.id)}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" aria-hidden="true">${shapes}</svg></span>`
-    : h(team?.flag);
+  if(!team)return '';
+  return `<span class="team-flag-icon" role="img" aria-label="${h(team.name)}旗帜" data-team-flag="${h(team.id)}"><img src="assets/flags/${h(team.id)}.svg" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>${h(team.id)}</span></span>`;
 }
 
 function shuffle(arr) {
@@ -146,7 +140,7 @@ function selectTeam(id) {
   });
   const btn = $('confirm-team');
   btn.disabled = false;
-  btn.textContent = `确认选择 ${TEAMS_DATA.find(t => t.id === id)?.flag} ${TEAMS_DATA.find(t => t.id === id)?.name}`;
+  btn.innerHTML = `确认选择 ${teamFlagHTML(teamById(id))} ${h(teamById(id)?.name)}`;
   btn.onclick = () => {
     showScreen('screen-formation');
   };
@@ -266,7 +260,7 @@ function showLineup() {
   }
 
   const btn = $('start-tournament');
-  btn.textContent = Game.tournamentStarted ? '返回世界杯赛程' : '🏆 开始世界杯征程！';
+  btn.textContent = Game.tournamentStarted ? '返回赛程' : '进入赛程';
   btn.onclick = () => {
     showScreen('screen-tournament');
     if (!Game.tournamentStarted) startTournament();
@@ -348,18 +342,18 @@ function showFinalResult(won) {
   if (won) {
     trophy = '🏆';
     title = '🎉 世界杯冠军！';
-    subtitle = `${team?.flag} ${team?.name} 赢得了2026世界杯！`;
+    subtitle = `${team?.name} 赢得了2026世界杯！`;
   } else {
     trophy = '😢';
     title = '旅程结束';
-    subtitle = `${team?.flag} ${team?.name} 的世界杯之旅止步于此`;
+    subtitle = `${team?.name} 的世界杯之旅${Game.knockoutBracket?.thirdPlace?.winner?.team.id===team?.id?'获得季军':'已结束'}`;
   }
 
   container.innerHTML = `
     <div class="result-trophy">${trophy}</div>
     <div class="result-title">${title}</div>
     <div class="result-subtitle">${subtitle}</div>
-    <div class="result-team${/^[A-Za-z]{2,4}$/.test(team?.flag || '') ? ' text-flag' : ''}">${team?.flag || ''}</div>
+    <div class="result-team">${teamFlagHTML(team)}</div>
     <div class="result-team-name">${team?.name || ''}</div>
     <div class="result-stats">
       <div class="stat-card"><div class="stat-value">${wins}</div><div class="stat-label">胜场</div></div>
@@ -397,21 +391,22 @@ function resetGame() {
 // AI 生成阵容
 // ============================================================
 function generateAILineup(team, formationId = null) {
-  if (!team?.players || team.players.length < 11) throw new Error('球队名单不足11人');
+  const available = (team?.players || []).filter(p => isPlayerAvailable(team.id, p.id));
+  if (available.length < 11) throw new Error('可用球员不足11人，请检查停赛名单');
   // Search all formations. Assign specialists first to avoid wasting a rare position.
   let bestLineup = [], bestTotal = -Infinity;
   FORMATIONS.filter(f => !formationId || f.id === formationId).forEach(formation => {
     const used = new Set(), lineup = new Array(11);
     const slots = formation.positions.map((slot, index) => ({ slot, index,
-      choices: team.players.filter(p => positionFactor(p, slot) === 1).length }))
+      choices: available.filter(p => positionFactor(p, slot) === 1).length }))
       .sort((a, b) => a.choices - b.choices || (a.slot.code === 'GK' ? -1 : 0));
     slots.forEach(({ slot, index }) => {
-      const pick = team.players.filter(p => !used.has(p.id))
-        .sort((a, b) => effectiveRating(b, slot) - effectiveRating(a, slot))[0];
+      const pick = available.filter(p => !used.has(p.id))
+        .sort((a, b) => effectiveContribution(b, slot) - effectiveContribution(a, slot))[0];
       used.add(pick.id);
       lineup[index] = assignToPosition(pick, slot);
     });
-    const total = lineup.reduce((sum, p) => sum + p.rating, 0);
+    const total = lineup.reduce((sum, p) => sum + positionContribution(p), 0);
     if (total > bestTotal) { bestTotal = total; bestLineup = lineup; }
   });
   return bestLineup;
@@ -420,8 +415,8 @@ function generateAILineup(team, formationId = null) {
 // 全部剩余球员进入替补席，允许加时第六次换人
 function generateAIBench(team, lineup) {
   if (!team || !team.players) return [];
-  const lineupIds = new Set((lineup || []).map(p => p.id));
-  const remaining = team.players.filter(p => !lineupIds.has(p.id));
+  const lineupIds = new Set((lineup || []).filter(Boolean).map(p => p.id));
+  const remaining = team.players.filter(p => !lineupIds.has(p.id) && isPlayerAvailable(team.id, p.id));
   return remaining.sort((a, b) => b.rating - a.rating);
 }
 
