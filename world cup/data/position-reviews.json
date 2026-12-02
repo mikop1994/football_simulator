@@ -1,0 +1,309 @@
+{
+  "checkedAt": "2026-12-02",
+  "method": "人工核对俱乐部、联赛及 FIFA 的球员介绍、采访和实际站位。将明确职责映射为本游戏位置代码；仅追加经过核对的位置，保留原始位置和评分。历史长期胜任位置亦可保留，不把个别紧急客串普遍扩展给同类球员。",
+  "players": {
+    "GER_06": {
+      "name": "Joshua Kimmich",
+      "positions": [
+        "CDM",
+        "CM",
+        "RB"
+      ],
+      "note": "俱乐部介绍明确兼任中场和右后卫；本次确认已有 RB，并修复分类筛选遗漏。",
+      "sources": [
+        "https://fcbayern.com/en/teams/first-team/joshua-kimmich"
+      ],
+      "dob": "1995-02-08"
+    },
+    "FRA_08": {
+      "name": "Aurelien Tchouameni",
+      "positions": [
+        "CDM",
+        "CM",
+        "CB"
+      ],
+      "note": "FIFA 实际站位记录包含中卫，保留已有多位置。",
+      "sources": [
+        "https://fdp.fifa.org/assetspublic/ce170/r8990/pdf/TacticalLineup-English.pdf"
+      ],
+      "dob": "2000-01-27"
+    },
+    "BRA_06": {
+      "name": "Alex Sandro",
+      "positions": [
+        "LB",
+        "LWB"
+      ],
+      "note": "出生于1991年的 Alex Sandro，排除误配的1999年里尔中卫 Alexsandro Ribeiro；恢复资料明确的左后卫和左翼卫。",
+      "sources": [
+        "https://www.juventus.com/en/news/articles/alex-sandro-playing-to-win",
+        "https://www.juventus.com/en/news/articles/alex-sandro-pace-and-anticipation"
+      ],
+      "dob": "1991-01-26",
+      "rejectFc26Ids": [
+        "269493"
+      ]
+    },
+    "BRA_17": {
+      "name": "Fabinho",
+      "positions": [
+        "CB"
+      ],
+      "note": "本人采访与俱乐部赛季记录确认可担任中卫。",
+      "sources": [
+        "https://www.liverpoolfc.com/news/first-team/439739-read-in-full-fabinho-reacts-to-new-liverpool-contract",
+        "https://www.liverpoolfc.com/news/first-team/421600-fabinho-interview-centre-back-100-games"
+      ],
+      "dob": "1993-10-23"
+    },
+    "MAR_03": {
+      "name": "Noussair Mazraoui",
+      "positions": [
+        "LB"
+      ],
+      "note": "俱乐部介绍确认国家队左后卫职责。",
+      "sources": [
+        "https://www.manutd.com/en/teams/mens-team/noussair-mazraoui"
+      ],
+      "dob": "1997-11-14"
+    },
+    "USA_08": {
+      "name": "Weston McKennie",
+      "positions": [
+        "RB",
+        "RWB"
+      ],
+      "note": "FIFA 专访确认防线与翼卫经历，补充右路防守职责。",
+      "sources": [
+        "https://www.fifa.com/en/tournaments/mens/club-world-cup/usa-2025/articles/weston-mckennie-juventus-interview"
+      ],
+      "dob": "1998-08-28"
+    },
+    "USA_21": {
+      "name": "Timothy Weah",
+      "positions": [
+        "RW",
+        "ST"
+      ],
+      "note": "本人在俱乐部采访中确认边锋及九号位均熟悉。",
+      "sources": [
+        "https://www.juventus.com/en/news/articles/weah-choosing-juve-was-easy",
+        "https://www.juventus.com/en/news/articles/press-room-comments-after-udinese-juventus"
+      ],
+      "dob": "2000-02-22"
+    },
+    "NED_22": {
+      "name": "Denzel Dumfries",
+      "positions": [
+        "RWB"
+      ],
+      "note": "国际米兰比赛与球员介绍确认右翼卫。",
+      "sources": [
+        "https://www.inter.it/en/news/2021-12-01-interview-dumfries-inter-spezia",
+        "https://www.inter.it/en/news/denzel-dumfries-inter-renewal-2028?platform=app"
+      ],
+      "dob": "1996-04-18"
+    },
+    "ESP_03": {
+      "name": "Alex Grimaldo",
+      "positions": [
+        "LWB",
+        "CM"
+      ],
+      "note": "俱乐部确认左翼卫，联赛分析记录 2025/26 转入中场。",
+      "sources": [
+        "https://www.bayer04.de/en-us/news/bayer-04-tv/the-werkself-friends-book-alejandro-grimaldo",
+        "https://www.bundesliga.com/en/bundesliga/videos/watch/alejandro-grimaldo-s-new-role-at-bayer-leverkusen-rVFAsrx7"
+      ],
+      "dob": "1995-09-20"
+    },
+    "AUT_08": {
+      "name": "David Alaba",
+      "positions": [
+        "CDM",
+        "CM"
+      ],
+      "note": "国家队中场职责和拜仁双后腰比赛记录。",
+      "sources": [
+        "https://www.bundesliga.com/en/bundesliga/news/fares-chaibi-who-is-the-algeria-international-at-eintracht-frankfurt-25787",
+        "https://fcbayern.com/en/news/matchreports/2021/02/match-report-bundesliga-md21-fc-bayern-v-arminia-bielefeld-150221"
+      ],
+      "dob": "1992-06-24"
+    },
+    "AUT_09": {
+      "name": "Marcel Sabitzer",
+      "positions": [
+        "CAM",
+        "LW"
+      ],
+      "note": "本人俱乐部采访明确六号、八号、十号及国家队左路职责。",
+      "sources": [
+        "https://www.bvb.de/de/en/news/news-overview/news.html/content/dam/bvbweb/en/news/profis/2024/06/17/interview--marcel-sabitzer---all-rounder-and-leader/marcel-sabitzer---all-rounder-and-leader.html"
+      ],
+      "dob": "1994-03-17"
+    },
+    "AUT_20": {
+      "name": "Konrad Laimer",
+      "positions": [
+        "LB",
+        "CAM"
+      ],
+      "note": "联赛球员专稿明确左右后卫、后腰、中场和前腰。",
+      "sources": [
+        "https://www.bundesliga.com/en/bundesliga/news/world-cup-stars-konrad-laimer-bayern-munich-austria-all-rounder-37161"
+      ],
+      "dob": "1997-05-27"
+    },
+    "CRO_09": {
+      "name": "Andrej Kramaric",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "note": "补回中锋及回撤支援前锋职责。",
+      "sources": [
+        "https://www.bundesliga.com/en/bundesliga/news/andrej-kramaric-interview-hoffenheim-future-champions-league-ilzer-35691",
+        "https://www.bundesliga.com/en/bundesliga/news/andrej-kramaric-ten-years-hoffenheim-hat-trick-croatia-kane-35580"
+      ],
+      "dob": "1991-06-19"
+    },
+    "CRO_14": {
+      "name": "Ivan Perisic",
+      "positions": [
+        "LWB"
+      ],
+      "note": "热刺与国米时期长期左翼卫。",
+      "sources": [
+        "https://www.tottenhamhotspur.com/news/990193/perisic-completes-move",
+        "https://www.tottenhamhotspur.com/news/990908/media-view-on-perisic-james-horncastle-italian-football-expert"
+      ],
+      "dob": "1989-02-02"
+    },
+    "ENG_05": {
+      "name": "John Stones",
+      "positions": [
+        "CDM"
+      ],
+      "note": "曼城明确后腰职责，保留原有中卫和右后卫。",
+      "sources": [
+        "https://www.mancity.com/news/mens/pep-guardiola-liverpool-stones-update-63836621",
+        "https://www.mancity.com/news/first-team/first-team-news/2018/december/man-city-crystal-palace-pep-guardiola-press-conference-part-two"
+      ],
+      "dob": "1994-05-28"
+    },
+    "ENG_15": {
+      "name": "Dan Burn",
+      "positions": [
+        "LB"
+      ],
+      "note": "纽卡斯尔球员介绍确认左后卫经历。",
+      "sources": [
+        "https://www.newcastleunited.com/en/teams/mens-team/dan-burn"
+      ],
+      "dob": "1992-05-09"
+    },
+    "ENG_24": {
+      "name": "Reece James",
+      "positions": [
+        "CB",
+        "RWB",
+        "CM",
+        "CDM"
+      ],
+      "note": "俱乐部及主教练确认三中卫、右翼卫、中场与六号位职责。",
+      "sources": [
+        "https://www.chelseafc.com/en/news/article/reece-james-agrees-new-long-term-chelsea-deal",
+        "https://www.chelseafc.com/en/news/article/tuchel-on-why-there-s-more-to-come-from-james",
+        "https://www.chelseafc.com/en/news/article/enzo-maresca-outlines-midfield-options-for-brentford-and-beyond"
+      ],
+      "dob": "1999-12-08"
+    },
+    "SUI_05": {
+      "name": "Manuel Akanji",
+      "positions": [
+        "RB",
+        "CDM"
+      ],
+      "note": "曼城本人采访及教练评价明确右后卫与后腰。",
+      "sources": [
+        "https://www.mancity.com/citytv/city-plus/official-man-city-podcast-manuel-akanji-63848447",
+        "https://live.mancity.com/news/mens/manuel-akanji-202324-season-overview-63853956"
+      ],
+      "dob": "1995-07-19"
+    },
+    "SEN_15": {
+      "name": "Krepin Diatta",
+      "positions": [
+        "RWB",
+        "LWB"
+      ],
+      "note": "摩纳哥实际比赛和球员专稿记录两侧翼卫职责。",
+      "sources": [
+        "https://www.asmonaco.com/fr/news/entree-reussie-pour-le-senegal-de-diatta-et-jakobs-a-la-can",
+        "https://www.asmonaco.com/fr/news/krepin-diatta-puissance-100-avec-las-monaco"
+      ],
+      "dob": "1999-02-25"
+    },
+    "BEL_21": {
+      "name": "Timothy Castagne",
+      "positions": [
+        "LB",
+        "LWB",
+        "RWB"
+      ],
+      "note": "莱斯特官方采访确认后防两侧与翼卫。",
+      "sources": [
+        "https://www.lcfc.com/media-article/Castagne-Enjoying-The-Challenge"
+      ],
+      "dob": "1995-12-05"
+    },
+    "KOR_05": {
+      "name": "Kim Tae Hyeon",
+      "dob": "2000-09-17",
+      "positions": [
+        "CB"
+      ],
+      "rejectFc26Ids": [
+        "243672"
+      ],
+      "note": "鹿岛球员的生日和履历与1996年生的同名全北球员不同；排除错配，保守采用中卫位置。",
+      "sources": [
+        "https://www.antlers.co.jp/ja-world/blogs/news/104610",
+        "https://www.jleague.jp/player/1625413/?navicode=j1"
+      ]
+    },
+    "SEN_22": {
+      "name": "Bara Sapoko Ndiaye",
+      "dob": "2007-12-31",
+      "positions": [
+        "CDM",
+        "CM",
+        "CAM"
+      ],
+      "rejectFc26Ids": [
+        "221000"
+      ],
+      "note": "拜仁2007年生球员，不是1990年生的 Papa Alioune Ndiaye；俱乐部和联赛资料支持中场、后腰与前腰。",
+      "sources": [
+        "https://fcbayern.com/en/teams/first-team/bara-sapoko-ndiaye",
+        "https://fcbayern.com/en/news/2026/04/bara-ndiaye-from-an-academy-in-gambia-to-the-big-stage-with-bayern"
+      ]
+    },
+    "URU_15": {
+      "name": "Emiliano Martinez",
+      "dob": "1999-08-17",
+      "positions": [
+        "CDM",
+        "CM"
+      ],
+      "rejectFc26Ids": [
+        "253278"
+      ],
+      "note": "帕尔梅拉斯的中场 Emiliano，不是后卫 Enzo Gabriel Martinez；俱乐部资料确认双后腰职责。",
+      "sources": [
+        "https://www.palmeiras.com.br/jogador/?jogador=266610",
+        "https://www.uefa.com/european-qualifiers/friendlies/match/2047665--england-vs-uruguay/lineups/"
+      ]
+    }
+  }
+}

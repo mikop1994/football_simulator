@@ -2279,5 +2279,73 @@
       "GK"
     ],
     "source": "game-estimate"
+  },
+  "BRA_06": {
+    "name": "A·桑德罗",
+    "rating": 80,
+    "positions": [
+      "LB",
+      "LWB"
+    ],
+    "attributes": {
+      "pace": 66,
+      "shooting": 40,
+      "passing": 63,
+      "defending": 80,
+      "physical": 81
+    },
+    "source": "game-estimate",
+    "note": "修正同名身份错配。保留原游戏数值作为游戏估计，不再宣称为该球员的FC26官方能力。位置依据position-reviews.json。"
+  },
+  "KOR_05": {
+    "name": "Kim Tae Hyeon",
+    "rating": 67,
+    "positions": [
+      "CB"
+    ],
+    "attributes": {
+      "pace": 72,
+      "shooting": 48,
+      "passing": 60,
+      "defending": 61,
+      "physical": 67
+    },
+    "source": "game-estimate",
+    "note": "修正同名身份错配。保留原游戏数值作为游戏估计，不再宣称为该球员的FC26官方能力。位置依据position-reviews.json。"
+  },
+  "SEN_22": {
+    "name": "Bara Sapoko Ndiaye",
+    "rating": 74,
+    "positions": [
+      "CDM",
+      "CM",
+      "CAM"
+    ],
+    "attributes": {
+      "pace": 81,
+      "shooting": 68,
+      "passing": 69,
+      "defending": 71,
+      "physical": 76
+    },
+    "source": "game-estimate",
+    "note": "修正同名身份错配。保留原游戏数值作为游戏估计，不再宣称为该球员的FC26官方能力。位置依据position-reviews.json。"
+  },
+  "URU_15": {
+    "name": "Emiliano Martínez",
+    "rating": 71,
+    "positions": [
+      "CDM",
+      "CM"
+    ],
+    "attributes": {
+      "pace": 69,
+      "shooting": 41,
+      "passing": 53,
+      "defending": 73,
+      "physical": 73
+    },
+    "source": "game-estimate",
+    "note": "修正同名身份错配。保留原游戏数值作为游戏估计，不再宣称为该球员的FC26官方能力。位置依据position-reviews.json。"
   }
 }

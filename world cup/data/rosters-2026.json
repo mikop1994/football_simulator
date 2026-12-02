@@ -1435,15 +1435,12 @@
       },
       {
         "id": "KOR_05",
-        "name": "Kim Tae Hyun",
+        "name": "Kim Tae Hyeon",
         "officialName": "KIM Taehyeon",
         "number": 5,
         "position": "DEF",
         "positions": [
-          "LB",
-          "RB",
-          "CB",
-          "RM"
+          "CB"
         ],
         "rating": 67,
         "pace": 72,
@@ -1455,10 +1452,15 @@
         "dob": "2000-09-17",
         "caps": 7,
         "internationalGoals": 0,
-        "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "ratingSource": "game-estimate",
+        "positionsSource": "game-estimate",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [],
+          "reference": "position-reviews.json#KOR_05"
+        },
         "sourcePage": 27,
-        "fc26Id": "243672"
+        "fc26Id": null
       },
       {
         "id": "KOR_06",
@@ -4792,7 +4794,9 @@
         "number": 5,
         "position": "DEF",
         "positions": [
-          "CB"
+          "CB",
+          "RB",
+          "CDM"
         ],
         "rating": 82,
         "pace": 74,
@@ -4805,7 +4809,15 @@
         "caps": 87,
         "internationalGoals": 4,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "RB",
+            "CDM"
+          ],
+          "reference": "position-reviews.json#SUI_05"
+        },
         "sourcePage": 43,
         "fc26Id": "229237"
       },
@@ -5469,12 +5481,13 @@
       },
       {
         "id": "BRA_06",
-        "name": "Alexsandro",
+        "name": "A·桑德罗",
         "officialName": "ALEX SANDRO",
         "number": 6,
         "position": "DEF",
         "positions": [
-          "CB"
+          "LB",
+          "LWB"
         ],
         "rating": 80,
         "pace": 66,
@@ -5486,10 +5499,15 @@
         "dob": "1991-01-26",
         "caps": 46,
         "internationalGoals": 2,
-        "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "ratingSource": "game-estimate",
+        "positionsSource": "game-estimate",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [],
+          "reference": "position-reviews.json#BRA_06"
+        },
         "sourcePage": 7,
-        "fc26Id": "269493"
+        "fc26Id": null
       },
       {
         "id": "BRA_07",
@@ -5763,7 +5781,8 @@
         "position": "MID",
         "positions": [
           "CDM",
-          "CM"
+          "CM",
+          "CB"
         ],
         "rating": 82,
         "pace": 53,
@@ -5776,7 +5795,14 @@
         "caps": 36,
         "internationalGoals": 0,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "CB"
+          ],
+          "reference": "position-reviews.json#BRA_17"
+        },
         "sourcePage": 7,
         "fc26Id": "209499"
       },
@@ -6083,7 +6109,8 @@
         "positions": [
           "RB",
           "CB",
-          "RM"
+          "RM",
+          "LB"
         ],
         "rating": 80,
         "pace": 75,
@@ -6096,7 +6123,14 @@
         "caps": 51,
         "internationalGoals": 2,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "LB"
+          ],
+          "reference": "position-reviews.json#MAR_03"
+        },
         "sourcePage": 29,
         "fc26Id": "236401"
       },
@@ -8206,7 +8240,9 @@
         "positions": [
           "CM",
           "CDM",
-          "CAM"
+          "CAM",
+          "RB",
+          "RWB"
         ],
         "rating": 78,
         "pace": 77,
@@ -8219,7 +8255,15 @@
         "caps": 71,
         "internationalGoals": 12,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "RB",
+            "RWB"
+          ],
+          "reference": "position-reviews.json#USA_08"
+        },
         "sourcePage": 47,
         "fc26Id": "238744"
       },
@@ -8544,7 +8588,9 @@
         "position": "FWD",
         "positions": [
           "RM",
-          "RB"
+          "RB",
+          "RW",
+          "ST"
         ],
         "rating": 77,
         "pace": 87,
@@ -8557,7 +8603,15 @@
         "caps": 53,
         "internationalGoals": 7,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "RW",
+            "ST"
+          ],
+          "reference": "position-reviews.json#USA_21"
+        },
         "sourcePage": 47,
         "fc26Id": "241496"
       },
@@ -10838,6 +10892,11 @@
         "internationalGoals": 10,
         "ratingSource": "fc26",
         "positionsSource": "fc26",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [],
+          "reference": "position-reviews.json#GER_06"
+        },
         "sourcePage": 20,
         "fc26Id": "212622"
       },
@@ -13935,7 +13994,8 @@
         "position": "DEF",
         "positions": [
           "RB",
-          "RM"
+          "RM",
+          "RWB"
         ],
         "rating": 84,
         "pace": 84,
@@ -13948,7 +14008,14 @@
         "caps": 76,
         "internationalGoals": 11,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "RWB"
+          ],
+          "reference": "position-reviews.json#NED_22"
+        },
         "sourcePage": 30,
         "fc26Id": "233096"
       },
@@ -16579,7 +16646,10 @@
         "position": "DEF",
         "positions": [
           "RB",
-          "RM"
+          "RM",
+          "LB",
+          "LWB",
+          "RWB"
         ],
         "rating": 76,
         "pace": 68,
@@ -16592,7 +16662,16 @@
         "caps": 69,
         "internationalGoals": 2,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "LB",
+            "LWB",
+            "RWB"
+          ],
+          "reference": "position-reviews.json#BEL_21"
+        },
         "sourcePage": 5,
         "fc26Id": "222501"
       },
@@ -18805,7 +18884,9 @@
         "positions": [
           "LM",
           "LB",
-          "LW"
+          "LW",
+          "LWB",
+          "CM"
         ],
         "rating": 84,
         "pace": 72,
@@ -18818,7 +18899,15 @@
         "caps": 14,
         "internationalGoals": 0,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "LWB",
+            "CM"
+          ],
+          "reference": "position-reviews.json#ESP_03"
+        },
         "sourcePage": 41,
         "fc26Id": "210035"
       },
@@ -21144,13 +21233,13 @@
       },
       {
         "id": "URU_15",
-        "name": "E. Martínez",
+        "name": "Emiliano Martínez",
         "officialName": "MARTINEZ Emiliano",
         "number": 15,
         "position": "MID",
         "positions": [
-          "CB",
-          "RB"
+          "CDM",
+          "CM"
         ],
         "rating": 71,
         "pace": 69,
@@ -21162,10 +21251,15 @@
         "dob": "1999-08-17",
         "caps": 10,
         "internationalGoals": 0,
-        "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "ratingSource": "game-estimate",
+        "positionsSource": "game-estimate",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [],
+          "reference": "position-reviews.json#URU_15"
+        },
         "sourcePage": 46,
-        "fc26Id": "253278"
+        "fc26Id": null
       },
       {
         "id": "URU_16",
@@ -21661,6 +21755,11 @@
         "internationalGoals": 3,
         "ratingSource": "fc26",
         "positionsSource": "fc26",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [],
+          "reference": "position-reviews.json#FRA_08"
+        },
         "sourcePage": 19,
         "fc26Id": "241637"
       },
@@ -22501,7 +22600,9 @@
         "position": "DEF",
         "positions": [
           "RM",
-          "RW"
+          "RW",
+          "RWB",
+          "LWB"
         ],
         "rating": 74,
         "pace": 88,
@@ -22514,7 +22615,15 @@
         "caps": 66,
         "internationalGoals": 2,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "RWB",
+            "LWB"
+          ],
+          "reference": "position-reviews.json#SEN_15"
+        },
         "sourcePage": 39,
         "fc26Id": "238227"
       },
@@ -22684,13 +22793,14 @@
       },
       {
         "id": "SEN_22",
-        "name": "B. Ndiaye",
+        "name": "Bara Sapoko Ndiaye",
         "officialName": "NDIAYE Bara Sapoko",
         "number": 22,
         "position": "MID",
         "positions": [
           "CDM",
-          "CM"
+          "CM",
+          "CAM"
         ],
         "rating": 74,
         "pace": 81,
@@ -22702,10 +22812,15 @@
         "dob": "2007-12-31",
         "caps": 2,
         "internationalGoals": 0,
-        "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "ratingSource": "game-estimate",
+        "positionsSource": "game-estimate",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [],
+          "reference": "position-reviews.json#SEN_22"
+        },
         "sourcePage": 39,
-        "fc26Id": "221000"
+        "fc26Id": null
       },
       {
         "id": "SEN_23",
@@ -25683,7 +25798,9 @@
         "positions": [
           "CB",
           "LB",
-          "LM"
+          "LM",
+          "CDM",
+          "CM"
         ],
         "rating": 82,
         "pace": 68,
@@ -25696,7 +25813,15 @@
         "caps": 117,
         "internationalGoals": 15,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "CDM",
+            "CM"
+          ],
+          "reference": "position-reviews.json#AUT_08"
+        },
         "sourcePage": 4,
         "fc26Id": "197445"
       },
@@ -25708,7 +25833,10 @@
         "position": "MID",
         "positions": [
           "CDM",
-          "CM"
+          "CM",
+          "CAM",
+          "LW",
+          "LM"
         ],
         "rating": 80,
         "pace": 74,
@@ -25721,7 +25849,21 @@
         "caps": 102,
         "internationalGoals": 27,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "CAM",
+            "LW"
+          ],
+          "reference": "position-reviews.json#AUT_09"
+        },
         "sourcePage": 4,
         "fc26Id": "204923"
       },
@@ -25983,7 +26125,9 @@
           "RB",
           "CDM",
           "CM",
-          "RM"
+          "RM",
+          "LB",
+          "CAM"
         ],
         "rating": 82,
         "pace": 82,
@@ -25996,7 +26140,15 @@
         "caps": 61,
         "internationalGoals": 7,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "LB",
+            "CAM"
+          ],
+          "reference": "position-reviews.json#AUT_20"
+        },
         "sourcePage": 4,
         "fc26Id": "225375"
       },
@@ -29657,7 +29809,8 @@
         "position": "DEF",
         "positions": [
           "CB",
-          "RB"
+          "RB",
+          "CDM"
         ],
         "rating": 82,
         "pace": 64,
@@ -29670,7 +29823,14 @@
         "caps": 94,
         "internationalGoals": 3,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "CDM"
+          ],
+          "reference": "position-reviews.json#ENG_05"
+        },
         "sourcePage": 18,
         "fc26Id": "203574"
       },
@@ -29905,7 +30065,8 @@
         "number": 15,
         "position": "DEF",
         "positions": [
-          "CB"
+          "CB",
+          "LB"
         ],
         "rating": 79,
         "pace": 42,
@@ -29918,7 +30079,14 @@
         "caps": 11,
         "internationalGoals": 0,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "LB"
+          ],
+          "reference": "position-reviews.json#ENG_15"
+        },
         "sourcePage": 18,
         "fc26Id": "198032"
       },
@@ -30144,7 +30312,11 @@
         "number": 24,
         "position": "DEF",
         "positions": [
-          "RB"
+          "RB",
+          "CB",
+          "RWB",
+          "CM",
+          "CDM"
         ],
         "rating": 81,
         "pace": 76,
@@ -30157,7 +30329,17 @@
         "caps": 29,
         "internationalGoals": 1,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "CB",
+            "RWB",
+            "CM",
+            "CDM"
+          ],
+          "reference": "position-reviews.json#ENG_24"
+        },
         "sourcePage": 18,
         "fc26Id": "238074"
       },
@@ -30427,7 +30609,9 @@
         "position": "FWD",
         "positions": [
           "CAM",
-          "CM"
+          "CM",
+          "ST",
+          "CF"
         ],
         "rating": 81,
         "pace": 67,
@@ -30440,7 +30624,15 @@
         "caps": 119,
         "internationalGoals": 36,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+reality-reviewed",
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "ST",
+            "CF"
+          ],
+          "reference": "position-reviews.json#CRO_09"
+        },
         "sourcePage": 13,
         "fc26Id": "216354"
       },
@@ -30564,6 +30756,7 @@
           "RW",
           "LW",
           "RM",
+          "LWB",
           "LM"
         ],
         "rating": 81,
@@ -30577,12 +30770,19 @@
         "caps": 158,
         "internationalGoals": 39,
         "ratingSource": "fc26",
-        "positionsSource": "fc26+wide-role",
+        "positionsSource": "fc26+reality-reviewed+wide-role",
         "positionExtensions": {
           "rule": "same-flank-winger",
           "added": [
             "LM"
           ]
+        },
+        "positionReview": {
+          "checkedAt": "2026-12-02",
+          "added": [
+            "LWB"
+          ],
+          "reference": "position-reviews.json#CRO_14"
         },
         "sourcePage": 13,
         "fc26Id": "181458"

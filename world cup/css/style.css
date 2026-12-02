@@ -513,6 +513,13 @@ dialog::backdrop { background:rgba(0,0,0,.75); }dialog p { color:var(--text-seco
 .draft-layout .player-grid { max-height:580px; grid-template-columns:repeat(3,minmax(0,1fr)); padding:8px; }
 .draft-layout .player-card { display:flex; flex-direction:column; align-items:center; gap:5px; min-height:123px; color:var(--text-primary); padding:10px 5px; }
 .draft-layout .pc-name { max-width:100%; }.draft-layout .pc-positions { display:block; font-size:.64rem; min-height:2.4em; line-height:1.2; }
+.position-rules { color:var(--text-secondary); font-size:.8rem; margin:0 0 14px; }
+.position-rules summary { cursor:pointer; width:fit-content; }
+.position-rules p { margin-top:8px; line-height:1.6; max-width:620px; }
+.draft-phase-hint:empty,.pc-fit:empty { display:none; }
+.draft-layout .pc-positions { min-height:0; }
+.slot-cell .slot-player-name.slot-add { font-size:1.6rem; font-weight:400; color:var(--text-muted); }
+#bench-grid-section>summary,.bench-title { cursor:pointer; }
 .draft-layout .pc-rating { font-size:1.25rem; }.draft-layout .fit-warning,.draft-layout .fit-good { font-size:.65rem; }
 .bench-hint { color:var(--text-secondary); font-size:.8rem; text-align:center; margin-bottom:12px; }.bench-item small { color:var(--text-secondary); }
 .journey-header { display:flex; justify-content:space-between; gap:20px; align-items:center; margin-bottom:24px; }.journey-header h2 { font-size:1.7rem; margin:5px 0; }

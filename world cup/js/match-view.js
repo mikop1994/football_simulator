@@ -108,13 +108,13 @@ function updateSubstitutionOptions() {
 function updateSubstitutionIncoming() {
   const match=Game.liveMatch;if(!match?.userSide||!$('sub-target'))return;
   const side=match.sides[match.userSide],slot=side.slotCodes[Number($('sub-target').value)];
-  $('sub-in').innerHTML=[...side.bench].sort((a,b)=>effectiveRating(b,slot)-effectiveRating(a,slot)).map(p=>`<option value="${p.id}">${h(p.name)} · ${displayRating(effectiveRating(p,slot))} ${positionFitText(positionFactor(p,slot))}</option>`).join('');
+  $('sub-in').innerHTML=[...side.bench].sort((a,b)=>effectiveRating(b,slot)-effectiveRating(a,slot)).map(p=>`<option value="${p.id}">${h(p.name)} · ${displayRating(effectiveRating(p,slot))}</option>`).join('');
   updateSubstitutionPreview();
 }
 function updateSubstitutionPreview() {
   const match=Game.liveMatch;if(!match?.userSide||!$('sub-in'))return;
   const side=match.sides[match.userSide],p=side.bench.find(p=>p.id===$('sub-in').value),slot=side.slotCodes[Number($('sub-target').value)];
-  $('substitution-preview').textContent=p?`${p.name} · 可踢：${positionsText(p)} · 登场能力${displayRating(effectiveRating(p,slot))}（${positionFitText(positionFactor(p,slot))}）`:'暂无可用替补';
+  $('substitution-preview').textContent=p?`${positionFactor(p,slot)<1?positionFitText(positionFactor(p,slot))+' · ':''}可踢：${preferredPositions(p).join(' / ')}`:'暂无可用替补';
   $('substitution-preview').className=`sub-preview ${p&&positionFactor(p,slot)<1?'fit-warning':'fit-good'}`;
 }
 function confirmLiveSubstitution() {

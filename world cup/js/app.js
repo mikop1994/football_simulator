@@ -250,16 +250,15 @@ function showLineup() {
   if (benchEl) {
     if (Game.bench && Game.bench.length) {
       benchEl.innerHTML = `
-        <div class="bench-title">🪑 替补席（${Game.bench.length}人 · 常规时间5次换人，加时6次）</div>
+        <details><summary class="bench-title">🪑 替补席 · ${Game.bench.length}人</summary>
         <div class="bench-list">
           ${Game.bench.map(b => `
             <div class="bench-item">
-              <span class="bench-pos ${b.position}">${b.position}</span>
               <span class="bench-name" title="${positionsText(b)}">${b.name} · ${preferredPositions(b).join("/")}</span>
               <span class="bench-rating">${b.rating}</span>
             </div>
           `).join('')}
-        </div>
+        </div></details>
       `;
     } else {
       benchEl.innerHTML = '';

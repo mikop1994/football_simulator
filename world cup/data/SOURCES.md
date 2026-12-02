@@ -14,8 +14,10 @@
 
 - 基础数据：[FC26 DataHub / players.csv](https://github.com/ismailoksuz/EAFC26-DataHub/blob/main/data/players.csv)，该项目注明来源为 [FC 26 Player Data](https://www.kaggle.com/datasets/rovnez/fc-26-fifa-26-player-data)。本地压缩缓存：`fc26-reference.csv.gz`，按需下载，不随 Git 仓库分发。
 - 这是 **2025-09-19 的 FC26 基础快照**，不是 2026 世界杯实时能力，也不是 FIFA 官方球员评分。匹配时先按国籍和出生日期，再按明确姓名匹配；对应关系保存在 `roster-audit.json` 和 `fc26Id`。
-- 具体匹配结果保存在 `roster-audit.json`。生日相同仍须通过姓名校验，同一队不得重复使用同一基础数据身份；拼写顺序、变音字母及少量已确认的转写差异单独处理。重新核对全部 942 名已匹配球员的 `player_positions`，保留其所有明确位置及人工配置。
-- 为支持宽版 4-2-3-1 等阵型，本游戏额外允许同侧边锋打边前卫（LW→LM、RW→RM），共补充 86 名球员的 110 个位置。该规则来自对边路职责的游戏适配判断，**不是声称 FC26 逐人原始字段都列有新增位置**；在 `positionsSource` 后附 `+wide-role`，并用 `positionExtensions` 逐人记录。原始 FC26 字段仍可通过 `fc26Id` 查询缓存，未匹配者继续标注为游戏估计。不自动反向添加 LM→LW／RM→RW，不添加对侧位置或 CAM，也不把边锋和边后卫合并。
+- 具体匹配结果保存在 `roster-audit.json`。生日相同仍须通过姓名校验，同一队不得重复使用同一基础数据身份；拼写顺序、变音字母及少量已确认的转写差异单独处理。全量比对原先 942 条 FC26 对应关系后，排除四处错配，当前保留 938 条。生日不一致时，姓名必须完整对应，且不能存在超过两年的年龄差；已知错误对应关系另外显式拒绝。
+- 四处更正为 Alex Sandro／Alexsandro Ribeiro、韩国两名 Kim Tae Hyeon、Bara Sapoko Ndiaye／Papa Alioune Ndiaye、Emiliano Martínez／Enzo Martínez。名单身份仍以 FIFA 为准；这四人的已有游戏能力数值保留为明确标注的游戏估计，不再归因于另一名球员的 FC26 数据。`player-overrides.json` 中保存更正后的名字、位置和估计属性，避免后续重建再次错配。
+- [逐人现实位置核对](position-reviews.json)记录 23 人的生日、位置与一手来源，包含基米希等已有位置的确认，以及中卫、边后卫、翼卫、后腰和前锋等职责的补充。职责到代码的映射由本游戏制定；`+reality-reviewed` 和 `positionReview` 标记与 FC26 原始字段区分。筛选按所有自然位置覆盖的职能归类，不只看 FIFA 名册中的单一主职能。
+- 为支持宽版 4-2-3-1 等阵型，本游戏额外允许同侧边锋打边前卫（LW→LM、RW→RM），共补充 87 名球员的 111 个位置。该规则来自对边路职责的游戏适配判断，**不是声称 FC26 逐人原始字段都列有新增位置**；在 `positionsSource` 后附 `+wide-role`，并用 `positionExtensions` 逐人记录。原始 FC26 字段仍可通过 `fc26Id` 查询缓存，未匹配者继续标注为游戏估计。不自动反向添加 LM→LW／RM→RW，不添加对侧位置或 CAM，也不把边锋和边后卫合并。
 - [EA FC26 官方玩法说明](https://www.ea.com/games/ea-sports-fc/fc-26/news/pitch-notes-fc26-gameplay-deep-dive)说明 FC26 扩展球员位置与角色的灵活性；[FIFA 边路训练方案](https://www.fifatrainingcentre.com/media/native/test/FIFA_Session_Plan_Boothroyd3.pdf)列出 4-2-3-1 的两名边前卫、单前腰和单中锋。游戏明确采用这一宽版，避免把两个边路位置误标为 CAM。
 - 世界杯表现调整参考 [FIFA 2026 世界杯个人奖项](https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/award-winners)：Rodri 94、Mbappé 94、Messi 92、Unai Simón 90、Pau Cubarsí 88。这些分值由本游戏制定，并非来源网站给出的能力值。
 - 未覆盖球员采用 `player-overrides.json` 中可编辑的游戏估计，按常见位置、球队角色及实力层级配置。**这些精细位置和分数不宣称为逐人核验的世界杯历史事实**；应与官方名单身份数据分开看待。未手动调整的少量门将以国家队出场次数、俱乐部所在联赛作保守估计。`ratingSource` / `positionsSource` 标明基础数据、表现调整或估计。

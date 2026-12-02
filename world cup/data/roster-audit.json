@@ -1304,14 +1304,24 @@
     "positions": [
       "CB",
       "LB",
-      "LM"
+      "LM",
+      "CDM",
+      "CM"
     ],
     "rating": 82,
     "source": "fc26",
     "officialDob": "1992-06-24",
     "fc26Dob": "1992-06-24",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "CDM",
+        "CM"
+      ],
+      "reference": "position-reviews.json#AUT_08"
+    }
   },
   {
     "id": "AUT_09",
@@ -1319,14 +1329,31 @@
     "fc26Name": "Marcel Sabitzer",
     "positions": [
       "CDM",
-      "CM"
+      "CM",
+      "CAM",
+      "LW",
+      "LM"
     ],
     "rating": 80,
     "source": "fc26",
     "officialDob": "1994-03-17",
     "fc26Dob": "1994-03-17",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    },
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "CAM",
+        "LW"
+      ],
+      "reference": "position-reviews.json#AUT_09"
+    }
   },
   {
     "id": "AUT_10",
@@ -1484,14 +1511,24 @@
       "RB",
       "CDM",
       "CM",
-      "RM"
+      "RM",
+      "LB",
+      "CAM"
     ],
     "rating": 82,
     "source": "fc26",
     "officialDob": "1997-05-27",
     "fc26Dob": "1997-05-27",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "LB",
+        "CAM"
+      ],
+      "reference": "position-reviews.json#AUT_20"
+    }
   },
   {
     "id": "AUT_21",
@@ -1919,14 +1956,26 @@
     "fc26Name": "Timothy Castagne",
     "positions": [
       "RB",
-      "RM"
+      "RM",
+      "LB",
+      "LWB",
+      "RWB"
     ],
     "rating": 76,
     "source": "fc26",
     "officialDob": "1995-12-05",
     "fc26Dob": "1995-12-05",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "LB",
+        "LWB",
+        "RWB"
+      ],
+      "reference": "position-reviews.json#BEL_21"
+    }
   },
   {
     "id": "BEL_22",
@@ -2462,16 +2511,22 @@
   {
     "id": "BRA_06",
     "officialName": "ALEX SANDRO",
-    "fc26Name": "Alexsandro Victor de Souza Ribeiro",
+    "fc26Name": null,
     "positions": [
-      "CB"
+      "LB",
+      "LWB"
     ],
     "rating": 80,
-    "source": "fc26",
+    "source": "estimate",
     "officialDob": "1991-01-26",
-    "fc26Dob": "1999-08-09",
-    "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "fc26Dob": null,
+    "ratingSource": "game-estimate",
+    "positionsSource": "game-estimate",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [],
+      "reference": "position-reviews.json#BRA_06"
+    }
   },
   {
     "id": "BRA_07",
@@ -2643,14 +2698,22 @@
     "fc26Name": "Fábio Henrique Tavares",
     "positions": [
       "CDM",
-      "CM"
+      "CM",
+      "CB"
     ],
     "rating": 82,
     "source": "fc26",
     "officialDob": "1993-10-23",
     "fc26Dob": "1993-10-23",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "CB"
+      ],
+      "reference": "position-reviews.json#BRA_17"
+    }
   },
   {
     "id": "BRA_18",
@@ -4967,14 +5030,24 @@
     "fc26Name": "Andrej Kramarić",
     "positions": [
       "CAM",
-      "CM"
+      "CM",
+      "ST",
+      "CF"
     ],
     "rating": 81,
     "source": "fc26",
     "officialDob": "1991-06-19",
     "fc26Dob": "1991-06-19",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "ST",
+        "CF"
+      ],
+      "reference": "position-reviews.json#CRO_09"
+    }
   },
   {
     "id": "CRO_10",
@@ -5054,6 +5127,7 @@
       "RW",
       "LW",
       "RM",
+      "LWB",
       "LM"
     ],
     "rating": 81,
@@ -5061,12 +5135,19 @@
     "officialDob": "1989-02-02",
     "fc26Dob": "1989-02-02",
     "ratingSource": "fc26",
-    "positionsSource": "fc26+wide-role",
+    "positionsSource": "fc26+reality-reviewed+wide-role",
     "positionExtensions": {
       "rule": "same-flank-winger",
       "added": [
         "LM"
       ]
+    },
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "LWB"
+      ],
+      "reference": "position-reviews.json#CRO_14"
     }
   },
   {
@@ -6969,14 +7050,22 @@
     "fc26Name": "John Stones",
     "positions": [
       "CB",
-      "RB"
+      "RB",
+      "CDM"
     ],
     "rating": 82,
     "source": "fc26",
     "officialDob": "1994-05-28",
     "fc26Dob": "1994-05-28",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "CDM"
+      ],
+      "reference": "position-reviews.json#ENG_05"
+    }
   },
   {
     "id": "ENG_06",
@@ -7117,14 +7206,22 @@
     "officialName": "BURN Dan",
     "fc26Name": "Daniel Johnson Burn",
     "positions": [
-      "CB"
+      "CB",
+      "LB"
     ],
     "rating": 79,
     "source": "fc26",
     "officialDob": "1992-05-09",
     "fc26Dob": "1992-05-09",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "LB"
+      ],
+      "reference": "position-reviews.json#ENG_15"
+    }
   },
   {
     "id": "ENG_16",
@@ -7266,14 +7363,28 @@
     "officialName": "JAMES Reece",
     "fc26Name": "Reece James",
     "positions": [
-      "RB"
+      "RB",
+      "CB",
+      "RWB",
+      "CM",
+      "CDM"
     ],
     "rating": 81,
     "source": "fc26",
     "officialDob": "1999-12-08",
     "fc26Dob": "1999-12-08",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "CB",
+        "RWB",
+        "CM",
+        "CDM"
+      ],
+      "reference": "position-reviews.json#ENG_24"
+    }
   },
   {
     "id": "ENG_25",
@@ -7430,7 +7541,12 @@
     "officialDob": "2000-01-27",
     "fc26Dob": "2000-01-27",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [],
+      "reference": "position-reviews.json#FRA_08"
+    }
   },
   {
     "id": "FRA_09",
@@ -7802,7 +7918,12 @@
     "officialDob": "1995-02-08",
     "fc26Dob": "1995-02-08",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [],
+      "reference": "position-reviews.json#GER_06"
+    }
   },
   {
     "id": "GER_07",
@@ -10579,19 +10700,21 @@
   {
     "id": "KOR_05",
     "officialName": "KIM Taehyeon",
-    "fc26Name": "Tae-hyeon Kim김태현",
+    "fc26Name": null,
     "positions": [
-      "LB",
-      "RB",
-      "CB",
-      "RM"
+      "CB"
     ],
     "rating": 67,
-    "source": "fc26",
+    "source": "estimate",
     "officialDob": "2000-09-17",
-    "fc26Dob": "1996-12-19",
-    "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "fc26Dob": null,
+    "ratingSource": "game-estimate",
+    "positionsSource": "game-estimate",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [],
+      "reference": "position-reviews.json#KOR_05"
+    }
   },
   {
     "id": "KOR_06",
@@ -11366,14 +11489,22 @@
     "positions": [
       "RB",
       "CB",
-      "RM"
+      "RM",
+      "LB"
     ],
     "rating": 80,
     "source": "fc26",
     "officialDob": "1997-11-14",
     "fc26Dob": "1997-11-14",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "LB"
+      ],
+      "reference": "position-reviews.json#MAR_03"
+    }
   },
   {
     "id": "MAR_04",
@@ -12050,14 +12181,22 @@
     "fc26Name": "Denzel Justus Morris Dumfries",
     "positions": [
       "RB",
-      "RM"
+      "RM",
+      "RWB"
     ],
     "rating": 84,
     "source": "fc26",
     "officialDob": "1996-04-18",
     "fc26Dob": "1996-04-18",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "RWB"
+      ],
+      "reference": "position-reviews.json#NED_22"
+    }
   },
   {
     "id": "NED_23",
@@ -15577,14 +15716,24 @@
     "fc26Name": "Krépin Diatta",
     "positions": [
       "RM",
-      "RW"
+      "RW",
+      "RWB",
+      "LWB"
     ],
     "rating": 74,
     "source": "fc26",
     "officialDob": "1999-02-25",
     "fc26Dob": "1999-02-25",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "RWB",
+        "LWB"
+      ],
+      "reference": "position-reviews.json#SEN_15"
+    }
   },
   {
     "id": "SEN_16",
@@ -15693,17 +15842,23 @@
   {
     "id": "SEN_22",
     "officialName": "NDIAYE Bara Sapoko",
-    "fc26Name": "Papa Alioune N'Diaye",
+    "fc26Name": null,
     "positions": [
       "CDM",
-      "CM"
+      "CM",
+      "CAM"
     ],
     "rating": 74,
-    "source": "fc26",
+    "source": "estimate",
     "officialDob": "2007-12-31",
-    "fc26Dob": "1990-10-27",
-    "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "fc26Dob": null,
+    "ratingSource": "game-estimate",
+    "positionsSource": "game-estimate",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [],
+      "reference": "position-reviews.json#SEN_22"
+    }
   },
   {
     "id": "SEN_23",
@@ -16194,14 +16349,24 @@
     "positions": [
       "LM",
       "LB",
-      "LW"
+      "LW",
+      "LWB",
+      "CM"
     ],
     "rating": 84,
     "source": "fc26",
     "officialDob": "1995-09-20",
     "fc26Dob": "1995-09-20",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "LWB",
+        "CM"
+      ],
+      "reference": "position-reviews.json#ESP_03"
+    }
   },
   {
     "id": "ESP_04",
@@ -17024,14 +17189,24 @@
     "officialName": "AKANJI Manuel",
     "fc26Name": "Manuel Obafemi Akanji",
     "positions": [
-      "CB"
+      "CB",
+      "RB",
+      "CDM"
     ],
     "rating": 82,
     "source": "fc26",
     "officialDob": "1995-07-19",
     "fc26Dob": "1995-07-19",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "RB",
+        "CDM"
+      ],
+      "reference": "position-reviews.json#SUI_05"
+    }
   },
   {
     "id": "SUI_06",
@@ -18375,17 +18550,22 @@
   {
     "id": "URU_15",
     "officialName": "MARTINEZ Emiliano",
-    "fc26Name": "Enzo Gabriel Martínez Suárez",
+    "fc26Name": null,
     "positions": [
-      "CB",
-      "RB"
+      "CDM",
+      "CM"
     ],
     "rating": 71,
-    "source": "fc26",
+    "source": "estimate",
     "officialDob": "1999-08-17",
-    "fc26Dob": "1998-04-29",
-    "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "fc26Dob": null,
+    "ratingSource": "game-estimate",
+    "positionsSource": "game-estimate",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [],
+      "reference": "position-reviews.json#URU_15"
+    }
   },
   {
     "id": "URU_16",
@@ -18671,14 +18851,24 @@
     "positions": [
       "CM",
       "CDM",
-      "CAM"
+      "CAM",
+      "RB",
+      "RWB"
     ],
     "rating": 78,
     "source": "fc26",
     "officialDob": "1998-08-28",
     "fc26Dob": "1998-08-28",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "RB",
+        "RWB"
+      ],
+      "reference": "position-reviews.json#USA_08"
+    }
   },
   {
     "id": "USA_09",
@@ -18879,14 +19069,24 @@
     "fc26Name": "Timothy Tarpeh Weah",
     "positions": [
       "RM",
-      "RB"
+      "RB",
+      "RW",
+      "ST"
     ],
     "rating": 77,
     "source": "fc26",
     "officialDob": "2000-02-22",
     "fc26Dob": "2000-02-22",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+reality-reviewed",
+    "positionReview": {
+      "checkedAt": "2026-12-02",
+      "added": [
+        "RW",
+        "ST"
+      ],
+      "reference": "position-reviews.json#USA_21"
+    }
   },
   {
     "id": "USA_22",

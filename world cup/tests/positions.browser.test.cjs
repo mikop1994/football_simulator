@@ -44,7 +44,7 @@ fs.mkdirSync(output,{recursive:true});
         assert(await page.locator(`[data-player-id="${id}"]`).isVisible());
         await page.locator(`[data-player-id="${id}"]`).click();
         assert.equal(await page.evaluate(i=>Game.draftSlots[i].adaptation,index),1);
-        assert.match(await page.locator('#slot-grid .slot-card').nth(index).innerText(),/100%/);
+        assert.equal(await page.locator('#slot-grid .slot-card').nth(index).locator('.fit-warning').count(),0,'natural positions need no repeated 100% badge');
       }
       for(const [index,factor] of [[0,.4],[1,.9],[5,.7]]){
         await page.locator('#slot-grid .slot-card').nth(index).click();

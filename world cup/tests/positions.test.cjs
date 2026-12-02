@@ -61,6 +61,14 @@ assert.equal(positionFactor(hybrid,'CAM'),.9);assert.equal(positionFactor(hybrid
 assert.equal(positionFactor(assignToPosition(hybrid,'CB'),'RB'),.7,'an assigned slot never becomes a natural role');
 assert.equal(positionFactor(hybrid,'GK'),.4);
 assert.equal(positionFactor({...hybrid,positions:['GK','ST']},'ST'),.4,'goalkeeper crossover always uses 40%');
+for(const team of TEAMS_DATA)for(const player of team.players){
+  for(const role of ['GK','DEF','MID','FWD'])assert.equal(canPlayRole(player,role),player.positions.some(p=>POSITION_ROLES[p]===role));
+}
+for(const [id,code] of [['GER_06','RB'],['AUT_08','CDM'],['ENG_05','CDM'],['ENG_15','LB'],['ENG_24','CM'],['CRO_09','ST'],['USA_08','RWB'],['MAR_03','LB']]){
+  const p=TEAMS_DATA.flatMap(t=>t.players).find(p=>p.id===id);
+  assert.equal(positionFactor(p,code),1,id+' reality-reviewed position');
+  assert(canPlayRole(p,POSITION_ROLES[code]),id+' must appear in every natural-role filter');
+}
 for(const t of TEAMS_DATA)for(const p of t.players){
   if(p.positions.includes('LW'))assert(p.positions.includes('LM'));
   if(p.positions.includes('RW'))assert(p.positions.includes('RM'));
@@ -86,7 +94,7 @@ live.sides.home.slotCodes=f.positions.map(p=>p.code);live.sides.home.slotCodes[7
 live.minute=27;live.status='paused';live.score={home:2,away:1};
 issueLiveCard(live,'home',live.sides.home.lineup[2].id,true);
 const before={rng:live.rngState,events:JSON.stringify(live.events),score:JSON.stringify(live.score)};
-const legacy={selectedTeam:'ENG',selectedFormation:f.id,draftFormation:f.id,lineup:oldLineup,draftSlots:cloneMatchValue(oldLineup),draftUndo:cloneMatchValue(oldLineup),bench:generateAIBench(team,oldLineup),liveMatch:live,matchHistory:[{id:'past',homeScore:3,awayScore:2}]};
+const legacy={positionRulesVersion:2,selectedTeam:'ENG',selectedFormation:f.id,draftFormation:f.id,lineup:oldLineup,draftSlots:cloneMatchValue(oldLineup),draftUndo:cloneMatchValue(oldLineup),bench:generateAIBench(team,oldLineup),liveMatch:live,matchHistory:[{id:'past',homeScore:3,awayScore:2}]};
 migratePositionRules(legacy);
 assert.equal(legacy.lineup[7].slotPosition,'RM');assert.equal(legacy.lineup[7].rating,winger.rating);
 assert.equal(live.sides.home.slotCodes[7],'RM');assert.equal(live.sides.home.slotCodes[9],'LM');
@@ -95,5 +103,15 @@ assert.equal(live.minute,27);assert.equal(live.rngState,before.rng);
 assert.equal(JSON.stringify(live.events),before.events);assert.equal(JSON.stringify(live.score),before.score);
 const once=JSON.stringify(legacy);migratePositionRules(legacy);assert.equal(JSON.stringify(legacy),once);
 assert.equal(legacy.matchHistory[0].homeScore,3);
+const revised=cloneMatchValue(legacy),james=team.players.find(p=>p.id==='ENG_24');
+revised.positionRulesVersion=2;revised.liveMatch=null;
+const jamesIndex=revised.lineup.findIndex(p=>p.id===james.id);
+if(jamesIndex>=0)[revised.lineup[jamesIndex],revised.lineup[5]]=[revised.lineup[5],revised.lineup[jamesIndex]];
+revised.lineup[5]=assignToPosition({...james,positions:['RB']},'CDM');
+assert.equal(revised.lineup[5].adaptation,.7);
+revised.bench=generateAIBench(team,revised.lineup);revised.draftSlots=cloneMatchValue(revised.lineup);
+migratePositionRules(revised);
+assert.equal(revised.lineup[5].adaptation,1,'already-version-2 saves receive newly reviewed positions');
+assert.equal(revised.lineup[5].rating,james.rating);
 console.log('PASS: legacy saves migrate wide slots and old 60% ratings once; red-card vacancies, clock, RNG and match history stay intact');
 `,ctx,{timeout:120000});

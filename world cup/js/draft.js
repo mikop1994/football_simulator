@@ -13,7 +13,9 @@ function startDraft(options = {}) {
   allTeamPlayers = team.players;
   if(Game.draftFormation && Game.draftFormation !== Game.selectedFormation)Game.draftUndo=null;
   playersByPos = { GK: [], DEF: [], MID: [], FWD: [] };
-  allTeamPlayers.forEach(p => playersByPos[p.position].push(p));
+  allTeamPlayers.forEach(p => Object.keys(playersByPos).forEach(role => {
+    if (canPlayRole(p, role)) playersByPos[role].push(p);
+  }));
   const existing = options.preserve && (!Game.draftFormation || Game.draftFormation === Game.selectedFormation) ? (Game.draftSlots?.length ? Game.draftSlots : Game.lineup) : [];
   const used = new Set();
   slotAssignments = currentFormation.positions.map((slot, i) => {
@@ -36,9 +38,9 @@ function updateDraft() {
 }
 function renderPoolTabs() {
   const slot = currentFormation?.positions[selectedSlotIndex];
-  if ($('pool-current-slot')) $('pool-current-slot').textContent = slot ? `为${slot.label}选择球员` : '球员名单';
+  if ($('pool-current-slot')) $('pool-current-slot').textContent = slot ? `${slot.label} · ${slot.code}` : '球员名单';
   const tabs = [
-    ...(slot ? [{ key: 'FIT', label: `适配${slot.label}`, count: allTeamPlayers.filter(p => positionFactor(p, slot) === 1).length }] : []),
+    ...(slot ? [{ key: 'FIT', label: '适配', count: allTeamPlayers.filter(p => positionFactor(p, slot) === 1).length }] : []),
     { key: 'ALL', label: '全部', count: allTeamPlayers.length },
     ...Object.entries({ GK:'门将', DEF:'后卫', MID:'中场', FWD:'前锋' }).map(([key,label]) => ({ key, label, count: playersByPos[key].length }))
   ];
@@ -47,7 +49,7 @@ function renderPoolTabs() {
 function onFilterClick(filter) { currentFilter = filter; renderPoolTabs(); renderPlayerPool(); }
 function renderPlayerPool() {
   const slot = currentFormation?.positions[selectedSlotIndex];
-  let players = allTeamPlayers.filter(p => currentFilter === 'ALL' || (currentFilter === 'FIT' ? !slot || positionFactor(p, slot) === 1 : p.position === currentFilter));
+  let players = allTeamPlayers.filter(p => currentFilter === 'ALL' || (currentFilter === 'FIT' ? !slot || positionFactor(p, slot) === 1 : canPlayRole(p, currentFilter)));
   const search = ($('player-search')?.value || '').trim().toLowerCase();
   if (search) players = players.filter(p => `${p.name} ${p.officialName} ${positionsText(p)} ${preferredPositions(p).join(' ')}`.toLowerCase().includes(search));
   players = [...players].sort((a, b) => Number(assignedPlayerIds.has(a.id)) - Number(assignedPlayerIds.has(b.id)) ||
@@ -55,18 +57,18 @@ function renderPlayerPool() {
   $('player-grid').innerHTML = players.length ? players.map(p => {
     const used = assignedPlayerIds.has(p.id), factor = slot ? positionFactor(p, slot) : 1;
     return `<button class="player-card ${used ? 'assigned' : ''} ${factor < 1 ? 'out-of-position' : ''}" data-player-id="${p.id}" ${used ? 'disabled' : ''} onclick="onPlayerClick('${p.id}')" title="${h(p.name)} · ${h(positionsText(p))}">
-      <span class="pc-name">${h(p.name)}</span><span class="pc-positions">${h(positionsText(p))}</span>
+      <span class="pc-name">${h(p.name)}</span><span class="pc-positions">${h(preferredPositions(p).join(' / '))}</span>
       <strong class="pc-rating">${displayRating(slot ? effectiveRating(p, slot) : p.rating)}</strong>
-      <span class="${factor === 1 ? 'fit-good' : 'fit-warning'}">${used ? '已在首发' : slot ? positionFitText(factor) : '基础能力'}</span></button>`;
+      <span class="pc-fit ${factor === 1 ? 'fit-good' : 'fit-warning'}" title="${h(positionFitText(factor))}">${used ? '已选' : slot && factor < 1 ? positionPercent(factor) : ''}</span></button>`;
   }).join('') : '<p class="empty-state">没有符合筛选的球员，可切换“全部”或修改搜索。</p>';
 }
 function renderSlotGrid() {
   $('slot-grid').innerHTML = currentFormation.positions.map((slot, i) => {
     const p = slotAssignments[i];
-    return `<div class="slot-cell"><button class="slot-card ${selectedSlotIndex === i ? 'selected' : ''} ${p ? 'filled' : ''}" aria-pressed="${selectedSlotIndex === i}" onclick="onSlotClick(${i})">
+    return `<div class="slot-cell"><button class="slot-card ${selectedSlotIndex === i ? 'selected' : ''} ${p ? 'filled' : ''}" aria-label="${h(slot.label)} · ${p ? h(p.name) : '选择球员'}" aria-pressed="${selectedSlotIndex === i}" onclick="onSlotClick(${i})">
       <span class="slot-label">${h(slot.label)} <small>${slot.code}</small></span>
-      <span class="slot-player-name">${p ? h(p.name) : '选择球员'}</span>
-      ${p ? `<strong class="slot-player-rating">${displayRating(p.rating)}</strong><span class="${p.adaptation === 1 ? 'fit-good' : 'fit-warning'}">${positionFitText(p.adaptation)}</span>` : '<span class="slot-empty-text">点击后推荐适配球员</span>'}
+      <span class="slot-player-name${p ? '' : ' slot-add'}">${p ? h(p.name) : '+'}</span>
+      ${p ? `<strong class="slot-player-rating">${displayRating(p.rating)}</strong>${p.adaptation < 1 ? `<span class="fit-warning" title="${h(positionFitText(p.adaptation))}">${positionPercent(p.adaptation)}</span>` : ''}` : ''}
       </button>${p ? `<button class="slot-remove" aria-label="移除${h(p.name)}" onclick="removeDraftPlayer(${i})">×</button>` : ''}</div>`;
   }).join('');
 }
@@ -104,7 +106,7 @@ function undoRecommendedDraft() {
 function updateProgress() {
   const count = slotAssignments.filter(Boolean).length;
   $('selection-count').textContent = `${count}/11`;
-  $('draft-phase-hint').textContent = selectedSlotIndex >= 0 ? `正在选择${currentFormation.positions[selectedSlotIndex].label} · ${POSITION_RULES_HINT}` : '首发已就位，点击任意位置仍可调整';
+  $('draft-phase-hint').textContent = '';
   $('draft-complete').classList.toggle('hidden', count !== 11);
   $('undo-recommend').disabled = !Game.draftUndo;
   $('bench-grid-section').style.display = count === 11 ? '' : 'none';

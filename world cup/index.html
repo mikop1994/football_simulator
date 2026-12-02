@@ -50,15 +50,15 @@
     <section id="screen-draft" class="screen">
       <div class="page-header">
         <h1>👕 挑选阵容</h1>
-        <p>从世界杯26人名单中挑选阵容 · 适配100% · 同职能客串90% · 跨职能客串70% · 门将互串40%</p>
       </div>
 
       <div class="draft-container">
         <div class="draft-topline"><div id="draft-team" class="draft-team"></div><div class="draft-actions"><button class="btn btn-ghost" onclick="showScreen('screen-formation')">更换阵型</button><button class="btn btn-primary" id="recommend-lineup" onclick="recommendDraft()">一键推荐首发</button><button class="btn btn-ghost" id="undo-recommend" disabled onclick="undoRecommendedDraft()">撤销推荐</button></div></div>
+        <details class="position-rules" id="position-rules"><summary>位置规则</summary><p>适配 100% · 同职能 90% · 跨职能 70% · 门将互串 40%。显示评分已按当前位置计算，多位置球员会出现在对应的各个分类中。</p></details>
         <div id="draft-phase-hint" class="draft-phase-hint" role="status"></div>
         <div class="draft-layout"><section class="slot-grid-section" id="slot-grid-section"><div class="slot-section-title">首发阵容 <span id="selection-count">0/11</span></div><div class="slot-grid" id="slot-grid"></div></section>
         <section class="player-pool-section"><div class="pool-heading"><h2 id="pool-current-slot">选择球员</h2><label class="search-label">搜索球员<input type="search" id="player-search" placeholder="姓名、位置" oninput="renderPlayerPool()"></label></div><div class="pool-tabs" id="pool-tabs"></div><div class="player-grid" id="player-grid"></div></section></div>
-        <section class="slot-grid-section" id="bench-grid-section" style="display:none"><div class="slot-section-title">替补席 <span id="bench-selection-count"></span></div><p class="bench-hint">剩余球员全部进入替补席 · 常规时间最多换5人，加时可换6人</p><div class="bench-list" id="bench-grid"></div></section>
+        <details class="slot-grid-section" id="bench-grid-section" style="display:none"><summary class="slot-section-title">替补席 <span id="bench-selection-count"></span></summary><div class="bench-list" id="bench-grid"></div></details>
         <div id="draft-complete" class="hidden center-action"><button class="btn btn-gold" onclick="viewLineup()">查看阵容 →</button></div>
       </div>
     </section>
@@ -67,7 +67,6 @@
     <section id="screen-lineup" class="screen">
       <div class="page-header">
         <h1>👕 你的球队阵容</h1>
-        <p>11名首发已就位，剩余球员进入替补席</p>
       </div>
 
       <div id="lineup-pitch" class="lineup-pitch"></div>

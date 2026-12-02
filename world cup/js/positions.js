@@ -3,11 +3,15 @@ const POSITION_LABELS = { GK: '门将', CB: '中卫', LB: '左后卫', RB: '右�
 const POSITION_ROLES = { GK: 'GK', CB: 'DEF', LB: 'DEF', RB: 'DEF', LWB: 'DEF', RWB: 'DEF', CDM: 'MID', CM: 'MID', CAM: 'MID', LM: 'MID', RM: 'MID', LW: 'FWD', RW: 'FWD', ST: 'FWD', CF: 'FWD' };
 const DEFAULT_POSITIONS = { GK: ['GK'], DEF: ['CB'], MID: ['CM'], FWD: ['ST'] };
 const ABILITY_ATTRIBUTES = ['rating', 'pace', 'shooting', 'passing', 'defending', 'physical'];
-const POSITION_RULES_VERSION = 2;
+const POSITION_RULES_VERSION = 3;
 const POSITION_RULES_HINT = '适配100% · 同职能90% · 跨职能70% · 门将互串40%';
 
 function preferredPositions(player) {
   return player.positions?.length ? player.positions : (DEFAULT_POSITIONS[player.position] || ['CM']);
+}
+
+function canPlayRole(player, role) {
+  return preferredPositions(player).some(code => POSITION_ROLES[code] === role);
 }
 
 function positionFactor(player, slot) {

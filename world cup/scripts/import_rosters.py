@@ -24,13 +24,18 @@ def norm(value):
     return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode().lower())
 
 
-def identity_agrees(official, candidate):
+def identity_agrees(official, candidate, official_dob=None):
     """A shared birthday alone is not identity evidence (e.g. Cardona/Gutierrez)."""
     spellings = {'HASSAN ALTAMBAKTI': 'H. Tombakti', 'NAWAF BU WASHL': 'N. Boushal'}
     if official in spellings:
         return norm(candidate['short_name']) == norm(spellings[official])
     tokens = {norm(t) for t in official.split() if norm(t)}
     full = {norm(t) for t in candidate['long_name'].split() if norm(t)}
+    if official_dob and candidate.get('dob') != official_dob:
+        # A mismatched birthday needs the complete name, not just an initial
+        # and surname. A multi-year age gap is not a minor date discrepancy.
+        if abs(int(official_dob[:4]) - int(candidate['dob'][:4])) > 2 or not tokens <= full:
+            return False
     short = {norm(t) for t in candidate['short_name'].split() if len(norm(t)) > 1}
     if tokens <= full or (short and short <= tokens):
         return True
@@ -58,6 +63,7 @@ def build():
                    ("ARG", "MESSI Lionel"): 92}
     overrides_path = ROOT / "data/player-overrides.json"
     overrides = json.loads(overrides_path.read_text(encoding="utf-8")) if overrides_path.exists() else {}
+    reviews = json.loads((ROOT / 'data/position-reviews.json').read_text(encoding='utf-8'))
     doc = pymupdf.open(ROOT / "data/fifa-squads-2026.pdf")
     squads = {}
     audit = []
@@ -107,11 +113,15 @@ def build():
                 match = ranked[0]
             if match and ((match["player_positions"] == "GK") != (role == "GK")):
                 match = None
-            if match and (not identity_agrees(raw_name, match) or match['player_id'] in matched_ids):
+            player_id = f"{code}_{number:02}"
+            review = reviews['players'].get(player_id, {})
+            if review.get('dob') and review['dob'] != dob:
+                raise ValueError(f'Review identity DOB changed: {player_id}')
+            if match and (not identity_agrees(raw_name, match, dob) or match['player_id'] in matched_ids
+                          or match['player_id'] in review.get('rejectFc26Ids', [])):
                 match = None
             if match:
                 matched_ids.add(match['player_id'])
-            player_id = f"{code}_{number:02}"
             override = overrides.get(player_id, {})
             if match:
                 rating = int(match["overall"])
@@ -156,14 +166,20 @@ def build():
                 else:
                     offsets = [1, 1, -8, -30, -5]
                 attrs = {k: max(20, min(99, rating + d)) for k, d in zip(['pace', 'shooting', 'passing', 'defending', 'physical'], offsets)}
+            attrs.update(override.get('attributes', {}))
+            review = reviews['players'].get(player_id)
+            reviewed_additions = [p for p in review['positions'] if p not in positions] if review else []
+            positions = list(dict.fromkeys(positions + reviewed_additions))
             positions, added_positions = enrich_positions(positions)
             extension = {"positionExtensions": {"rule": "same-flank-winger", "added": added_positions}} if added_positions else {}
+            if review:
+                extension['positionReview'] = {'checkedAt': reviews['checkedAt'], 'added': reviewed_additions, 'reference': 'position-reviews.json#' + player_id}
             players.append({"id": player_id, "name": name, "officialName": raw_name,
                             "number": number, "position": role, "positions": positions,
                             "rating": rating, **attrs, "club": club, "dob": dob,
                             "caps": int(row[columns["CAPS"]] or 0), "internationalGoals": int(row[columns["GOALS"]] or 0),
                             "ratingSource": "game-estimate" if "rating" in override else ("world-cup-calibrated" if (code, raw_name) in adjustments else ("fc26" if match else "estimate")),
-                            "positionsSource": ("game-estimate" if "positions" in override else ("fc26" if match else "role-estimate")) + ("+wide-role" if added_positions else ""),
+                            "positionsSource": ("game-estimate" if "positions" in override else ("fc26" if match else "role-estimate")) + ("+reality-reviewed" if reviewed_additions else "") + ("+wide-role" if added_positions else ""),
                             **extension,
                             "sourcePage": page_index + 1,
                             "fc26Id": match["player_id"] if match else None})
