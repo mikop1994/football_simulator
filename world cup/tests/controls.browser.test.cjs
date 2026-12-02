@@ -16,7 +16,8 @@ fs.mkdirSync(output,{recursive:true});
       await page.locator('#start-game').click();
       const abbreviations=await page.locator('.team-card .team-flag').allTextContents();
       assert.equal(abbreviations.length,48);
-      assert(abbreviations.every(text=>/^[A-Z]{2,4}$/.test(text)),'all teams must use Latin letters, not emoji fallback glyphs');
+      assert(abbreviations.every(text=>/^[A-Z]{3}$/.test(text)),'all teams must use three uppercase letters');
+      assert.deepEqual(abbreviations,await page.evaluate(()=>TEAMS_DATA.map(t=>t.id)),'selection codes match simulation team IDs');
       for(const [group,id] of [['C','SCO'],['L','ENG']]){
         await page.locator(`[data-group="${group}"]`).click();
         const flag=page.locator(`[data-team-id="${id}"] .team-flag`);
@@ -34,6 +35,38 @@ fs.mkdirSync(output,{recursive:true});
         await page.screenshot({path:path.join(output,`team-${id.toLowerCase()}-${viewport.width}.png`),fullPage:true,animations:'disabled'});
       }
       console.log(`PASS: abbreviations ${viewport.width}px: ENG/SCO use matching text size and aligned icon/name rows`);
+      await page.evaluate(()=>{
+        Game.selectedTeam='ENG';Game.selectedFormation='4-3-3';
+        Game.lineup=generateAILineup(teamById('ENG'),'4-3-3');
+        Game.bench=generateAIBench(teamById('ENG'),Game.lineup);
+        startTournament();
+        const d={kind:'group',home:'ENG',away:'SCO',round:1,group:'L'};
+        Game.liveMatch=createFixtureMatch(d);
+        for(const [side,team] of [['home','ENG'],['away','SCO']]){
+          const p=Game.liveMatch.sides[side].lineup[1];
+          liveEvent(Game.liveMatch,'yellow',{side,team,player_id:p.id,player_name:p.name});
+        }
+        showScreen('screen-match');renderMatchView();
+      });
+      for(const id of ['ENG','SCO']){
+        const flag=page.locator(`#match-scoreboard [data-team-flag="${id}"]`);
+        assert.equal(await flag.getAttribute('role'),'img');
+        assert.equal(await flag.locator('svg').count(),1);
+        assert.equal(await flag.innerText(),'','the match icon must contain a flag, not letters');
+        assert.equal(await page.locator(`.event-team [data-team-flag="${id}"] svg`).count(),1);
+        const box=await flag.boundingBox();assert(box.width>0&&box.height>0);
+      }
+      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+      assert.equal(overflow,false,'flags must not overflow the mobile match page');
+      await page.screenshot({path:path.join(output,`match-eng-sco-${viewport.width}.png`),fullPage:true,animations:'disabled'});
+      await page.evaluate(()=>{
+        runMatchToEnd(Game.liveMatch);
+        const report=matchStateResult(Game.liveMatch);
+        Game.liveMatch=null;Game.matchReport=report;renderMatchView();
+      });
+      assert.equal(await page.locator('#match-scoreboard .team-flag-icon svg').count(),2,'replays also retain both flags');
+      await page.evaluate(()=>{Game.liveMatch=null;Game.matchReport=null;});
+      console.log(`PASS: match flags ${viewport.width}px: ENG/SCO render local SVGs in the scoreboard, event timeline and replay`);
       await page.evaluate(()=>{
         Game.selectedTeam='MEX';Game.selectedFormation='4-3-3';
         Game.lineup=generateAILineup(teamById('MEX'),'4-3-3');

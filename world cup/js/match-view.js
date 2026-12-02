@@ -74,7 +74,7 @@ function timelineHTML(events,home,away) {
   return events.length?events.map(event=>{
     const side=event.team===home?'home':event.team===away?'away':'neutral';
     const team=event.team?teamById(event.team):null;
-    return `<li class="timeline-event ${side} event-${event.type}"><time>${event.phase==='penalties'&&event.type==='penalty'?'点球':`${event.minute}′`}</time><span class="event-node">${icons[event.type]||'•'}</span><div class="event-content">${team?`<span class="event-team">${h(team.flag)} ${h(team.name)}</span>`:''}<p>${h(eventDescription(event))}</p></div></li>`;
+    return `<li class="timeline-event ${side} event-${event.type}"><time>${event.phase==='penalties'&&event.type==='penalty'?'点球':`${event.minute}′`}</time><span class="event-node">${icons[event.type]||'•'}</span><div class="event-content">${team?`<span class="event-team">${teamFlagHTML(team)} ${h(team.name)}</span>`:''}<p>${h(eventDescription(event))}</p></div></li>`;
   }).join(''):'<li class="empty-state">选择战术，准备开球。比赛事件将在这里实时更新。</li>';
 }
 function statsHTML(stats,home,away) {
@@ -154,7 +154,7 @@ function renderMatchView() {
     container.innerHTML='<div data-match-shell><div class="match-heading" id="match-heading-content"></div><section class="live-scoreboard" id="match-scoreboard"></section><div class="match-control-bar" id="match-controls"></div><div class="live-layout" id="match-layout"></div></div>';
   }
   $('match-heading-content').innerHTML=`<span class="eyebrow">${queueText}</span><span>${match?.userSide?'由你执教':'赛后战报'}</span>`;
-  $('match-scoreboard').innerHTML=`<div class="score-team ${home===Game.selectedTeam?'my-team':''}"><span>${h(teamById(home).flag)}</span><h2>${h(teamById(home).name)}</h2></div><div class="score-center"><span class="match-clock ${match?.status==='playing'?'running':''}" id="match-clock">${match?matchClockLabel(match):'全场结束'}</span><strong id="live-score">${score.home} : ${score.away}</strong>${penalties?`<span class="penalty-score">点球 ${penalties.home} : ${penalties.away}</span>`:''}</div><div class="score-team ${away===Game.selectedTeam?'my-team':''}"><span>${h(teamById(away).flag)}</span><h2>${h(teamById(away).name)}</h2></div>`;
+  $('match-scoreboard').innerHTML=`<div class="score-team ${home===Game.selectedTeam?'my-team':''}"><span>${teamFlagHTML(teamById(home))}</span><h2>${h(teamById(home).name)}</h2></div><div class="score-center"><span class="match-clock ${match?.status==='playing'?'running':''}" id="match-clock">${match?matchClockLabel(match):'全场结束'}</span><strong id="live-score">${score.home} : ${score.away}</strong>${penalties?`<span class="penalty-score">点球 ${penalties.home} : ${penalties.away}</span>`:''}</div><div class="score-team ${away===Game.selectedTeam?'my-team':''}"><span>${teamFlagHTML(teamById(away))}</span><h2>${h(teamById(away).name)}</h2></div>`;
   const controls=$('match-controls');
   if(finished){
     controls.dataset.mode='finished';

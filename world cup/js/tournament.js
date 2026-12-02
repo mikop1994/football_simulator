@@ -170,20 +170,20 @@ function renderFixtureCard(d) {
   const onclick=result?`openHistoryMatch('${result.id}')`:d.kind==='group'?`simulateGroupMatch('${d.home}','${d.away}')`:`simulateOneKoMatch(${d.roundIndex},${d.matchIndex})`;
   return `<article class="fixture-card ${user?'user-fixture':''}" id="match-${d.home}-${d.away}">
     <div class="fixture-eyebrow">${user?'你的比赛':d.kind==='group'?`${d.group}组`:'淘汰赛'} ${result?'· 已结束':''}</div>
-    <div class="fixture-teams"><span>${h(home.flag)} ${h(home.name)}</span><strong>${score}</strong><span>${h(away.flag)} ${h(away.name)}</span></div>
+    <div class="fixture-teams"><span>${teamFlagHTML(home)} ${h(home.name)}</span><strong>${score}</strong><span>${teamFlagHTML(away)} ${h(away.name)}</span></div>
     ${result?.penalties?`<p class="fixture-note">点球 ${result.penalties.home} : ${result.penalties.away}</p>`:''}
     ${result?.forfeitWinner?'<p class="fixture-note">人数不足，比赛终止</p>':''}
     <button class="btn ${user?'btn-primary':'btn-ghost'}" ${available?'':'disabled'} onclick="${onclick}">${result?'查看战报':user?'制定战术 · 进入比赛':'模拟比赛'}</button></article>`;
 }
 function standingsHTML(group) {
-  return `<div class="table-scroll"><table class="standings-table"><thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>进/失</th><th>净胜</th><th>积分</th></tr></thead><tbody>${computeGroupStandings(group).map((s,i)=>`<tr class="${s.team.id===Game.selectedTeam?'user-team':''}"><td>${i+1}</td><td>${h(s.team.flag)} ${h(s.team.name)}</td><td>${s.played}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}/${s.ga}</td><td>${s.gd}</td><td class="pts">${s.pts}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-scroll"><table class="standings-table"><thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>进/失</th><th>净胜</th><th>积分</th></tr></thead><tbody>${computeGroupStandings(group).map((s,i)=>`<tr class="${s.team.id===Game.selectedTeam?'user-team':''}"><td>${i+1}</td><td>${teamFlagHTML(s.team)} ${h(s.team.name)}</td><td>${s.played}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}/${s.ga}</td><td>${s.gd}</td><td class="pts">${s.pts}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderTournament() {
   if(!Game.tournamentStarted)return;
   checkGroupStageComplete();
   const team=teamById(Game.selectedTeam),bracket=Game.knockoutBracket;
   const ownMatches=Game.matchHistory.filter(m=>m.home===team.id||m.away===team.id);
-  let html=`<div class="journey-header"><div><span class="eyebrow">${h(team.flag)} ${h(team.name)}</span><h2>${bracket?KNOCKOUT_NAMES[bracket.currentRound]:'小组赛'}</h2><p>已完成 ${ownMatches.length} 场自己的比赛 · ${Game.stats.wins}胜 ${Game.stats.draws}平 ${Game.stats.losses}负</p></div><span class="tactic-chip">默认战术：${TACTICS[Game.tactic].name}</span></div>`;
+  let html=`<div class="journey-header"><div><span class="eyebrow">${teamFlagHTML(team)} ${h(team.name)}</span><h2>${bracket?KNOCKOUT_NAMES[bracket.currentRound]:'小组赛'}</h2><p>已完成 ${ownMatches.length} 场自己的比赛 · ${Game.stats.wins}胜 ${Game.stats.draws}平 ${Game.stats.losses}负</p></div><span class="tactic-chip">默认战术：${TACTICS[Game.tactic].name}</span></div>`;
   if(bracket?.userEliminated||Game.knockoutComplete){
     html+=`<div class="journey-notice">${Game.isChampion?'🏆 恭喜夺冠！':bracket?.userEliminated?'你的征程已结束，可以继续查看其他比赛。':'本届赛事已结束。'} ${bracket?.champion?`冠军：${h(bracket.champion.name)}`:''}<button class="btn btn-gold" onclick="showFinalResult(Game.isChampion)">查看我的总结</button></div>`;
   }

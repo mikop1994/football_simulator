@@ -104,6 +104,8 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
 .team-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); }
 .team-card.selected { border-color: var(--accent-gold); background: var(--bg-card-hover); box-shadow: 0 0 20px rgba(255,214,0,0.15); }
 .team-flag { font-family: var(--font); font-size: 2rem; font-weight: 400; height: 64px; display: flex; align-items: center; justify-content: center; line-height: 1; margin-bottom: 6px; }
+.team-flag-icon { display: inline-block; width: 1.5em; height: 1em; vertical-align: -0.12em; line-height: 1; }
+.team-flag-icon svg { display: block; width: 100%; height: 100%; }
 .draft-team-flag.text-flag {
   font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; line-height: 1.4;
 }

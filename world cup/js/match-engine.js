@@ -214,7 +214,8 @@ function stepMatchState(match) {
     if (player) {
       const card = liveRandom(match);
       if (card < 0.00065) issueLiveCard(match, key, player.id, true);
-      else if (card < 0.022) issueLiveCard(match, key, player.id);
+      // Two teams over 90 minutes: about 3.24 yellows; direct-red odds stay unchanged.
+      else if (card < 0.01865) issueLiveCard(match, key, player.id);
     }
   });
   // Fewer than seven active players ends play; forfeits are kept separate from scored goals.

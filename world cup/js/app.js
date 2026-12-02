@@ -19,6 +19,18 @@ function qs(s) { return document.querySelector(s); }
 function qsa(s) { return document.querySelectorAll(s); }
 function h(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+function teamFlagHTML(team) {
+  // Local vector flags also work where subdivision flag emoji are unsupported.
+  const shapes = team?.id === 'ENG'
+    ? '<rect width="30" height="20" fill="#fff"/><path d="M13 0h4v20h-4zM0 8h30v4H0z" fill="#ce1124"/>'
+    : team?.id === 'SCO'
+      ? '<rect width="30" height="20" fill="#0065bd"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/>'
+      : null;
+  return shapes
+    ? `<span class="team-flag-icon" role="img" aria-label="${h(team.name)}旗帜" data-team-flag="${h(team.id)}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" aria-hidden="true">${shapes}</svg></span>`
+    : h(team?.flag);
+}
+
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -99,12 +111,8 @@ function renderTeams() {
       const card = document.createElement('div');
       card.className = 'team-card';
       card.dataset.teamId = t.id;
-      // Regional-indicator flags fall back to a different, smaller letter font
-      // on Windows. Use plain Latin letters for every selection-card abbreviation.
-      const flagLetters = Array.from(t.flag);
-      const abbreviation = /^[A-Z]{2,4}$/.test(t.flag) ? t.flag :
-        flagLetters.length === 2 && flagLetters.every(c => c.codePointAt(0) >= 0x1F1E6 && c.codePointAt(0) <= 0x1F1FF)
-          ? flagLetters.map(c => String.fromCharCode(c.codePointAt(0) - 0x1F1E6 + 65)).join('') : t.id;
+      // Use the same three-letter team codes as match records.
+      const abbreviation = t.id;
       card.innerHTML = `
         <span class="team-flag">${abbreviation}</span>
         <div class="team-name">${t.name}</div>
