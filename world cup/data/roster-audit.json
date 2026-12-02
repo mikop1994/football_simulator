@@ -138,14 +138,21 @@
       "CAM",
       "LW",
       "CDM",
-      "CM"
+      "CM",
+      "LM"
     ],
     "rating": 74,
     "source": "fc26",
     "officialDob": "2002-11-28",
     "fc26Dob": "2002-11-28",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "ALG_11",
@@ -289,14 +296,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 72,
     "source": "estimate",
     "officialDob": "2003-05-02",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "ALG_21",
@@ -893,14 +909,21 @@
       "CM",
       "CDM",
       "RW",
-      "CAM"
+      "CAM",
+      "RM"
     ],
     "rating": 69,
     "source": "fc26",
     "officialDob": "1999-11-05",
     "fc26Dob": "1999-11-05",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "AUS_09",
@@ -1478,14 +1501,21 @@
       "CAM",
       "RW",
       "LM",
-      "ST"
+      "ST",
+      "RM"
     ],
     "rating": 77,
     "source": "fc26",
     "officialDob": "2001-05-30",
     "fc26Dob": "2001-05-30",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "AUT_22",
@@ -1525,14 +1555,21 @@
     "positions": [
       "CAM",
       "RW",
-      "CM"
+      "CM",
+      "RM"
     ],
     "rating": 72,
     "source": "fc26",
     "officialDob": "2005-12-23",
     "fc26Dob": "2005-12-23",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "AUT_25",
@@ -1724,14 +1761,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 80,
     "source": "fc26",
     "officialDob": "2002-05-27",
     "fc26Dob": "2002-05-27",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "BEL_12",
@@ -2467,14 +2511,21 @@
     "positions": [
       "CAM",
       "LW",
-      "ST"
+      "ST",
+      "LM"
     ],
     "rating": 83,
     "source": "fc26",
     "officialDob": "1999-05-27",
     "fc26Dob": "1999-05-27",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "BRA_10",
@@ -2483,14 +2534,21 @@
     "positions": [
       "CAM",
       "LW",
-      "CF"
+      "CF",
+      "LM"
     ],
     "rating": 84,
     "source": "estimate",
     "officialDob": "1992-02-05",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "BRA_11",
@@ -2615,14 +2673,21 @@
     "fc26Name": "Endrick Felipe Moreira de Sousa",
     "positions": [
       "ST",
-      "RW"
+      "RW",
+      "RM"
     ],
     "rating": 77,
     "source": "fc26",
     "officialDob": "2006-07-21",
     "fc26Dob": "2006-07-21",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "BRA_20",
@@ -2718,14 +2783,21 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "ST"
+      "ST",
+      "RM"
     ],
     "rating": 77,
     "source": "estimate",
     "officialDob": "2006-08-03",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "CPV_01",
@@ -2881,14 +2953,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 70,
     "source": "estimate",
     "officialDob": "1990-11-27",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "CPV_12",
@@ -2971,14 +3052,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 68,
     "source": "estimate",
     "officialDob": "1994-04-27",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "CPV_18",
@@ -3016,14 +3106,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 71,
     "source": "estimate",
     "officialDob": "1990-01-08",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "CPV_21",
@@ -3103,14 +3202,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 69,
     "source": "estimate",
     "officialDob": "2002-05-03",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "CAN_01",
@@ -3496,14 +3604,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 68,
     "source": "fc26",
     "officialDob": "2002-09-26",
     "fc26Dob": "2002-09-26",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "COL_01",
@@ -3615,14 +3730,21 @@
     "fc26Name": null,
     "positions": [
       "CAM",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 77,
     "source": "estimate",
     "officialDob": "1998-05-25",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "COL_09",
@@ -3645,14 +3767,21 @@
     "positions": [
       "CAM",
       "CM",
-      "RW"
+      "RW",
+      "RM"
     ],
     "rating": 81,
     "source": "estimate",
     "officialDob": "1991-07-12",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "COL_11",
@@ -3662,14 +3791,21 @@
       "RW",
       "CAM",
       "LW",
-      "RM"
+      "RM",
+      "LM"
     ],
     "rating": 78,
     "source": "fc26",
     "officialDob": "1997-09-21",
     "fc26Dob": "1997-09-21",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "COL_12",
@@ -3797,14 +3933,21 @@
     "positions": [
       "CAM",
       "RW",
-      "CM"
+      "CM",
+      "RM"
     ],
     "rating": 77,
     "source": "fc26",
     "officialDob": "1993-01-18",
     "fc26Dob": "1993-01-18",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "COL_21",
@@ -3885,14 +4028,23 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "LW"
+      "LW",
+      "LM",
+      "RM"
     ],
     "rating": 75,
     "source": "estimate",
     "officialDob": "2002-09-12",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "COD_01",
@@ -4034,14 +4186,23 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "LW"
+      "LW",
+      "LM",
+      "RM"
     ],
     "rating": 75,
     "source": "estimate",
     "officialDob": "1995-11-20",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "COD_11",
@@ -4049,14 +4210,21 @@
     "fc26Name": null,
     "positions": [
       "CAM",
-      "RW"
+      "RW",
+      "RM"
     ],
     "rating": 72,
     "source": "estimate",
     "officialDob": "1991-06-21",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "COD_12",
@@ -4860,14 +5028,23 @@
       "CAM",
       "LW",
       "RW",
-      "CM"
+      "CM",
+      "LM",
+      "RM"
     ],
     "rating": 79,
     "source": "fc26",
     "officialDob": "1997-10-04",
     "fc26Dob": "1997-10-04",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "CRO_14",
@@ -4876,14 +5053,21 @@
     "positions": [
       "RW",
       "LW",
-      "RM"
+      "RM",
+      "LM"
     ],
     "rating": 81,
     "source": "fc26",
     "officialDob": "1989-02-02",
     "fc26Dob": "1989-02-02",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "CRO_15",
@@ -5221,14 +5405,21 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "CAM"
+      "CAM",
+      "LM"
     ],
     "rating": 66,
     "source": "estimate",
     "officialDob": "2002-03-29",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "CUR_12",
@@ -5236,14 +5427,21 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "ST"
+      "ST",
+      "RM"
     ],
     "rating": 70,
     "source": "estimate",
     "officialDob": "2002-05-18",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "CUR_13",
@@ -5268,14 +5466,21 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "CAM"
+      "CAM",
+      "LM"
     ],
     "rating": 66,
     "source": "estimate",
     "officialDob": "1994-09-29",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "CUR_15",
@@ -5298,14 +5503,23 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "LW"
+      "LW",
+      "LM",
+      "RM"
     ],
     "rating": 66,
     "source": "estimate",
     "officialDob": "2000-04-10",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "CUR_17",
@@ -5343,14 +5557,21 @@
     "fc26Name": null,
     "positions": [
       "ST",
-      "RW"
+      "RW",
+      "RM"
     ],
     "rating": 65,
     "source": "estimate",
     "officialDob": "1996-06-09",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "CUR_20",
@@ -5611,14 +5832,23 @@
     "positions": [
       "ST",
       "RW",
-      "LW"
+      "LW",
+      "LM",
+      "RM"
     ],
     "rating": 73,
     "source": "fc26",
     "officialDob": "1997-01-08",
     "fc26Dob": "1997-01-08",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "CZE_12",
@@ -5839,14 +6069,21 @@
       "LW",
       "CAM",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 68,
     "source": "fc26",
     "officialDob": "2003-03-21",
     "fc26Dob": "2003-03-21",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "ECU_01",
@@ -5988,14 +6225,21 @@
     "positions": [
       "CAM",
       "RW",
-      "CM"
+      "CM",
+      "RM"
     ],
     "rating": 73,
     "source": "fc26",
     "officialDob": "2007-05-04",
     "fc26Dob": "2007-05-04",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "ECU_11",
@@ -6031,14 +6275,21 @@
     "fc26Name": null,
     "positions": [
       "ST",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 79,
     "source": "estimate",
     "officialDob": "1989-11-04",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "ECU_14",
@@ -6122,14 +6373,23 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "LW"
+      "LW",
+      "LM",
+      "RM"
     ],
     "rating": 77,
     "source": "estimate",
     "officialDob": "2000-11-01",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "ECU_20",
@@ -6386,14 +6646,21 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "ST"
+      "ST",
+      "LM"
     ],
     "rating": 71,
     "source": "estimate",
     "officialDob": "1997-04-27",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "EGY_12",
@@ -6521,14 +6788,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 76,
     "source": "estimate",
     "officialDob": "2001-04-23",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "EGY_21",
@@ -6552,14 +6828,21 @@
     "positions": [
       "ST",
       "CAM",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 84,
     "source": "fc26",
     "officialDob": "1999-02-07",
     "fc26Dob": "1999-02-07",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "EGY_23",
@@ -6882,14 +7165,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 83,
     "source": "fc26",
     "officialDob": "2001-02-24",
     "fc26Dob": "2001-02-24",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "ENG_19",
@@ -6927,14 +7217,21 @@
     "positions": [
       "CAM",
       "LW",
-      "ST"
+      "ST",
+      "LM"
     ],
     "rating": 83,
     "source": "fc26",
     "officialDob": "1998-06-29",
     "fc26Dob": "1998-06-29",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "ENG_22",
@@ -7103,14 +7400,21 @@
     "positions": [
       "ST",
       "RW",
-      "CAM"
+      "CAM",
+      "RM"
     ],
     "rating": 90,
     "source": "fc26",
     "officialDob": "1997-05-15",
     "fc26Dob": "1997-05-15",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "FRA_08",
@@ -7180,14 +7484,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 84,
     "source": "fc26",
     "officialDob": "2002-09-02",
     "fc26Dob": "2002-09-02",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "FRA_13",
@@ -7300,14 +7611,21 @@
       "RW",
       "LW",
       "CM",
-      "RM"
+      "RM",
+      "LM"
     ],
     "rating": 85,
     "source": "fc26",
     "officialDob": "2005-06-03",
     "fc26Dob": "2005-06-03",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "FRA_21",
@@ -8393,14 +8711,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 65,
     "source": "estimate",
     "officialDob": "2001-07-07",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "HAI_16",
@@ -8452,14 +8779,21 @@
     "fc26Name": null,
     "positions": [
       "ST",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 64,
     "source": "estimate",
     "officialDob": "1999-01-30",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "HAI_20",
@@ -8558,14 +8892,21 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "ST"
+      "ST",
+      "RM"
     ],
     "rating": 66,
     "source": "estimate",
     "officialDob": "2004-12-30",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "IRN_01",
@@ -8677,14 +9018,23 @@
     "positions": [
       "LW",
       "RW",
-      "ST"
+      "ST",
+      "LM",
+      "RM"
     ],
     "rating": 75,
     "source": "estimate",
     "officialDob": "1998-12-20",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "IRN_09",
@@ -8825,14 +9175,21 @@
     "fc26Name": null,
     "positions": [
       "CAM",
-      "RW"
+      "RW",
+      "RM"
     ],
     "rating": 73,
     "source": "estimate",
     "officialDob": "2000-10-30",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "IRN_19",
@@ -9041,14 +9398,21 @@
     "fc26Name": null,
     "positions": [
       "CAM",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 66,
     "source": "estimate",
     "officialDob": "2003-08-21",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "IRQ_08",
@@ -9163,14 +9527,23 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "LW"
+      "LW",
+      "LM",
+      "RM"
     ],
     "rating": 66,
     "source": "estimate",
     "officialDob": "2001-09-24",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "IRQ_16",
@@ -9254,14 +9627,21 @@
       "LW",
       "CM",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 66,
     "source": "fc26",
     "officialDob": "2004-03-16",
     "fc26Dob": "2004-03-16",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "IRQ_22",
@@ -9495,14 +9875,21 @@
       "LW",
       "ST",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 79,
     "source": "fc26",
     "officialDob": "1997-10-20",
     "fc26Dob": "1997-10-20",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "JPN_12",
@@ -9817,14 +10204,23 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "LW"
+      "LW",
+      "LM",
+      "RM"
     ],
     "rating": 68,
     "source": "estimate",
     "officialDob": "1997-12-30",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "JOR_08",
@@ -9847,14 +10243,21 @@
     "fc26Name": null,
     "positions": [
       "ST",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 72,
     "source": "estimate",
     "officialDob": "2000-03-26",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "JOR_10",
@@ -9879,14 +10282,21 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "ST"
+      "ST",
+      "LM"
     ],
     "rating": 65,
     "source": "estimate",
     "officialDob": "2005-11-22",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "JOR_12",
@@ -10266,14 +10676,21 @@
     "positions": [
       "ST",
       "LW",
-      "CAM"
+      "CAM",
+      "LM"
     ],
     "rating": 75,
     "source": "fc26",
     "officialDob": "1996-01-26",
     "fc26Dob": "1996-01-26",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "KOR_12",
@@ -10402,14 +10819,21 @@
     "positions": [
       "RW",
       "LW",
-      "RM"
+      "RM",
+      "LM"
     ],
     "rating": 70,
     "source": "fc26",
     "officialDob": "2002-05-25",
     "fc26Dob": "2002-05-25",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "KOR_21",
@@ -10812,14 +11236,21 @@
     "positions": [
       "LW",
       "LM",
-      "RW"
+      "RW",
+      "RM"
     ],
     "rating": 73,
     "source": "fc26",
     "officialDob": "2000-12-03",
     "fc26Dob": "2000-12-03",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "MEX_22",
@@ -11431,14 +11862,21 @@
     "positions": [
       "ST",
       "LW",
-      "CAM"
+      "CAM",
+      "LM"
     ],
     "rating": 81,
     "source": "fc26",
     "officialDob": "1994-02-13",
     "fc26Dob": "1994-02-13",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "NED_11",
@@ -11956,14 +12394,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 68,
     "source": "fc26",
     "officialDob": "2002-08-13",
     "fc26Dob": "2002-08-13",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "NZL_20",
@@ -11973,14 +12418,23 @@
       "CAM",
       "LW",
       "RW",
-      "CM"
+      "CM",
+      "LM",
+      "RM"
     ],
     "rating": 67,
     "source": "fc26",
     "officialDob": "1999-04-30",
     "fc26Dob": "1999-04-30",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "NZL_21",
@@ -12396,14 +12850,21 @@
     "positions": [
       "RW",
       "LW",
-      "RM"
+      "RM",
+      "LM"
     ],
     "rating": 72,
     "source": "fc26",
     "officialDob": "2003-07-12",
     "fc26Dob": "2003-07-12",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "NOR_23",
@@ -12412,14 +12873,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 74,
     "source": "fc26",
     "officialDob": "1999-10-12",
     "fc26Dob": "1999-10-12",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "NOR_24",
@@ -12601,14 +13069,21 @@
     "fc26Name": null,
     "positions": [
       "ST",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 70,
     "source": "estimate",
     "officialDob": "1997-05-12",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "PAN_11",
@@ -12735,14 +13210,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 67,
     "source": "estimate",
     "officialDob": "1987-12-18",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "PAN_20",
@@ -12765,14 +13249,21 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "CAM"
+      "CAM",
+      "LM"
     ],
     "rating": 66,
     "source": "estimate",
     "officialDob": "1996-01-28",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "PAN_22",
@@ -13198,14 +13689,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 70,
     "source": "estimate",
     "officialDob": "2001-09-21",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "PAR_25",
@@ -13518,14 +14018,21 @@
     "positions": [
       "ST",
       "LW",
-      "CAM"
+      "CAM",
+      "LM"
     ],
     "rating": 75,
     "source": "fc26",
     "officialDob": "1996-11-29",
     "fc26Dob": "1996-11-29",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "POR_20",
@@ -13731,14 +14238,21 @@
     "fc26Name": null,
     "positions": [
       "ST",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 68,
     "source": "estimate",
     "officialDob": "1993-01-31",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "QAT_08",
@@ -13747,14 +14261,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 76,
     "source": "fc26",
     "officialDob": "1994-08-19",
     "fc26Dob": "1994-08-19",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "QAT_09",
@@ -13914,14 +14435,21 @@
     "fc26Name": "Almoez Ali Zainalabedeen Mohamed Abdullaالمعز علي",
     "positions": [
       "ST",
-      "RW"
+      "RW",
+      "RM"
     ],
     "rating": 74,
     "source": "fc26",
     "officialDob": "1996-08-19",
     "fc26Dob": "1996-08-19",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "QAT_20",
@@ -14272,14 +14800,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 69,
     "source": "estimate",
     "officialDob": "2000-11-08",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "KSA_18",
@@ -14303,14 +14840,21 @@
     "fc26Name": null,
     "positions": [
       "ST",
-      "RW"
+      "RW",
+      "RM"
     ],
     "rating": 68,
     "source": "estimate",
     "officialDob": "1999-09-13",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "KSA_20",
@@ -14781,14 +15325,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 63,
     "source": "fc26",
     "officialDob": "2006-06-09",
     "fc26Dob": "2006-10-01",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "SCO_26",
@@ -14973,14 +15524,21 @@
     "fc26Name": "Pape Cherif Ndiaye",
     "positions": [
       "ST",
-      "LW"
+      "LW",
+      "LM"
     ],
     "rating": 70,
     "source": "fc26",
     "officialDob": "1996-01-23",
     "fc26Dob": "1996-01-23",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "SEN_13",
@@ -15064,14 +15622,21 @@
     "positions": [
       "CAM",
       "RW",
-      "CM"
+      "CM",
+      "RM"
     ],
     "rating": 79,
     "source": "fc26",
     "officialDob": "1998-02-25",
     "fc26Dob": "1998-02-25",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "SEN_19",
@@ -15094,14 +15659,21 @@
     "positions": [
       "RW",
       "LW",
-      "RM"
+      "RM",
+      "LM"
     ],
     "rating": 68,
     "source": "fc26",
     "officialDob": "2008-01-24",
     "fc26Dob": "2008-01-24",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "SEN_21",
@@ -15303,14 +15875,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 70,
     "source": "estimate",
     "officialDob": "2000-10-02",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "RSA_09",
@@ -15678,14 +16259,21 @@
       "LW",
       "RW",
       "ST",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 83,
     "source": "fc26",
     "officialDob": "2000-02-29",
     "fc26Dob": "2000-02-29",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "ESP_08",
@@ -16115,14 +16703,23 @@
       "CM",
       "RW",
       "LW",
-      "CAM"
+      "CAM",
+      "LM",
+      "RM"
     ],
     "rating": 73,
     "source": "fc26",
     "officialDob": "2001-07-08",
     "fc26Dob": "2001-07-08",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "SWE_11",
@@ -16954,14 +17551,21 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "ST"
+      "ST",
+      "LM"
     ],
     "rating": 65,
     "source": "estimate",
     "officialDob": "2005-02-02",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "TUN_15",
@@ -17103,14 +17707,23 @@
     "fc26Name": null,
     "positions": [
       "RW",
-      "LW"
+      "LW",
+      "LM",
+      "RM"
     ],
     "rating": 65,
     "source": "estimate",
     "officialDob": "2004-06-09",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "TUN_25",
@@ -17743,14 +18356,21 @@
     "positions": [
       "LW",
       "RW",
-      "LM"
+      "LM",
+      "RM"
     ],
     "rating": 78,
     "source": "estimate",
     "officialDob": "1998-10-01",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "RM"
+      ]
+    }
   },
   {
     "id": "URU_15",
@@ -17802,14 +18422,23 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "RW"
+      "RW",
+      "LM",
+      "RM"
     ],
     "rating": 75,
     "source": "estimate",
     "officialDob": "2000-05-20",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM",
+        "RM"
+      ]
+    }
   },
   {
     "id": "URU_19",
@@ -18180,14 +18809,21 @@
     "positions": [
       "CAM",
       "LW",
-      "CM"
+      "CM",
+      "LM"
     ],
     "rating": 82,
     "source": "fc26",
     "officialDob": "2002-05-28",
     "fc26Dob": "2002-05-28",
     "ratingSource": "fc26",
-    "positionsSource": "fc26"
+    "positionsSource": "fc26+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "USA_18",
@@ -18480,14 +19116,21 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "CAM"
+      "CAM",
+      "LM"
     ],
     "rating": 73,
     "source": "estimate",
     "officialDob": "2000-12-19",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "UZB_12",
@@ -18612,14 +19255,21 @@
     "fc26Name": null,
     "positions": [
       "LW",
-      "ST"
+      "ST",
+      "LM"
     ],
     "rating": 67,
     "source": "estimate",
     "officialDob": "1997-10-30",
     "fc26Dob": null,
     "ratingSource": "game-estimate",
-    "positionsSource": "game-estimate"
+    "positionsSource": "game-estimate+wide-role",
+    "positionExtensions": {
+      "rule": "same-flank-winger",
+      "added": [
+        "LM"
+      ]
+    }
   },
   {
     "id": "UZB_21",

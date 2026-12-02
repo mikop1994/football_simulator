@@ -6,9 +6,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from import_rosters import identity_agrees
+from position_rules import enrich_positions
 
 
 class IdentityRegressionTests(unittest.TestCase):
+    def test_winger_completion_is_explicit_and_one_way(self):
+        self.assertEqual(enrich_positions(['LW', 'ST', 'LW']), (['LW', 'ST', 'LM'], ['LM']))
+        self.assertEqual(enrich_positions(['RW', 'RM']), (['RW', 'RM'], []))
+        self.assertEqual(enrich_positions(['LB', 'LM']), (['LB', 'LM'], []))
+        self.assertEqual(enrich_positions(['CAM']), (['CAM'], []))
+
     def test_same_birthday_different_people_are_rejected(self):
         for official, short, full in [
             ('GUTIERREZ Jorge', 'J. Cardona', 'Jorge Cardona'),

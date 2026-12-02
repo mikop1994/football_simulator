@@ -4,7 +4,7 @@
 
 // ---------- 全局状态 ----------
 function createInitialGame() {
-  return { state: 'home', hasStarted: false, resumeScreen: 'screen-teams', selectedTeam: null, selectedFormation: null,
+  return { state: 'home', hasStarted: false, positionRulesVersion: POSITION_RULES_VERSION, resumeScreen: 'screen-teams', selectedTeam: null, selectedFormation: null,
     lineup: [], bench: [], draftSlots: [], draftUndo: null, currentGroup: 'A', tactic: 'balanced',
     tournamentStarted: false, groupRound: 1, viewedGroupRound: 1, scheduleScope: 'group',
     groupStageCompleted: false, knockoutBracket: null, knockoutComplete: false, isChampion: false,
@@ -164,13 +164,9 @@ function renderFormations() {
     card.dataset.formationId = f.id;
     card.onclick = () => selectFormation(f.id);
 
-    // Count positions
-    const cnt = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
-    f.positions.forEach(p => cnt[p.role]++);
-
     card.innerHTML = `
       <div class="formation-name">${f.name}</div>
-      <div class="formation-desc">后卫${cnt.DEF} 中场${cnt.MID} 前锋${cnt.FWD}</div>
+      <div class="formation-desc">${h(f.description)}</div>
       <div class="pitch-mini" id="mini-${f.id}"></div>
     `;
 
@@ -228,7 +224,7 @@ function showLineup() {
     if (!pl) return;
     const dot = document.createElement('div');
     dot.className = `lineup-dot ${pos.role}${pl.adaptation < 1 ? ' out-of-position' : ''}`;
-    dot.title = `${pl.name} · 可踢：${positionsText(pl)} · 当前能力${displayRating(pl.rating)}（${pl.adaptation < 1 ? '60%' : '100%'}）`;
+    dot.title = `${pl.name} · 可踢：${positionsText(pl)} · 当前能力${displayRating(pl.rating)}（${positionPercent(pl.adaptation)}）`;
     dot.style.left = `${pos.x}%`;
     dot.style.top = `${pos.y}%`;
     const isStar = pl.id === bestPlayer.id && pl.rating >= 80;
@@ -236,7 +232,7 @@ function showLineup() {
       <div class="dot-ring">${displayRating(pl.rating)}</div>
       <div class="dot-name">${pl.name}${isStar ? '<span class="lineup-star">⭐</span>' : ''}</div>
       <div class="dot-rating">${pos.label}</div>
-      ${pl.adaptation < 1 ? '<div class="fit-warning">非适配 · 60%</div>' : ''}
+      ${pl.adaptation < 1 ? `<div class="fit-warning">能力 ${positionPercent(pl.adaptation)}</div>` : ''}
     `;
     pitch.appendChild(dot);
   });

@@ -2,6 +2,31 @@ const SAVE_KEY='world-cup-manager-2026-v3';
 const SAVE_VERSION=3;
 let lastSavedAt=null;
 let storageMessage='';
+function migratePositionRules(game) {
+  if (game.positionRulesVersion === POSITION_RULES_VERSION) return;
+  const players = new Map(TEAMS_DATA.flatMap(t => t.players.map(p => [p.id, p])));
+  const source = p => cloneMatchValue(players.get(p.id));
+  const formation = FORMATIONS.find(f => f.id === (game.draftFormation || game.selectedFormation));
+  function refreshLineup(lineup) {
+    return (lineup || []).map((p,i) => p ? assignToPosition(source(p), formation?.positions[i]?.code || p.slotPosition) : null);
+  }
+  game.lineup = refreshLineup(game.lineup);
+  game.draftSlots = refreshLineup(game.draftSlots);
+  if (game.draftUndo) game.draftUndo = refreshLineup(game.draftUndo);
+  game.bench = (game.bench || []).map(source);
+  const match = game.liveMatch;
+  if (match && match.status !== 'finished') {
+    for (const side of Object.values(match.sides)) {
+      // Old wide 4-2-3-1 saves incorrectly labelled both wide slots CAM.
+      if (side.slotCodes.join(',') === 'GK,RB,CB,CB,LB,CDM,CDM,CAM,CAM,CAM,ST') {
+        side.slotCodes[7] = 'RM'; side.slotCodes[9] = 'LM';
+      }
+      side.lineup = side.lineup.map((p,i) => p ? assignToPosition(source(p), side.slotCodes[i]) : null);
+      side.bench = side.bench.map(source);
+    }
+  }
+  game.positionRulesVersion = POSITION_RULES_VERSION;
+}
 function saveGame() {
   if(!Game.hasStarted)return;
   try{
@@ -33,6 +58,7 @@ function loadStoredGame() {
     }
     const screens=['screen-teams','screen-formation','screen-draft','screen-lineup','screen-tournament','screen-match','screen-result'];
     if(!screens.includes(g.resumeScreen))throw new Error('invalid-screen');
+    migratePositionRules(g);
     Object.assign(Game,createInitialGame(),g);
     Game.state='home';Game.hasStarted=true;
     lastSavedAt=saved.savedAt;storageMessage='';

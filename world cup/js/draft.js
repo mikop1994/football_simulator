@@ -57,7 +57,7 @@ function renderPlayerPool() {
     return `<button class="player-card ${used ? 'assigned' : ''} ${factor < 1 ? 'out-of-position' : ''}" data-player-id="${p.id}" ${used ? 'disabled' : ''} onclick="onPlayerClick('${p.id}')" title="${h(p.name)} · ${h(positionsText(p))}">
       <span class="pc-name">${h(p.name)}</span><span class="pc-positions">${h(positionsText(p))}</span>
       <strong class="pc-rating">${displayRating(slot ? effectiveRating(p, slot) : p.rating)}</strong>
-      <span class="${factor === 1 ? 'fit-good' : 'fit-warning'}">${used ? '已在首发' : slot ? (factor === 1 ? '适配 · 100%' : `原能力${p.rating} · 60%`) : '基础能力'}</span></button>`;
+      <span class="${factor === 1 ? 'fit-good' : 'fit-warning'}">${used ? '已在首发' : slot ? positionFitText(factor) : '基础能力'}</span></button>`;
   }).join('') : '<p class="empty-state">没有符合筛选的球员，可切换“全部”或修改搜索。</p>';
 }
 function renderSlotGrid() {
@@ -66,7 +66,7 @@ function renderSlotGrid() {
     return `<div class="slot-cell"><button class="slot-card ${selectedSlotIndex === i ? 'selected' : ''} ${p ? 'filled' : ''}" aria-pressed="${selectedSlotIndex === i}" onclick="onSlotClick(${i})">
       <span class="slot-label">${h(slot.label)} <small>${slot.code}</small></span>
       <span class="slot-player-name">${p ? h(p.name) : '选择球员'}</span>
-      ${p ? `<strong class="slot-player-rating">${displayRating(p.rating)}</strong><span class="${p.adaptation === 1 ? 'fit-good' : 'fit-warning'}">${p.adaptation === 1 ? '适配 · 100%' : '非适配 · 60%'}</span>` : '<span class="slot-empty-text">点击后推荐适配球员</span>'}
+      ${p ? `<strong class="slot-player-rating">${displayRating(p.rating)}</strong><span class="${p.adaptation === 1 ? 'fit-good' : 'fit-warning'}">${positionFitText(p.adaptation)}</span>` : '<span class="slot-empty-text">点击后推荐适配球员</span>'}
       </button>${p ? `<button class="slot-remove" aria-label="移除${h(p.name)}" onclick="removeDraftPlayer(${i})">×</button>` : ''}</div>`;
   }).join('');
 }
@@ -104,7 +104,7 @@ function undoRecommendedDraft() {
 function updateProgress() {
   const count = slotAssignments.filter(Boolean).length;
   $('selection-count').textContent = `${count}/11`;
-  $('draft-phase-hint').textContent = selectedSlotIndex >= 0 ? `正在选择${currentFormation.positions[selectedSlotIndex].label} · 适配100%，其余60%` : '首发已就位，点击任意位置仍可调整';
+  $('draft-phase-hint').textContent = selectedSlotIndex >= 0 ? `正在选择${currentFormation.positions[selectedSlotIndex].label} · ${POSITION_RULES_HINT}` : '首发已就位，点击任意位置仍可调整';
   $('draft-complete').classList.toggle('hidden', count !== 11);
   $('undo-recommend').disabled = !Game.draftUndo;
   $('bench-grid-section').style.display = count === 11 ? '' : 'none';

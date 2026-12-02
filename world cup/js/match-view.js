@@ -56,7 +56,7 @@ function eventDescription(event) {
     case 'goal':return `${event.player_name}${event.isOwnGoal?'（乌龙球）':''} 进球${event.score?` · ${event.score.home} : ${event.score.away}`:''}`;
     case 'yellow':return `${event.player_name} 领到黄牌`;
     case 'red':return `${event.player_name} ${event.secondYellow?'两黄变一红':'被直接红牌罚下'}`;
-    case 'substitution':return `${event.outName} → ${event.player_name} · ${POSITION_LABELS[event.slotPosition]||event.slotPosition}${event.adaptation<1?' · 能力60%':''}${event.reason==='protect-booking'?' · 保护黄牌球员':event.reason==='goalkeeper-cover'?' · 门将补位':''}`;
+    case 'substitution':return `${event.outName} → ${event.player_name} · ${POSITION_LABELS[event.slotPosition]||event.slotPosition}${event.adaptation<1?` · 能力${positionPercent(event.adaptation)}`:''}${event.reason==='protect-booking'?' · 保护黄牌球员':event.reason==='goalkeeper-cover'?' · 门将补位':''}`;
     case 'tactic':return `战术调整：${TACTICS[event.tactic]?.name||'均衡'}`;
     case 'halftime':return event.minute===105?'加时中场休息':'中场休息';
     case 'restart':return event.half==='extra-halftime'?'加时下半场开始':'下半场开始';
@@ -108,14 +108,14 @@ function updateSubstitutionOptions() {
 function updateSubstitutionIncoming() {
   const match=Game.liveMatch;if(!match?.userSide||!$('sub-target'))return;
   const side=match.sides[match.userSide],slot=side.slotCodes[Number($('sub-target').value)];
-  $('sub-in').innerHTML=[...side.bench].sort((a,b)=>effectiveRating(b,slot)-effectiveRating(a,slot)).map(p=>`<option value="${p.id}">${h(p.name)} · ${displayRating(effectiveRating(p,slot))} ${positionFactor(p,slot)===1?'适配100%':'非适配60%'}</option>`).join('');
+  $('sub-in').innerHTML=[...side.bench].sort((a,b)=>effectiveRating(b,slot)-effectiveRating(a,slot)).map(p=>`<option value="${p.id}">${h(p.name)} · ${displayRating(effectiveRating(p,slot))} ${positionFitText(positionFactor(p,slot))}</option>`).join('');
   updateSubstitutionPreview();
 }
 function updateSubstitutionPreview() {
   const match=Game.liveMatch;if(!match?.userSide||!$('sub-in'))return;
   const side=match.sides[match.userSide],p=side.bench.find(p=>p.id===$('sub-in').value),slot=side.slotCodes[Number($('sub-target').value)];
-  $('substitution-preview').textContent=p?`${p.name} · 可踢：${positionsText(p)} · 登场能力${displayRating(effectiveRating(p,slot))}（${positionFactor(p,slot)===1?'100%':'60%'}）`:'暂无可用替补';
-  $('substitution-preview').className=`sub-preview ${p&&positionFactor(p,slot)===0.6?'fit-warning':'fit-good'}`;
+  $('substitution-preview').textContent=p?`${p.name} · 可踢：${positionsText(p)} · 登场能力${displayRating(effectiveRating(p,slot))}（${positionFitText(positionFactor(p,slot))}）`:'暂无可用替补';
+  $('substitution-preview').className=`sub-preview ${p&&positionFactor(p,slot)<1?'fit-warning':'fit-good'}`;
 }
 function confirmLiveSubstitution() {
   const match=Game.liveMatch;if(!match?.userSide||!$('sub-in'))return;

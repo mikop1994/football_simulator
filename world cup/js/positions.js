@@ -3,6 +3,8 @@ const POSITION_LABELS = { GK: '门将', CB: '中卫', LB: '左后卫', RB: '右�
 const POSITION_ROLES = { GK: 'GK', CB: 'DEF', LB: 'DEF', RB: 'DEF', LWB: 'DEF', RWB: 'DEF', CDM: 'MID', CM: 'MID', CAM: 'MID', LM: 'MID', RM: 'MID', LW: 'FWD', RW: 'FWD', ST: 'FWD', CF: 'FWD' };
 const DEFAULT_POSITIONS = { GK: ['GK'], DEF: ['CB'], MID: ['CM'], FWD: ['ST'] };
 const ABILITY_ATTRIBUTES = ['rating', 'pace', 'shooting', 'passing', 'defending', 'physical'];
+const POSITION_RULES_VERSION = 2;
+const POSITION_RULES_HINT = '适配100% · 同职能90% · 跨职能70% · 门将互串40%';
 
 function preferredPositions(player) {
   return player.positions?.length ? player.positions : (DEFAULT_POSITIONS[player.position] || ['CM']);
@@ -10,7 +12,16 @@ function preferredPositions(player) {
 
 function positionFactor(player, slot) {
   const code = typeof slot === 'string' ? slot : slot.code;
-  return preferredPositions(player).includes(code) ? 1 : 0.6;
+  const positions = preferredPositions(player);
+  if (code === 'GK') return positions.includes('GK') ? 1 : 0.4;
+  if (positions.includes('GK')) return 0.4;
+  if (positions.includes(code)) return 1;
+  return positions.some(p => POSITION_ROLES[p] === POSITION_ROLES[code]) ? 0.9 : 0.7;
+}
+
+function positionPercent(factor) { return `${Math.round(factor * 100)}%`; }
+function positionFitText(factor) {
+  return `${factor === 1 ? '适配' : factor === 0.9 ? '同职能客串' : factor === 0.7 ? '跨职能客串' : '门将互串'} · ${positionPercent(factor)}`;
 }
 
 function effectiveRating(player, slot) {

@@ -22,8 +22,9 @@ assert.equal(TEAMS_DATA.length,48);assert.equal(all.length,1248);assert.equal(ne
 TEAMS_DATA.forEach(t=>{assert.equal(t.players.length,26);t.players.forEach(p=>p.positions.forEach(pos=>assert(POSITION_LABELS[pos])))});
 const example={id:'test',name:'Test',position:'MID',positions:['CM','CAM'],rating:87,pace:81,shooting:79,passing:88,defending:66,physical:75};
 const bad=assignToPosition(example,'GK');
-ABILITY_ATTRIBUTES.forEach(a=>assert.equal(bad[a],example[a]*0.6));
-assert.equal(assignToPosition(bad,'CAM').rating,87);assert.equal(assignToPosition(bad,'GK').rating,87*0.6);
+ABILITY_ATTRIBUTES.forEach(a=>assert.equal(bad[a],example[a]*0.4));
+assert.equal(assignToPosition(bad,'CAM').rating,87);assert.equal(assignToPosition(bad,'GK').rating,87*0.4);
+assert.equal(assignToPosition(bad,'CDM').rating,87*0.9);assert.equal(assignToPosition(bad,'CB').rating,87*0.7);
 const lineups=TEAMS_DATA.map(t=>generateAILineup(t));
 function fixture(seed=1,userSide='home',knockout=false){
   return createMatchState('MEX','RSA',lineups[0],lineups[1],generateAIBench(TEAMS_DATA[0],lineups[0]),generateAIBench(TEAMS_DATA[1],lineups[1]),{seed,userSide,knockout,id:'test'});
@@ -33,7 +34,7 @@ function advance(m,minute){
     if(m.status!=='playing')resumeMatchState(m);stepMatchState(m);
   }
 }
-console.log('PASS: 48 squads, 1248 unique players and exact 100% / 60% ability adaptation');
+console.log('PASS: 48 squads, 1248 unique players and exact 100% / 90% / 70% / 40% ability adaptation');
 
 let m=fixture();const before=JSON.stringify(m);assert.equal(stepMatchState(m),false);assert.equal(JSON.stringify(m),before);
 assert(changeMatchTactic(m,'home','attack'));resumeMatchState(m);assert.equal(changeMatchTactic(m,'home','defense'),false);

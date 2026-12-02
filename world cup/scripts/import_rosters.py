@@ -14,6 +14,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 import pymupdf
+from position_rules import enrich_positions
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -155,18 +156,21 @@ def build():
                 else:
                     offsets = [1, 1, -8, -30, -5]
                 attrs = {k: max(20, min(99, rating + d)) for k, d in zip(['pace', 'shooting', 'passing', 'defending', 'physical'], offsets)}
+            positions, added_positions = enrich_positions(positions)
+            extension = {"positionExtensions": {"rule": "same-flank-winger", "added": added_positions}} if added_positions else {}
             players.append({"id": player_id, "name": name, "officialName": raw_name,
                             "number": number, "position": role, "positions": positions,
                             "rating": rating, **attrs, "club": club, "dob": dob,
                             "caps": int(row[columns["CAPS"]] or 0), "internationalGoals": int(row[columns["GOALS"]] or 0),
                             "ratingSource": "game-estimate" if "rating" in override else ("world-cup-calibrated" if (code, raw_name) in adjustments else ("fc26" if match else "estimate")),
-                            "positionsSource": "game-estimate" if "positions" in override else ("fc26" if match else "role-estimate"),
+                            "positionsSource": ("game-estimate" if "positions" in override else ("fc26" if match else "role-estimate")) + ("+wide-role" if added_positions else ""),
+                            **extension,
                             "sourcePage": page_index + 1,
                             "fc26Id": match["player_id"] if match else None})
             audit.append({"id": player_id, "officialName": raw_name, "fc26Name": match["long_name"] if match else None,
                           "positions": positions, "rating": rating, "source": "fc26" if match else "estimate",
                           "officialDob": dob, "fc26Dob": match['dob'] if match else None,
-                          "ratingSource": players[-1]['ratingSource'], "positionsSource": players[-1]['positionsSource']})
+                          "ratingSource": players[-1]['ratingSource'], "positionsSource": players[-1]['positionsSource'], **extension})
         assert len(players) == 26, (code, len(players))
         assert Counter(p["number"] for p in players) == Counter(range(1, 27)), code
         squads[code] = {"id": code, "name": old_team["name"], "group": old_team["group"], "flag": old_team["flag"], "players": players}

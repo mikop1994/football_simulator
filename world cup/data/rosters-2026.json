@@ -513,7 +513,8 @@
         "positions": [
           "LW",
           "LM",
-          "RW"
+          "RW",
+          "RM"
         ],
         "rating": 73,
         "pace": 84,
@@ -526,7 +527,13 @@
         "caps": 27,
         "internationalGoals": 3,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 28,
         "fc26Id": "246289"
       },
@@ -848,7 +855,9 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 70,
         "pace": 71,
@@ -861,7 +870,14 @@
         "caps": 12,
         "internationalGoals": 1,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 40,
         "fc26Id": null
       },
@@ -1579,7 +1595,8 @@
         "positions": [
           "ST",
           "LW",
-          "CAM"
+          "CAM",
+          "LM"
         ],
         "rating": 75,
         "pace": 81,
@@ -1592,7 +1609,13 @@
         "caps": 82,
         "internationalGoals": 17,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 27,
         "fc26Id": "226380"
       },
@@ -1805,7 +1828,8 @@
         "positions": [
           "RW",
           "LW",
-          "RM"
+          "RM",
+          "LM"
         ],
         "rating": 70,
         "pace": 82,
@@ -1818,7 +1842,13 @@
         "caps": 10,
         "internationalGoals": 0,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 27,
         "fc26Id": "260397"
       },
@@ -2241,7 +2271,9 @@
         "positions": [
           "ST",
           "RW",
-          "LW"
+          "LW",
+          "LM",
+          "RM"
         ],
         "rating": 73,
         "pace": 77,
@@ -2254,7 +2286,14 @@
         "caps": 31,
         "internationalGoals": 3,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 15,
         "fc26Id": "257536"
       },
@@ -2619,7 +2658,8 @@
           "LW",
           "CAM",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 68,
         "pace": 76,
@@ -2632,7 +2672,13 @@
         "caps": 3,
         "internationalGoals": 1,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 15,
         "fc26Id": "80073"
       }
@@ -3280,7 +3326,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 68,
         "pace": 92,
@@ -3293,7 +3340,13 @@
         "caps": 16,
         "internationalGoals": 3,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 9,
         "fc26Id": "255339"
       }
@@ -4114,7 +4167,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 68,
         "pace": 69,
@@ -4127,7 +4181,13 @@
         "caps": 79,
         "internationalGoals": 10,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 36,
         "fc26Id": null
       },
@@ -4140,7 +4200,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 76,
         "pace": 88,
@@ -4153,7 +4214,13 @@
         "caps": 19,
         "internationalGoals": 0,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 36,
         "fc26Id": "228352"
       },
@@ -4417,7 +4484,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "RW"
+          "RW",
+          "RM"
         ],
         "rating": 74,
         "pace": 75,
@@ -4430,7 +4498,13 @@
         "caps": 129,
         "internationalGoals": 58,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 36,
         "fc26Id": "268772"
       },
@@ -5477,7 +5551,8 @@
         "positions": [
           "CAM",
           "LW",
-          "ST"
+          "ST",
+          "LM"
         ],
         "rating": 83,
         "pace": 77,
@@ -5490,7 +5565,13 @@
         "caps": 28,
         "internationalGoals": 4,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 7,
         "fc26Id": "240243"
       },
@@ -5503,7 +5584,8 @@
         "positions": [
           "CAM",
           "LW",
-          "CF"
+          "CF",
+          "LM"
         ],
         "rating": 84,
         "pace": 78,
@@ -5516,7 +5598,13 @@
         "caps": 130,
         "internationalGoals": 80,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 7,
         "fc26Id": null
       },
@@ -5725,7 +5813,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "RW"
+          "RW",
+          "RM"
         ],
         "rating": 77,
         "pace": 87,
@@ -5738,7 +5827,13 @@
         "caps": 21,
         "internationalGoals": 4,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 7,
         "fc26Id": "272505"
       },
@@ -5898,7 +5993,8 @@
         "position": "FWD",
         "positions": [
           "RW",
-          "ST"
+          "ST",
+          "RM"
         ],
         "rating": 77,
         "pace": 78,
@@ -5911,7 +6007,13 @@
         "caps": 6,
         "internationalGoals": 1,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 7,
         "fc26Id": null
       }
@@ -6935,7 +7037,9 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 65,
         "pace": 66,
@@ -6948,7 +7052,14 @@
         "caps": 18,
         "internationalGoals": 3,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 22,
         "fc26Id": null
       },
@@ -7034,7 +7145,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 64,
         "pace": 65,
@@ -7047,7 +7159,13 @@
         "caps": 5,
         "internationalGoals": 0,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 22,
         "fc26Id": null
       },
@@ -7210,7 +7328,8 @@
         "position": "MID",
         "positions": [
           "RW",
-          "ST"
+          "ST",
+          "RM"
         ],
         "rating": 66,
         "pace": 67,
@@ -7223,7 +7342,13 @@
         "caps": 1,
         "internationalGoals": 0,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 22,
         "fc26Id": null
       }
@@ -7841,7 +7966,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 63,
         "pace": 63,
@@ -7854,7 +7980,13 @@
         "caps": 5,
         "internationalGoals": 1,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 38,
         "fc26Id": "76784"
       },
@@ -8302,7 +8434,8 @@
         "positions": [
           "CAM",
           "LW",
-          "CM"
+          "CM",
+          "LM"
         ],
         "rating": 82,
         "pace": 84,
@@ -8315,7 +8448,13 @@
         "caps": 35,
         "internationalGoals": 5,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 47,
         "fc26Id": "256853"
       },
@@ -9136,7 +9275,9 @@
         "position": "MID",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 70,
         "pace": 71,
@@ -9149,7 +9290,14 @@
         "caps": 4,
         "internationalGoals": 1,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 34,
         "fc26Id": null
       },
@@ -9395,7 +9543,8 @@
           "CM",
           "CDM",
           "RW",
-          "CAM"
+          "CAM",
+          "RM"
         ],
         "rating": 69,
         "pace": 72,
@@ -9408,7 +9557,13 @@
         "caps": 40,
         "internationalGoals": 2,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 3,
         "fc26Id": "240648"
       },
@@ -11459,7 +11614,8 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "CAM"
+          "CAM",
+          "LM"
         ],
         "rating": 66,
         "pace": 67,
@@ -11472,7 +11628,13 @@
         "caps": 29,
         "internationalGoals": 4,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 14,
         "fc26Id": null
       },
@@ -11484,7 +11646,8 @@
         "position": "FWD",
         "positions": [
           "RW",
-          "ST"
+          "ST",
+          "RM"
         ],
         "rating": 70,
         "pace": 71,
@@ -11497,7 +11660,13 @@
         "caps": 7,
         "internationalGoals": 1,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 14,
         "fc26Id": null
       },
@@ -11536,7 +11705,8 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "CAM"
+          "CAM",
+          "LM"
         ],
         "rating": 66,
         "pace": 67,
@@ -11549,7 +11719,13 @@
         "caps": 39,
         "internationalGoals": 6,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 14,
         "fc26Id": null
       },
@@ -11586,7 +11762,9 @@
         "position": "FWD",
         "positions": [
           "RW",
-          "LW"
+          "LW",
+          "LM",
+          "RM"
         ],
         "rating": 66,
         "pace": 67,
@@ -11599,7 +11777,14 @@
         "caps": 24,
         "internationalGoals": 5,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 14,
         "fc26Id": null
       },
@@ -11661,7 +11846,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "RW"
+          "RW",
+          "RM"
         ],
         "rating": 65,
         "pace": 66,
@@ -11674,7 +11860,13 @@
         "caps": 32,
         "internationalGoals": 9,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 14,
         "fc26Id": null
       },
@@ -12755,7 +12947,8 @@
         "positions": [
           "CAM",
           "RW",
-          "CM"
+          "CM",
+          "RM"
         ],
         "rating": 73,
         "pace": 79,
@@ -12768,7 +12961,13 @@
         "caps": 27,
         "internationalGoals": 2,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 16,
         "fc26Id": "274559"
       },
@@ -12828,7 +13027,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 79,
         "pace": 80,
@@ -12841,7 +13041,13 @@
         "caps": 109,
         "internationalGoals": 49,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 16,
         "fc26Id": null
       },
@@ -12979,7 +13185,9 @@
         "position": "FWD",
         "positions": [
           "RW",
-          "LW"
+          "LW",
+          "LM",
+          "RM"
         ],
         "rating": 77,
         "pace": 78,
@@ -12992,7 +13200,14 @@
         "caps": 54,
         "internationalGoals": 9,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 16,
         "fc26Id": null
       },
@@ -13412,7 +13627,8 @@
         "positions": [
           "ST",
           "LW",
-          "CAM"
+          "CAM",
+          "LM"
         ],
         "rating": 81,
         "pace": 79,
@@ -13425,7 +13641,13 @@
         "caps": 112,
         "internationalGoals": 55,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 30,
         "fc26Id": "202556"
       },
@@ -14097,7 +14319,8 @@
           "LW",
           "ST",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 79,
         "pace": 92,
@@ -14110,7 +14333,13 @@
         "caps": 31,
         "internationalGoals": 6,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 25,
         "fc26Id": "246321"
       },
@@ -14726,7 +14955,9 @@
           "CM",
           "RW",
           "LW",
-          "CAM"
+          "CAM",
+          "LM",
+          "RM"
         ],
         "rating": 73,
         "pace": 71,
@@ -14739,7 +14970,14 @@
         "caps": 15,
         "internationalGoals": 3,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 42,
         "fc26Id": "243646"
       },
@@ -15481,7 +15719,8 @@
         "position": "MID",
         "positions": [
           "LW",
-          "ST"
+          "ST",
+          "LM"
         ],
         "rating": 65,
         "pace": 66,
@@ -15494,7 +15733,13 @@
         "caps": 4,
         "internationalGoals": 0,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 44,
         "fc26Id": null
       },
@@ -15730,7 +15975,9 @@
         "position": "DEF",
         "positions": [
           "RW",
-          "LW"
+          "LW",
+          "LM",
+          "RM"
         ],
         "rating": 65,
         "pace": 66,
@@ -15743,7 +15990,14 @@
         "caps": 0,
         "internationalGoals": 0,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 44,
         "fc26Id": null
       },
@@ -16067,7 +16321,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 80,
         "pace": 91,
@@ -16080,7 +16335,13 @@
         "caps": 48,
         "internationalGoals": 7,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 5,
         "fc26Id": "246420"
       },
@@ -16722,7 +16983,8 @@
         "position": "MID",
         "positions": [
           "LW",
-          "ST"
+          "ST",
+          "LM"
         ],
         "rating": 71,
         "pace": 72,
@@ -16735,7 +16997,13 @@
         "caps": 7,
         "internationalGoals": 4,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 17,
         "fc26Id": null
       },
@@ -16947,7 +17215,9 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 76,
         "pace": 77,
@@ -16960,7 +17230,14 @@
         "caps": 25,
         "internationalGoals": 3,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 17,
         "fc26Id": null
       },
@@ -16998,7 +17275,8 @@
         "positions": [
           "ST",
           "CAM",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 84,
         "pace": 89,
@@ -17011,7 +17289,13 @@
         "caps": 55,
         "internationalGoals": 11,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 17,
         "fc26Id": "256675"
       },
@@ -17303,7 +17587,9 @@
         "positions": [
           "LW",
           "RW",
-          "ST"
+          "ST",
+          "LM",
+          "RM"
         ],
         "rating": 75,
         "pace": 76,
@@ -17316,7 +17602,14 @@
         "caps": 40,
         "internationalGoals": 14,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 23,
         "fc26Id": null
       },
@@ -17551,7 +17844,8 @@
         "position": "FWD",
         "positions": [
           "CAM",
-          "RW"
+          "RW",
+          "RM"
         ],
         "rating": 73,
         "pace": 67,
@@ -17564,7 +17858,13 @@
         "caps": 20,
         "internationalGoals": 5,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 23,
         "fc26Id": null
       },
@@ -18229,7 +18529,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 68,
         "pace": 82,
@@ -18242,7 +18543,13 @@
         "caps": 27,
         "internationalGoals": 2,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 31,
         "fc26Id": "262289"
       },
@@ -18256,7 +18563,9 @@
           "CAM",
           "LW",
           "RW",
-          "CM"
+          "CM",
+          "LM",
+          "RM"
         ],
         "rating": 67,
         "pace": 76,
@@ -18269,7 +18578,14 @@
         "caps": 36,
         "internationalGoals": 5,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 31,
         "fc26Id": "243666"
       },
@@ -18594,7 +18910,8 @@
           "LW",
           "RW",
           "ST",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 83,
         "pace": 83,
@@ -18607,7 +18924,13 @@
         "caps": 65,
         "internationalGoals": 25,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 41,
         "fc26Id": "241461"
       },
@@ -19352,7 +19675,9 @@
         "position": "MID",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 70,
         "pace": 71,
@@ -19365,7 +19690,14 @@
         "caps": 63,
         "internationalGoals": 10,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 8,
         "fc26Id": null
       },
@@ -19502,7 +19834,9 @@
         "position": "MID",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 68,
         "pace": 69,
@@ -19515,7 +19849,14 @@
         "caps": 41,
         "internationalGoals": 3,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 8,
         "fc26Id": null
       },
@@ -19577,7 +19918,9 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 71,
         "pace": 72,
@@ -19590,7 +19933,14 @@
         "caps": 102,
         "internationalGoals": 22,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 8,
         "fc26Id": null
       },
@@ -19724,7 +20074,9 @@
         "position": "MID",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 69,
         "pace": 70,
@@ -19737,7 +20089,14 @@
         "caps": 24,
         "internationalGoals": 1,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 8,
         "fc26Id": null
       }
@@ -20160,7 +20519,9 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 69,
         "pace": 70,
@@ -20173,7 +20534,14 @@
         "caps": 8,
         "internationalGoals": 0,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 37,
         "fc26Id": null
       },
@@ -20211,7 +20579,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "RW"
+          "RW",
+          "RM"
         ],
         "rating": 68,
         "pace": 69,
@@ -20224,7 +20593,13 @@
         "caps": 55,
         "internationalGoals": 13,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 37,
         "fc26Id": null
       },
@@ -20743,7 +21118,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 78,
         "pace": 79,
@@ -20756,7 +21132,13 @@
         "caps": 17,
         "internationalGoals": 2,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 46,
         "fc26Id": null
       },
@@ -20842,7 +21224,9 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 75,
         "pace": 76,
@@ -20855,7 +21239,14 @@
         "caps": 36,
         "internationalGoals": 4,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 46,
         "fc26Id": null
       },
@@ -21223,7 +21614,8 @@
         "positions": [
           "ST",
           "RW",
-          "CAM"
+          "CAM",
+          "RM"
         ],
         "rating": 90,
         "pace": 91,
@@ -21236,7 +21628,13 @@
         "caps": 67,
         "internationalGoals": 13,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 19,
         "fc26Id": "231443"
       },
@@ -21350,7 +21748,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 84,
         "pace": 90,
@@ -21363,7 +21762,13 @@
         "caps": 28,
         "internationalGoals": 6,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 19,
         "fc26Id": "264652"
       },
@@ -21550,7 +21955,8 @@
           "RW",
           "LW",
           "CM",
-          "RM"
+          "RM",
+          "LM"
         ],
         "rating": 85,
         "pace": 83,
@@ -21563,7 +21969,13 @@
         "caps": 15,
         "internationalGoals": 3,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 19,
         "fc26Id": "271421"
       },
@@ -22006,7 +22418,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 70,
         "pace": 80,
@@ -22019,7 +22432,13 @@
         "caps": 19,
         "internationalGoals": 4,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 39,
         "fc26Id": "237179"
       },
@@ -22157,7 +22576,8 @@
         "positions": [
           "CAM",
           "RW",
-          "CM"
+          "CM",
+          "RM"
         ],
         "rating": 79,
         "pace": 91,
@@ -22170,7 +22590,13 @@
         "caps": 88,
         "internationalGoals": 23,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 39,
         "fc26Id": "235353"
       },
@@ -22207,7 +22633,8 @@
         "positions": [
           "RW",
           "LW",
-          "RM"
+          "RM",
+          "LM"
         ],
         "rating": 68,
         "pace": 77,
@@ -22220,7 +22647,13 @@
         "caps": 15,
         "internationalGoals": 4,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 39,
         "fc26Id": "74449"
       },
@@ -22535,7 +22968,8 @@
         "position": "MID",
         "positions": [
           "CAM",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 66,
         "pace": 60,
@@ -22548,7 +22982,13 @@
         "caps": 28,
         "internationalGoals": 2,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 24,
         "fc26Id": null
       },
@@ -22737,7 +23177,9 @@
         "position": "DEF",
         "positions": [
           "RW",
-          "LW"
+          "LW",
+          "LM",
+          "RM"
         ],
         "rating": 66,
         "pace": 67,
@@ -22750,7 +23192,14 @@
         "caps": 8,
         "internationalGoals": 0,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 24,
         "fc26Id": null
       },
@@ -22888,7 +23337,8 @@
           "LW",
           "CM",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 66,
         "pace": 81,
@@ -22901,7 +23351,13 @@
         "caps": 14,
         "internationalGoals": 0,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 24,
         "fc26Id": "276252"
       },
@@ -23574,7 +24030,8 @@
         "positions": [
           "RW",
           "LW",
-          "RM"
+          "RM",
+          "LM"
         ],
         "rating": 72,
         "pace": 79,
@@ -23587,7 +24044,13 @@
         "caps": 26,
         "internationalGoals": 2,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 32,
         "fc26Id": "277295"
       },
@@ -23600,7 +24063,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 74,
         "pace": 80,
@@ -23613,7 +24077,13 @@
         "caps": 16,
         "internationalGoals": 1,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 32,
         "fc26Id": "233848"
       },
@@ -24589,7 +25059,8 @@
           "CAM",
           "LW",
           "CDM",
-          "CM"
+          "CM",
+          "LM"
         ],
         "rating": 74,
         "pace": 69,
@@ -24602,7 +25073,13 @@
         "caps": 35,
         "internationalGoals": 3,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 1,
         "fc26Id": "270670"
       },
@@ -24840,7 +25317,9 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 72,
         "pace": 73,
@@ -24853,7 +25332,14 @@
         "caps": 13,
         "internationalGoals": 5,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 1,
         "fc26Id": null
       },
@@ -25524,7 +26010,8 @@
           "CAM",
           "RW",
           "LM",
-          "ST"
+          "ST",
+          "RM"
         ],
         "rating": 77,
         "pace": 84,
@@ -25537,7 +26024,13 @@
         "caps": 32,
         "internationalGoals": 1,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 4,
         "fc26Id": "254566"
       },
@@ -25601,7 +26094,8 @@
         "positions": [
           "CAM",
           "RW",
-          "CM"
+          "CM",
+          "RM"
         ],
         "rating": 72,
         "pace": 75,
@@ -25614,7 +26108,13 @@
         "caps": 7,
         "internationalGoals": 0,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 4,
         "fc26Id": "266237"
       },
@@ -25830,7 +26330,9 @@
         "position": "FWD",
         "positions": [
           "RW",
-          "LW"
+          "LW",
+          "LM",
+          "RM"
         ],
         "rating": 68,
         "pace": 69,
@@ -25843,7 +26345,14 @@
         "caps": 42,
         "internationalGoals": 5,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 26,
         "fc26Id": null
       },
@@ -25880,7 +26389,8 @@
         "position": "FWD",
         "positions": [
           "ST",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 72,
         "pace": 73,
@@ -25893,7 +26403,13 @@
         "caps": 69,
         "internationalGoals": 30,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 26,
         "fc26Id": null
       },
@@ -25932,7 +26448,8 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "ST"
+          "ST",
+          "LM"
         ],
         "rating": 65,
         "pace": 66,
@@ -25945,7 +26462,13 @@
         "caps": 13,
         "internationalGoals": 1,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 26,
         "fc26Id": null
       },
@@ -26790,7 +27313,8 @@
         "positions": [
           "ST",
           "LW",
-          "CAM"
+          "CAM",
+          "LM"
         ],
         "rating": 75,
         "pace": 76,
@@ -26803,7 +27327,13 @@
         "caps": 35,
         "internationalGoals": 8,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 35,
         "fc26Id": "224411"
       },
@@ -27225,7 +27755,9 @@
         "position": "MID",
         "positions": [
           "RW",
-          "LW"
+          "LW",
+          "LM",
+          "RM"
         ],
         "rating": 75,
         "pace": 76,
@@ -27238,7 +27770,14 @@
         "caps": 40,
         "internationalGoals": 7,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 11,
         "fc26Id": null
       },
@@ -27250,7 +27789,8 @@
         "position": "FWD",
         "positions": [
           "CAM",
-          "RW"
+          "RW",
+          "RM"
         ],
         "rating": 72,
         "pace": 66,
@@ -27263,7 +27803,13 @@
         "caps": 31,
         "internationalGoals": 5,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 11,
         "fc26Id": null
       },
@@ -27901,7 +28447,8 @@
         "position": "MID",
         "positions": [
           "LW",
-          "CAM"
+          "CAM",
+          "LM"
         ],
         "rating": 73,
         "pace": 74,
@@ -27914,7 +28461,13 @@
         "caps": 47,
         "internationalGoals": 10,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 48,
         "fc26Id": null
       },
@@ -28123,7 +28676,8 @@
         "position": "FWD",
         "positions": [
           "LW",
-          "ST"
+          "ST",
+          "LM"
         ],
         "rating": 67,
         "pace": 68,
@@ -28136,7 +28690,13 @@
         "caps": 14,
         "internationalGoals": 2,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 48,
         "fc26Id": null
       },
@@ -28476,7 +29036,8 @@
         "position": "MID",
         "positions": [
           "CAM",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 77,
         "pace": 71,
@@ -28489,7 +29050,13 @@
         "caps": 25,
         "internationalGoals": 2,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 10,
         "fc26Id": null
       },
@@ -28526,7 +29093,8 @@
         "positions": [
           "CAM",
           "CM",
-          "RW"
+          "RW",
+          "RM"
         ],
         "rating": 81,
         "pace": 75,
@@ -28539,7 +29107,13 @@
         "caps": 131,
         "internationalGoals": 31,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 10,
         "fc26Id": null
       },
@@ -28553,7 +29127,8 @@
           "RW",
           "CAM",
           "LW",
-          "RM"
+          "RM",
+          "LM"
         ],
         "rating": 78,
         "pace": 85,
@@ -28566,7 +29141,13 @@
         "caps": 43,
         "internationalGoals": 7,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 10,
         "fc26Id": "241602"
       },
@@ -28778,7 +29359,8 @@
         "positions": [
           "CAM",
           "RW",
-          "CM"
+          "CM",
+          "RM"
         ],
         "rating": 77,
         "pace": 62,
@@ -28791,7 +29373,13 @@
         "caps": 53,
         "internationalGoals": 6,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 10,
         "fc26Id": "210513"
       },
@@ -28926,7 +29514,9 @@
         "position": "FWD",
         "positions": [
           "RW",
-          "LW"
+          "LW",
+          "LM",
+          "RM"
         ],
         "rating": 75,
         "pace": 76,
@@ -28939,7 +29529,14 @@
         "caps": 9,
         "internationalGoals": 2,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 10,
         "fc26Id": null
       }
@@ -29386,7 +29983,8 @@
         "positions": [
           "LW",
           "RW",
-          "LM"
+          "LM",
+          "RM"
         ],
         "rating": 83,
         "pace": 91,
@@ -29399,7 +29997,13 @@
         "caps": 25,
         "internationalGoals": 4,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "RM"
+          ]
+        },
         "sourcePage": 18,
         "fc26Id": "242964"
       },
@@ -29461,7 +30065,8 @@
         "positions": [
           "CAM",
           "LW",
-          "ST"
+          "ST",
+          "LM"
         ],
         "rating": 83,
         "pace": 74,
@@ -29474,7 +30079,13 @@
         "caps": 22,
         "internationalGoals": 3,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 18,
         "fc26Id": "235794"
       },
@@ -29917,7 +30528,9 @@
           "CAM",
           "LW",
           "RW",
-          "CM"
+          "CM",
+          "LM",
+          "RM"
         ],
         "rating": 79,
         "pace": 74,
@@ -29930,7 +30543,14 @@
         "caps": 66,
         "internationalGoals": 11,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 13,
         "fc26Id": "241095"
       },
@@ -29943,7 +30563,8 @@
         "positions": [
           "RW",
           "LW",
-          "RM"
+          "RM",
+          "LM"
         ],
         "rating": 81,
         "pace": 75,
@@ -29956,7 +30577,13 @@
         "caps": 158,
         "internationalGoals": 39,
         "ratingSource": "fc26",
-        "positionsSource": "fc26",
+        "positionsSource": "fc26+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 13,
         "fc26Id": "181458"
       },
@@ -31153,7 +31780,8 @@
         "position": "MID",
         "positions": [
           "ST",
-          "LW"
+          "LW",
+          "LM"
         ],
         "rating": 70,
         "pace": 71,
@@ -31166,7 +31794,13 @@
         "caps": 58,
         "internationalGoals": 17,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 33,
         "fc26Id": null
       },
@@ -31377,7 +32011,9 @@
         "position": "MID",
         "positions": [
           "LW",
-          "RW"
+          "RW",
+          "LM",
+          "RM"
         ],
         "rating": 67,
         "pace": 68,
@@ -31390,7 +32026,14 @@
         "caps": 142,
         "internationalGoals": 7,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM",
+            "RM"
+          ]
+        },
         "sourcePage": 33,
         "fc26Id": null
       },
@@ -31427,7 +32070,8 @@
         "position": "MID",
         "positions": [
           "LW",
-          "CAM"
+          "CAM",
+          "LM"
         ],
         "rating": 66,
         "pace": 67,
@@ -31440,7 +32084,13 @@
         "caps": 55,
         "internationalGoals": 5,
         "ratingSource": "game-estimate",
-        "positionsSource": "game-estimate",
+        "positionsSource": "game-estimate+wide-role",
+        "positionExtensions": {
+          "rule": "same-flank-winger",
+          "added": [
+            "LM"
+          ]
+        },
         "sourcePage": 33,
         "fc26Id": null
       },

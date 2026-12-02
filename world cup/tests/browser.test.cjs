@@ -36,7 +36,7 @@ async function snapshot(page,label,width){
       await page.getByRole('button',{name:/^全部 /}).click();
       const striker=await page.evaluate(()=>allTeamPlayers.find(p=>p.positions.includes('ST')).id);
       await page.locator(`[data-player-id="${striker}"]`).click();
-      assert.match(await page.locator('#slot-grid .slot-card').first().innerText(),/60%/);
+      assert.match(await page.locator('#slot-grid .slot-card').first().innerText(),/40%/);
       assert.equal(await page.evaluate(()=>selectedSlotIndex),1);
       await page.locator('#slot-grid .slot-card').first().click();
       await page.locator('.player-card:not(:disabled)').first().click();
@@ -65,7 +65,7 @@ async function snapshot(page,label,width){
       await page.locator('[data-tactic="all-attack"]').click();
       await page.locator('#sub-out').selectOption('1');
       const wrong=await page.evaluate(()=>Game.liveMatch.sides.home.bench.find(p=>p.positions.includes('ST')).id);
-      await page.locator('#sub-in').selectOption(wrong);assert.match(await page.locator('#substitution-preview').innerText(),/60%/);
+      await page.locator('#sub-in').selectOption(wrong);assert.match(await page.locator('#substitution-preview').innerText(),/70%/);
       await page.locator('#confirm-substitution').click();assert.equal(await page.evaluate(()=>Game.liveMatch.sides.home.usedSubs),0);
       await page.locator('#match-speed').selectOption('200');await page.locator('#toggle-match').click();
       await page.waitForFunction(()=>Game.liveMatch.minute>=2);await page.locator('#toggle-match').click();
