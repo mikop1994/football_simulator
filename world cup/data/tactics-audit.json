@@ -1,0 +1,1566 @@
+{
+  "date": "2026-12-02",
+  "method": "相同初始种子，交替交换主客。控制实验固定对手均衡，禁用红黄牌和换人；双方分别测试五档战术。经理模式保留红黄牌、换人及对手AI调整。每一行均为3000次常规时间模拟，不包含加时或点球。均衡对均衡的两种actor标签重复同一基线，不应当视作额外独立样本。",
+  "bigWinDefinition": "本方净胜至少3球",
+  "expectedDefinition": "初始场上状态下的90分钟进球期望，用于隔离战术效果；经理模式中后续红牌、换人及AI调档会改变该值。",
+  "notes": "强弱标记描述配置中的双方，不参与引擎加成。战术按当前有效场上实力计算。同等条件下的概率倾向不保证每场比分，也不保证对手动态调整后每组样本的相对增幅严格排序。",
+  "beforeCommit": "0ef3674c9b34b005d9b391fe28761b3729b64dc7",
+  "beforeEngineSHA256": "27acf7672d4531aa2ff31642ed0ac57672667fea79b1547a6ee9170a8474f8d0",
+  "afterEngineSHA256": "a432cd4f189442ebfa31e28db032f53810f0fcd0ba1e722644b67ffa2ce2dc5a",
+  "rostersSHA256": "61273d123695eeded47a1e8b4d3eb755b480e0e45e3b47e02a6bfab22425c110",
+  "simulations": {
+    "before": 120000,
+    "after": 120000,
+    "managed": 24000
+  },
+  "before": [
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 1.8247,
+      "goalsAgainst": 0.6717,
+      "winPct": 67.1333,
+      "drawPct": 19.8667,
+      "bigWinPct": 16.8333,
+      "expected": {
+        "for90": 1.8572244110112537,
+        "against90": 0.6943135203093026
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 1.9693,
+      "goalsAgainst": 0.6963,
+      "winPct": 68.6667,
+      "drawPct": 19.5,
+      "bigWinPct": 19.6333,
+      "expected": {
+        "for90": 2.0034349707184957,
+        "against90": 0.7132748011496655
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 2.1293,
+      "goalsAgainst": 0.7167,
+      "winPct": 70.3333,
+      "drawPct": 18.3333,
+      "bigWinPct": 23.4667,
+      "expected": {
+        "for90": 2.1517026423736563,
+        "against90": 0.7339241066429483
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 2.2853,
+      "goalsAgainst": 0.7533,
+      "winPct": 72.0667,
+      "drawPct": 17.2333,
+      "bigWinPct": 27.2,
+      "expected": {
+        "for90": 2.3019625448948897,
+        "against90": 0.7564668178137997
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 2.4217,
+      "goalsAgainst": 0.7783,
+      "winPct": 74.3667,
+      "drawPct": 16.1333,
+      "bigWinPct": 29.4667,
+      "expected": {
+        "for90": 2.4541524972698507,
+        "against90": 0.7811442782640075
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 0.6113,
+      "goalsAgainst": 2.0027,
+      "winPct": 9.8667,
+      "drawPct": 19.1667,
+      "bigWinPct": 0.4,
+      "expected": {
+        "for90": 0.6318665837370322,
+        "against90": 2.030387018045441
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 0.6543,
+      "goalsAgainst": 2.0597,
+      "winPct": 10.0333,
+      "drawPct": 18.6333,
+      "bigWinPct": 0.5,
+      "expected": {
+        "for90": 0.6824892235098893,
+        "against90": 2.0885247681374968
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.7167,
+      "goalsAgainst": 2.1293,
+      "winPct": 11.3333,
+      "drawPct": 18.3333,
+      "bigWinPct": 0.5,
+      "expected": {
+        "for90": 0.7339241066429483,
+        "against90": 2.1517026423736563
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 0.7777,
+      "goalsAgainst": 2.205,
+      "winPct": 11.3667,
+      "drawPct": 19,
+      "bigWinPct": 0.9,
+      "expected": {
+        "for90": 0.7861486009682781,
+        "against90": 2.2205393626147125
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.8303,
+      "goalsAgainst": 2.2723,
+      "winPct": 11.7667,
+      "drawPct": 18.3667,
+      "bigWinPct": 0.8667,
+      "expected": {
+        "for90": 0.8391409074038835,
+        "against90": 2.295761688315451
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 3.028,
+      "goalsAgainst": 0.3607,
+      "winPct": 89.7333,
+      "drawPct": 8.3667,
+      "bigWinPct": 50.8,
+      "expected": {
+        "for90": 3.071090967127009,
+        "against90": 0.3718551049109405
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 3.266,
+      "goalsAgainst": 0.3813,
+      "winPct": 91.8333,
+      "drawPct": 6.5,
+      "bigWinPct": 55.5333,
+      "expected": {
+        "for90": 3.3104384990218274,
+        "against90": 0.38173060746368714
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 3.507,
+      "goalsAgainst": 0.3967,
+      "winPct": 93.2,
+      "drawPct": 5.1667,
+      "bigWinPct": 59.8,
+      "expected": {
+        "for90": 3.552887750795608,
+        "against90": 0.3925005003355959
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 3.754,
+      "goalsAgainst": 0.408,
+      "winPct": 93.7667,
+      "drawPct": 4.9667,
+      "bigWinPct": 64.2,
+      "expected": {
+        "for90": 3.798334445774765,
+        "against90": 0.40427292799892456
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 4.0127,
+      "goalsAgainst": 0.41,
+      "winPct": 94.9667,
+      "drawPct": 4.1333,
+      "bigWinPct": 67.9333,
+      "expected": {
+        "for90": 4.046678929719744,
+        "against90": 0.41717501169391885
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 0.348,
+      "goalsAgainst": 3.2903,
+      "winPct": 1.4333,
+      "drawPct": 6.1333,
+      "bigWinPct": 0.0333,
+      "expected": {
+        "for90": 0.33743326596015416,
+        "against90": 3.3477383450131986
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 0.3717,
+      "goalsAgainst": 3.3997,
+      "winPct": 1.6,
+      "drawPct": 5.8333,
+      "bigWinPct": 0.0667,
+      "expected": {
+        "for90": 0.3647324756985382,
+        "against90": 3.4461044605771893
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.3967,
+      "goalsAgainst": 3.507,
+      "winPct": 1.6333,
+      "drawPct": 5.1667,
+      "bigWinPct": 0.0667,
+      "expected": {
+        "for90": 0.3925005003355959,
+        "against90": 3.552887750795608
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 0.4207,
+      "goalsAgainst": 3.6327,
+      "winPct": 1.4667,
+      "drawPct": 5.0333,
+      "bigWinPct": 0,
+      "expected": {
+        "for90": 0.42072525541590855,
+        "against90": 3.669125651433006
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.448,
+      "goalsAgainst": 3.7623,
+      "winPct": 1.2333,
+      "drawPct": 4.9667,
+      "bigWinPct": 0,
+      "expected": {
+        "for90": 0.4493950682741503,
+        "against90": 3.796036544955134
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 2.4703,
+      "goalsAgainst": 0.4863,
+      "winPct": 81.7667,
+      "drawPct": 13.7667,
+      "bigWinPct": 35.1333,
+      "expected": {
+        "for90": 2.52417783833125,
+        "against90": 0.5137555954621588
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 2.697,
+      "goalsAgainst": 0.5043,
+      "winPct": 84.1,
+      "drawPct": 11.4667,
+      "bigWinPct": 40.3333,
+      "expected": {
+        "for90": 2.7218389170442543,
+        "against90": 0.5275813404368598
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 2.8873,
+      "goalsAgainst": 0.5257,
+      "winPct": 85.7667,
+      "drawPct": 10.4333,
+      "bigWinPct": 44.2667,
+      "expected": {
+        "for90": 2.9221645436080794,
+        "against90": 0.5426489201144856
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 3.0793,
+      "goalsAgainst": 0.5477,
+      "winPct": 87.3667,
+      "drawPct": 9.0667,
+      "bigWinPct": 47.9667,
+      "expected": {
+        "for90": 3.125067742606722,
+        "against90": 0.559108947236541
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 3.275,
+      "goalsAgainst": 0.5733,
+      "winPct": 88.6333,
+      "drawPct": 7.8333,
+      "bigWinPct": 51.4333,
+      "expected": {
+        "for90": 3.330465283249694,
+        "against90": 0.5771384354688204
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 0.4463,
+      "goalsAgainst": 2.706,
+      "winPct": 3.5667,
+      "drawPct": 11.4,
+      "bigWinPct": 0.1,
+      "expected": {
+        "for90": 0.46683254958068054,
+        "against90": 2.7553019047722107
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 0.4857,
+      "goalsAgainst": 2.8067,
+      "winPct": 3.4667,
+      "drawPct": 11.2,
+      "bigWinPct": 0.1333,
+      "expected": {
+        "for90": 0.5044279045118325,
+        "against90": 2.83529047284181
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.5257,
+      "goalsAgainst": 2.8873,
+      "winPct": 3.8,
+      "drawPct": 10.4333,
+      "bigWinPct": 0.2,
+      "expected": {
+        "for90": 0.5426489201144856,
+        "against90": 2.9221645436080794
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 0.567,
+      "goalsAgainst": 2.9597,
+      "winPct": 4.1333,
+      "drawPct": 9.9,
+      "bigWinPct": 0.2333,
+      "expected": {
+        "for90": 0.581478854711797,
+        "against90": 3.0167712468392764
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.6153,
+      "goalsAgainst": 3.0483,
+      "winPct": 4.3,
+      "drawPct": 10.0333,
+      "bigWinPct": 0.2667,
+      "expected": {
+        "for90": 0.6209015586536165,
+        "against90": 3.120105539511894
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 1.7367,
+      "goalsAgainst": 0.7993,
+      "winPct": 61.1,
+      "drawPct": 21.9333,
+      "bigWinPct": 14.6667,
+      "expected": {
+        "for90": 1.7592263018798504,
+        "against90": 0.816200997518295
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 1.8807,
+      "goalsAgainst": 0.8203,
+      "winPct": 63.8,
+      "drawPct": 20.6667,
+      "bigWinPct": 16.7,
+      "expected": {
+        "for90": 1.8979782188226442,
+        "against90": 0.8386041900283584
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 2.029,
+      "goalsAgainst": 0.85,
+      "winPct": 65.8333,
+      "drawPct": 19.5,
+      "bigWinPct": 19.1667,
+      "expected": {
+        "for90": 2.0387108593101373,
+        "against90": 0.8629958527277809
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 2.1747,
+      "goalsAgainst": 0.898,
+      "winPct": 66.6,
+      "drawPct": 19.3667,
+      "bigWinPct": 22.6667,
+      "expected": {
+        "for90": 2.1813625125825102,
+        "against90": 0.8896181764711908
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 2.327,
+      "goalsAgainst": 0.9137,
+      "winPct": 69.6667,
+      "drawPct": 17.5333,
+      "bigWinPct": 25.6333,
+      "expected": {
+        "for90": 2.3258740050505717,
+        "against90": 0.9187557454549424
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 0.714,
+      "goalsAgainst": 1.905,
+      "winPct": 12.3,
+      "drawPct": 20.9333,
+      "bigWinPct": 0.6667,
+      "expected": {
+        "for90": 0.7431880813559651,
+        "against90": 1.9242788348562003
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 0.7833,
+      "goalsAgainst": 1.957,
+      "winPct": 13.8667,
+      "drawPct": 19.8667,
+      "bigWinPct": 0.7,
+      "expected": {
+        "for90": 0.8026213322326847,
+        "against90": 1.9791119326685962
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.85,
+      "goalsAgainst": 2.029,
+      "winPct": 14.6667,
+      "drawPct": 19.5,
+      "bigWinPct": 1,
+      "expected": {
+        "for90": 0.8629958527277809,
+        "against90": 2.0387108593101373
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 0.9223,
+      "goalsAgainst": 2.114,
+      "winPct": 15.0667,
+      "drawPct": 19.6,
+      "bigWinPct": 1.2667,
+      "expected": {
+        "for90": 0.9242850530542194,
+        "against90": 2.1036601856465222
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.991,
+      "goalsAgainst": 2.177,
+      "winPct": 15.7333,
+      "drawPct": 19.5333,
+      "bigWinPct": 1.6667,
+      "expected": {
+        "for90": 0.9864633355904323,
+        "against90": 2.174646581480838
+      }
+    }
+  ],
+  "after": [
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 1.851,
+      "goalsAgainst": 0.65,
+      "winPct": 68.1667,
+      "drawPct": 19.3333,
+      "bigWinPct": 17.8333,
+      "expected": {
+        "for90": 1.888881645289855,
+        "against90": 0.6636248627116316
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 1.9817,
+      "goalsAgainst": 0.6753,
+      "winPct": 69.3,
+      "drawPct": 19.4667,
+      "bigWinPct": 20.3667,
+      "expected": {
+        "for90": 2.0194198242082715,
+        "against90": 0.6991519600869022
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 2.1293,
+      "goalsAgainst": 0.7167,
+      "winPct": 70.3333,
+      "drawPct": 18.3333,
+      "bigWinPct": 23.4667,
+      "expected": {
+        "for90": 2.1517026423736563,
+        "against90": 0.7339241066429483
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 2.3373,
+      "goalsAgainst": 0.76,
+      "winPct": 72.6,
+      "drawPct": 17.2333,
+      "bigWinPct": 28.0667,
+      "expected": {
+        "for90": 2.3345374865679296,
+        "against90": 0.7643340727190631
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 2.4977,
+      "goalsAgainst": 0.8013,
+      "winPct": 74.4667,
+      "drawPct": 15.6333,
+      "bigWinPct": 30.7,
+      "expected": {
+        "for90": 2.519888724875293,
+        "against90": 0.79411127328319
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 0.605,
+      "goalsAgainst": 1.9627,
+      "winPct": 10.2,
+      "drawPct": 19.5333,
+      "bigWinPct": 0.4,
+      "expected": {
+        "for90": 0.6248657892013093,
+        "against90": 1.9949161568401874
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 0.6547,
+      "goalsAgainst": 2.046,
+      "winPct": 10.3333,
+      "drawPct": 18.5333,
+      "bigWinPct": 0.5667,
+      "expected": {
+        "for90": 0.6789497182283885,
+        "against90": 2.074051291494304
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.7167,
+      "goalsAgainst": 2.1293,
+      "winPct": 11.3333,
+      "drawPct": 18.3333,
+      "bigWinPct": 0.5,
+      "expected": {
+        "for90": 0.7339241066429483,
+        "against90": 2.1517026423736563
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 0.776,
+      "goalsAgainst": 2.2647,
+      "winPct": 10.9667,
+      "drawPct": 18.2333,
+      "bigWinPct": 0.9333,
+      "expected": {
+        "for90": 0.7789175171386171,
+        "against90": 2.2875996513656767
+      }
+    },
+    {
+      "case": "85 vs 75",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 75,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.8097,
+      "goalsAgainst": 2.3983,
+      "winPct": 10.5333,
+      "drawPct": 16.8333,
+      "bigWinPct": 0.8667,
+      "expected": {
+        "for90": 0.8245308648196195,
+        "against90": 2.4209954884130584
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 3.1173,
+      "goalsAgainst": 0.348,
+      "winPct": 91,
+      "drawPct": 7.5,
+      "bigWinPct": 52.9,
+      "expected": {
+        "for90": 3.1574654005774554,
+        "against90": 0.35150347501916474
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 3.2997,
+      "goalsAgainst": 0.3743,
+      "winPct": 91.9333,
+      "drawPct": 6.4333,
+      "bigWinPct": 56.4333,
+      "expected": {
+        "for90": 3.354020069687141,
+        "against90": 0.37223696725606537
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 3.507,
+      "goalsAgainst": 0.3967,
+      "winPct": 93.2,
+      "drawPct": 5.1667,
+      "bigWinPct": 59.8,
+      "expected": {
+        "for90": 3.552887750795608,
+        "against90": 0.3925005003355959
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 3.8363,
+      "goalsAgainst": 0.4033,
+      "winPct": 94.2333,
+      "drawPct": 4.8,
+      "bigWinPct": 65.5333,
+      "expected": {
+        "for90": 3.8870219717492236,
+        "against90": 0.40532403761172175
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 4.1987,
+      "goalsAgainst": 0.4123,
+      "winPct": 95.6,
+      "drawPct": 3.6,
+      "bigWinPct": 70.9,
+      "expected": {
+        "for90": 4.225527685988607,
+        "against90": 0.4178633504632138
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 0.337,
+      "goalsAgainst": 3.2867,
+      "winPct": 1.4,
+      "drawPct": 6.2667,
+      "bigWinPct": 0.0333,
+      "expected": {
+        "for90": 0.3279429553550249,
+        "against90": 3.3434867173150327
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 0.3667,
+      "goalsAgainst": 3.4143,
+      "winPct": 1.5333,
+      "drawPct": 5.7333,
+      "bigWinPct": 0.0333,
+      "expected": {
+        "for90": 0.3599308114572943,
+        "against90": 3.4491025714578916
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.3967,
+      "goalsAgainst": 3.507,
+      "winPct": 1.6333,
+      "drawPct": 5.1667,
+      "bigWinPct": 0.0667,
+      "expected": {
+        "for90": 0.3925005003355959,
+        "against90": 3.552887750795608
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 0.4123,
+      "goalsAgainst": 3.7833,
+      "winPct": 1.1333,
+      "drawPct": 5,
+      "bigWinPct": 0.0333,
+      "expected": {
+        "for90": 0.4109017176125654,
+        "against90": 3.823962753923478
+      }
+    },
+    {
+      "case": "85 vs 65",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 85,
+      "weakRating": 65,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.419,
+      "goalsAgainst": 4.0697,
+      "winPct": 0.8667,
+      "drawPct": 3.8333,
+      "bigWinPct": 0,
+      "expected": {
+        "for90": 0.42953341123881944,
+        "against90": 4.090419179016405
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 2.5403,
+      "goalsAgainst": 0.4577,
+      "winPct": 82.9333,
+      "drawPct": 13,
+      "bigWinPct": 38.1667,
+      "expected": {
+        "for90": 2.5858289691918364,
+        "against90": 0.48744473301598107
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 2.718,
+      "goalsAgainst": 0.4983,
+      "winPct": 84.4333,
+      "drawPct": 11.5333,
+      "bigWinPct": 40.9333,
+      "expected": {
+        "for90": 2.7529566779851202,
+        "against90": 0.5153538339701046
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 2.8873,
+      "goalsAgainst": 0.5257,
+      "winPct": 85.7667,
+      "drawPct": 10.4333,
+      "bigWinPct": 44.2667,
+      "expected": {
+        "for90": 2.9221645436080794,
+        "against90": 0.5426489201144856
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 3.133,
+      "goalsAgainst": 0.5527,
+      "winPct": 87.9,
+      "drawPct": 8.5667,
+      "bigWinPct": 48.5,
+      "expected": {
+        "for90": 3.18843389547847,
+        "against90": 0.5620192957677352
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 3.4133,
+      "goalsAgainst": 0.574,
+      "winPct": 89.3333,
+      "drawPct": 7.2333,
+      "bigWinPct": 54.0667,
+      "expected": {
+        "for90": 3.4582917114801743,
+        "against90": 0.5809726869084989
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 0.441,
+      "goalsAgainst": 2.6967,
+      "winPct": 3.6667,
+      "drawPct": 11.4667,
+      "bigWinPct": 0.1,
+      "expected": {
+        "for90": 0.45770557054967564,
+        "against90": 2.729350101346674
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 0.4797,
+      "goalsAgainst": 2.7917,
+      "winPct": 3.4667,
+      "drawPct": 11,
+      "bigWinPct": 0.1,
+      "expected": {
+        "for90": 0.4998116488887015,
+        "against90": 2.826632841714686
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.5257,
+      "goalsAgainst": 2.8873,
+      "winPct": 3.8,
+      "drawPct": 10.4333,
+      "bigWinPct": 0.2,
+      "expected": {
+        "for90": 0.5426489201144856,
+        "against90": 2.9221645436080794
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 0.559,
+      "goalsAgainst": 3.071,
+      "winPct": 3.6667,
+      "drawPct": 9.1667,
+      "bigWinPct": 0.3,
+      "expected": {
+        "for90": 0.5720409267809154,
+        "against90": 3.1258691807749597
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.603,
+      "goalsAgainst": 3.2743,
+      "winPct": 3.7,
+      "drawPct": 8.3333,
+      "bigWinPct": 0.1667,
+      "expected": {
+        "for90": 0.6018257341350022,
+        "against90": 3.3259720705248865
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 1.76,
+      "goalsAgainst": 0.7597,
+      "winPct": 62.8667,
+      "drawPct": 21.7,
+      "bigWinPct": 15.2333,
+      "expected": {
+        "for90": 1.787496432236704,
+        "against90": 0.7808818710971223
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 1.9007,
+      "goalsAgainst": 0.8023,
+      "winPct": 64.5,
+      "drawPct": 20.2,
+      "bigWinPct": 17.4333,
+      "expected": {
+        "for90": 1.9122547319387808,
+        "against90": 0.8223742919420387
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 2.029,
+      "goalsAgainst": 0.85,
+      "winPct": 65.8333,
+      "drawPct": 19.5,
+      "bigWinPct": 19.1667,
+      "expected": {
+        "for90": 2.0387108593101373,
+        "against90": 0.8629958527277809
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 2.198,
+      "goalsAgainst": 0.9053,
+      "winPct": 67.1333,
+      "drawPct": 19.1333,
+      "bigWinPct": 22.9333,
+      "expected": {
+        "for90": 2.2104637029472003,
+        "against90": 0.899481350630947
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 2.3757,
+      "goalsAgainst": 0.941,
+      "winPct": 70.3,
+      "drawPct": 17.1667,
+      "bigWinPct": 26.0667,
+      "expected": {
+        "for90": 2.384607647034266,
+        "against90": 0.9352168177955847
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "all-defense",
+      "n": 3000,
+      "goalsFor": 0.7187,
+      "goalsAgainst": 1.853,
+      "winPct": 13.0667,
+      "drawPct": 21.1,
+      "bigWinPct": 0.7333,
+      "expected": {
+        "for90": 0.7381167178386304,
+        "against90": 1.8828786209047148
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "defense",
+      "n": 3000,
+      "goalsFor": 0.7817,
+      "goalsAgainst": 1.9393,
+      "winPct": 13.7667,
+      "drawPct": 20.2333,
+      "bigWinPct": 0.7333,
+      "expected": {
+        "for90": 0.8000576657404443,
+        "against90": 1.9615425027295434
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.85,
+      "goalsAgainst": 2.029,
+      "winPct": 14.6667,
+      "drawPct": 19.5,
+      "bigWinPct": 1,
+      "expected": {
+        "for90": 0.8629958527277809,
+        "against90": 2.0387108593101373
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "attack",
+      "n": 3000,
+      "goalsFor": 0.923,
+      "goalsAgainst": 2.1613,
+      "winPct": 14.4667,
+      "drawPct": 20.0333,
+      "bigWinPct": 1.3667,
+      "expected": {
+        "for90": 0.9190489432819393,
+        "against90": 2.1608880564924937
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "fixed tactics, no cards/subs",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.9803,
+      "goalsAgainst": 2.2813,
+      "winPct": 14.2667,
+      "drawPct": 18.7,
+      "bigWinPct": 1.5,
+      "expected": {
+        "for90": 0.9758853834129286,
+        "against90": 2.280785807140289
+      }
+    }
+  ],
+  "managed": [
+    {
+      "case": "ESP vs CPV",
+      "mode": "manager vs AI",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 2.9213,
+      "goalsAgainst": 0.553,
+      "winPct": 84.3333,
+      "drawPct": 11.4667,
+      "bigWinPct": 44.4,
+      "expected": {
+        "for90": 2.9221645436080794,
+        "against90": 0.5426489201144856
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "manager vs AI",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 3.4867,
+      "goalsAgainst": 0.594,
+      "winPct": 88.7333,
+      "drawPct": 7.6,
+      "bigWinPct": 54.4667,
+      "expected": {
+        "for90": 3.4582917114801743,
+        "against90": 0.5809726869084989
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "manager vs AI",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.5307,
+      "goalsAgainst": 2.8393,
+      "winPct": 4.1667,
+      "drawPct": 10.8667,
+      "bigWinPct": 0.2333,
+      "expected": {
+        "for90": 0.5426489201144856,
+        "against90": 2.9221645436080794
+      }
+    },
+    {
+      "case": "ESP vs CPV",
+      "mode": "manager vs AI",
+      "strongRating": 86.9091,
+      "weakRating": 71.2727,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.592,
+      "goalsAgainst": 3.2407,
+      "winPct": 3.7,
+      "drawPct": 8.9,
+      "bigWinPct": 0.1,
+      "expected": {
+        "for90": 0.6018257341350022,
+        "against90": 3.3259720705248865
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "manager vs AI",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 2.0713,
+      "goalsAgainst": 0.8737,
+      "winPct": 64.5333,
+      "drawPct": 19.6667,
+      "bigWinPct": 21.3,
+      "expected": {
+        "for90": 2.0387108593101373,
+        "against90": 0.8629958527277809
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "manager vs AI",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "strong",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 2.394,
+      "goalsAgainst": 0.98,
+      "winPct": 68.5333,
+      "drawPct": 17.4,
+      "bigWinPct": 26.2667,
+      "expected": {
+        "for90": 2.384607647034266,
+        "against90": 0.9352168177955847
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "manager vs AI",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "balanced",
+      "n": 3000,
+      "goalsFor": 0.8663,
+      "goalsAgainst": 2.0367,
+      "winPct": 14.9667,
+      "drawPct": 20,
+      "bigWinPct": 1.3,
+      "expected": {
+        "for90": 0.8629958527277809,
+        "against90": 2.0387108593101373
+      }
+    },
+    {
+      "case": "FRA vs SEN",
+      "mode": "manager vs AI",
+      "strongRating": 86.8182,
+      "weakRating": 78.7273,
+      "actor": "weak",
+      "tactic": "all-attack",
+      "n": 3000,
+      "goalsFor": 0.98,
+      "goalsAgainst": 2.27,
+      "winPct": 14.6333,
+      "drawPct": 18.8333,
+      "bigWinPct": 1.6333,
+      "expected": {
+        "for90": 0.9758853834129286,
+        "against90": 2.280785807140289
+      }
+    }
+  ]
+}

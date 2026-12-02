@@ -1,10 +1,10 @@
 // Serializable minute-by-minute simulation. No DOM, timers or precomputed results.
 const TACTICS = {
-  'all-attack': { name: '全力进攻', attack: 1.12, defense: 0.92, possession: 1.04, description: '增加进攻投入，承担更多防守风险' },
-  attack: { name: '进攻', attack: 1.06, defense: 0.96, possession: 1.02, description: '适度增加进攻机会，防线略有前压' },
-  balanced: { name: '均衡', attack: 1, defense: 1, possession: 1, description: '保持攻守平衡' },
-  defense: { name: '防守', attack: 0.94, defense: 1.04, possession: 0.98, description: '适度减少前压，优先稳住防线' },
-  'all-defense': { name: '全力防守', attack: 0.88, defense: 1.08, possession: 0.96, description: '集中保护球门，减少进攻投入' }
+  'all-attack': { name: '全力进攻', intensity: 1, possession: 1.04, description: '增加进球机会，也更容易丢球' },
+  attack: { name: '进攻', intensity: 0.5, possession: 1.02, description: '适度压上，增加进攻与防守风险' },
+  balanced: { name: '均衡', intensity: 0, possession: 1, description: '保持攻守平衡' },
+  defense: { name: '防守', intensity: -0.5, possession: 0.98, description: '减少失球风险，同时减少进攻机会' },
+  'all-defense': { name: '全力防守', intensity: -1, possession: 0.96, description: '优先保护球门，牺牲更多进攻机会' }
 };
 
 function cloneMatchValue(value) { return JSON.parse(JSON.stringify(value)); }
@@ -123,12 +123,34 @@ function liveShotQuality(attack, defense) {
     conversion: Math.max(0.07, Math.min(0.62, 1 / (1 + Math.exp(-(Math.log(0.3 / 0.7) + difference * 0.035)))))
   };
 }
+function liveTacticalEffect(side, opponent) {
+  // Use current, position-adjusted on-field ability, including red-card and
+  // missing-goalkeeper penalties. Tactical intent never feeds back into ability.
+  const ability = (side.attack + side.defense) / 2;
+  const otherAbility = (opponent.attack + opponent.defense) / 2;
+  const execution = Math.max(-1, Math.min(1,
+    0.65 * (ability - otherAbility) / 20 + 0.35 * (ability - 75) / 20));
+  const intensity = side.tactic.intensity;
+  if (intensity >= 0) {
+    return { attack: 1 + intensity * (0.12 + 0.06 * execution),
+      exposure: 1 + intensity * (0.13 - 0.05 * execution) };
+  }
+  // Good teams also retain more of an outlet when defending. Every defensive
+  // setting still trades away scoring opportunities to reduce chances conceded.
+  return { attack: 1 + intensity * (0.12 - 0.03 * execution),
+    exposure: 1 + intensity * (0.10 + 0.03 * execution) };
+}
 function liveChances(match) {
   const home = liveStrength(match.sides.home), away = liveStrength(match.sides.away);
+  const homeTactics = liveTacticalEffect(home, away), awayTactics = liveTacticalEffect(away, home);
   const possession = Math.max(0.22, Math.min(0.78, home.possession / (home.possession + away.possession)));
+  // Cap the underlying rate first, so a large ability gap cannot erase the
+  // attacking cost of defending. Leave bounded headroom for tactical pressure.
+  const homeBaseShots = Math.min(0.42, 0.125 * home.attack / Math.max(20, away.defense) * possession / 0.5);
+  const awayBaseShots = Math.min(0.42, 0.125 * away.attack / Math.max(20, home.defense) * (1 - possession) / 0.5);
   return { home, away, possession,
-    homeShots: Math.min(0.42, 0.125 * home.attack / Math.max(20, away.defense) * possession / 0.5 * home.tactic.attack / away.tactic.defense),
-    awayShots: Math.min(0.42, 0.125 * away.attack / Math.max(20, home.defense) * (1 - possession) / 0.5 * away.tactic.attack / home.tactic.defense) };
+    homeShots: Math.min(0.55, homeBaseShots * homeTactics.attack * awayTactics.exposure),
+    awayShots: Math.min(0.55, awayBaseShots * awayTactics.attack * homeTactics.exposure) };
 }
 function simulateLiveShot(match, sideKey, attack, defense) {
   const side = match.sides[sideKey], otherKey = sideKey === 'home' ? 'away' : 'home', other = match.sides[otherKey];
