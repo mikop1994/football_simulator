@@ -51,6 +51,44 @@ for(const rating of [60,65,70,75,80,85,90]){
 }
 console.log('PASS: strong teams gain more attack and less additional defensive risk, including against the same opponent');
 
+// Defending follows the same strength-aware trade-off in reverse: more
+// prevention and a better retained outlet for a team that executes it well.
+for(const tactic of ['defense','all-defense']){
+  function defenseChanges(a,b){
+    const m=fixture(a,b),base=expected(m);m.sides.home.tactic=tactic;const d=expected(m);
+    assert(d.home<base.home&&d.away<base.away,'defending always reduces both teams chances');
+    return {retainedAttack:d.home/base.home,prevented:1-d.away/base.away};
+  }
+  for(const [strong,weak] of [[85,75],[85,65],[90,70]]){
+    const s=defenseChanges(strong,weak),w=defenseChanges(weak,strong);
+    assert(s.retainedAttack>w.retainedAttack,'stronger teams retain a better attacking outlet');
+    assert(s.prevented>w.prevented,'stronger teams gain more relative goal prevention');
+  }
+  let prior=null;
+  for(const rating of [60,65,70,75,80,85,90]){
+    const d=defenseChanges(rating,80);
+    if(prior){assert(d.retainedAttack>prior.retainedAttack);assert(d.prevented>prior.prevented);}
+    prior=d;
+  }
+}
+for(const rating of [65,75,85])for(const other of [65,75,85]){
+  const m=fixture(rating,other),base=expected(m),rows=[];
+  for(const tactic of tactics){m.sides.home.tactic=tactic;rows.push(expected(m));}
+  for(let i=1;i<rows.length;i++){
+    assert((rows[i].home-rows[i-1].home)/base.home>.025,'adjacent attacking levels remain perceptibly separated');
+    assert((rows[i].away-rows[i-1].away)/base.away>.02,'adjacent risk/prevention levels remain separated');
+  }
+  const strength=liveStrength(m.sides.home),opponent=liveStrength(m.sides.away),effects={};
+  for(const tactic of tactics){strength.tactic=TACTICS[tactic];effects[tactic]=liveTacticalEffect(strength,opponent);}
+  const moderateAttack=(effects.attack.exposure-1)/(effects.attack.attack-1);
+  const extremeAttack=(effects['all-attack'].exposure-1)/(effects['all-attack'].attack-1);
+  const moderateDefense=(1-effects.defense.attack)/(1-effects.defense.exposure);
+  const extremeDefense=(1-effects['all-defense'].attack)/(1-effects['all-defense'].exposure);
+  assert(extremeAttack>moderateAttack,'full attack pays more extra risk per attacking gain');
+  assert(extremeDefense>moderateDefense,'full defence pays more attack per defensive gain');
+}
+console.log('PASS: defence/full defence retain strength-aware trade-offs; all five levels are separated and extremes have increasing marginal costs');
+
 const mismatch=fixture(95,30),mismatchBase=expected(mismatch);
 mismatch.sides.home.tactic='all-defense';const sittingBack=expected(mismatch);
 assert(sittingBack.home<mismatchBase.home&&sittingBack.away<mismatchBase.away,'a capped strong team cannot defend for free');

@@ -1,10 +1,10 @@
 // Serializable minute-by-minute simulation. No DOM, timers or precomputed results.
 const TACTICS = {
-  'all-attack': { name: '全力进攻', intensity: 1, possession: 1.04, description: '增加进球机会，也更容易丢球' },
-  attack: { name: '进攻', intensity: 0.5, possession: 1.02, description: '适度压上，增加进攻与防守风险' },
+  'all-attack': { name: '全力进攻', intensity: 1, possession: 1.04, description: '大幅压上，承担更高失球风险' },
+  attack: { name: '进攻', intensity: 0.5, possession: 1.02, description: '适度压上，小幅增加进攻与风险' },
   balanced: { name: '均衡', intensity: 0, possession: 1, description: '保持攻守平衡' },
-  defense: { name: '防守', intensity: -0.5, possession: 0.98, description: '减少失球风险，同时减少进攻机会' },
-  'all-defense': { name: '全力防守', intensity: -1, possession: 0.96, description: '优先保护球门，牺牲更多进攻机会' }
+  defense: { name: '防守', intensity: -0.5, possession: 0.98, description: '适度回收，保留部分进攻出口' },
+  'all-defense': { name: '全力防守', intensity: -1, possession: 0.96, description: '深度回收，明显牺牲进攻机会' }
 };
 
 function cloneMatchValue(value) { return JSON.parse(JSON.stringify(value)); }
@@ -131,14 +131,19 @@ function liveTacticalEffect(side, opponent) {
   const execution = Math.max(-1, Math.min(1,
     0.65 * (ability - otherAbility) / 20 + 0.35 * (ability - 75) / 20));
   const intensity = side.tactic.intensity;
+  const commitment = Math.abs(intensity);
+  // Extremes have a larger marginal sacrifice than marginal benefit. The
+  // middle steps remain moderate, so neither extreme is a free upgrade.
+  const benefit = commitment * (1 + 0.2 * commitment);
+  const cost = commitment * (1 + 0.6 * commitment);
   if (intensity >= 0) {
-    return { attack: 1 + intensity * (0.12 + 0.06 * execution),
-      exposure: 1 + intensity * (0.13 - 0.05 * execution) };
+    return { attack: 1 + benefit * (0.12 + 0.06 * execution),
+      exposure: 1 + cost * (0.13 - 0.05 * execution) };
   }
   // Good teams also retain more of an outlet when defending. Every defensive
   // setting still trades away scoring opportunities to reduce chances conceded.
-  return { attack: 1 + intensity * (0.12 - 0.03 * execution),
-    exposure: 1 + intensity * (0.10 + 0.03 * execution) };
+  return { attack: 1 - cost * (0.12 - 0.03 * execution),
+    exposure: 1 - benefit * (0.10 + 0.03 * execution) };
 }
 function liveChances(match) {
   const home = liveStrength(match.sides.home), away = liveStrength(match.sides.away);
