@@ -630,3 +630,43 @@ dialog::backdrop { background:rgba(0,0,0,.75); }dialog p { color:var(--text-seco
   .final-match:not(.planning) .score-center>strong { font-size:3rem; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+/* Player ability details, independent from draft selection and match controls. */
+.pool-tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; }
+.pool-sort { color:var(--text-secondary); font-size:.75rem; white-space:nowrap; }
+.pool-sort select,.inspector-picker select { color:var(--text-primary); background:var(--bg-card); border:1px solid var(--border-color); border-radius:8px; padding:6px; }
+.player-attributes summary { display:block; text-align:center; min-height:32px; padding:7px 3px; color:var(--accent-blue); font-size:.75rem; }
+.player-attributes summary::before { content:'▸ '; }
+.player-attributes[open] summary::before { content:'▾ '; }
+.slot-inspect { display:block; margin:0 auto; padding:5px 8px; }
+button.lineup-dot { background:transparent; border:0; padding:0; cursor:pointer; }
+button.lineup-dot:focus-visible,.slot-inspect:focus-visible,.player-attributes summary:focus-visible { outline:2px solid var(--accent-blue); outline-offset:2px; }
+#player-inspector { width:min(460px,calc(100% - 24px)); max-height:calc(100% - 24px); padding:clamp(12px,4vw,24px); }
+.inspector-header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+.inspector-picker:not([hidden]) { display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:.85rem; }
+.inspector-picker select { flex:1; min-width:0; }
+.inspector-meta { display:flex; flex-wrap:wrap; gap:6px 12px; margin:6px 0 10px; font-size:.8rem; color:var(--text-secondary); }
+.inspector-attributes { width:100%; border-collapse:collapse; font-size:.9rem; }
+.inspector-attributes th,.inspector-attributes td { padding:7px 8px; border-bottom:1px solid var(--border-color); text-align:right; font-variant-numeric:tabular-nums; }
+.inspector-attributes th:first-child { text-align:left; }
+#player-inspector .inspector-note { font-size:.78rem; margin:12px 0 0; }
+
+/* Finished-match and tournament leaderboards */
+.player-board { width:100%; box-sizing:border-box; margin:12px 0; border:1px solid var(--border-color); border-radius:12px; text-align:left; }
+.player-board > summary { padding:12px 14px; font-weight:700; cursor:pointer; }
+.player-board-controls { display:flex; flex-wrap:wrap; gap:8px 14px; padding:0 14px 6px; }
+.player-board-controls label { display:flex; align-items:center; gap:6px; font-size:.83rem; }
+.player-board-controls select { max-width:100%; color:inherit; background:var(--bg-secondary, #172334); border:1px solid var(--border-color); border-radius:6px; padding:5px 6px; }
+.player-board-note,.player-board-empty { margin:6px 14px 10px; font-size:.79rem; color:var(--text-secondary); }
+.player-board-warning { border-left:2px solid #ddad52; padding-left:7px; }
+.player-board-scroll { margin:0 10px 10px; max-height:23rem; overflow:auto; }
+.player-board-table { width:100%; border-collapse:collapse; font-size:.84rem; }
+.player-board-table :is(th,td) { padding:7px 5px; border-bottom:1px solid var(--border-color); text-align:right; }
+.player-board-table :is(th,td):nth-child(2) { text-align:left; overflow-wrap:anywhere; }
+.player-board-table thead { position:sticky; top:0; background:var(--bg-secondary, #172334); }
+
+#inspect-match-players[hidden] { display:none; }
+@media(max-width:760px) {
+  #match-controls[data-mode="live"] { flex-wrap:wrap; }
+  #inspect-match-players { min-width:0; padding-inline:12px; }
+}

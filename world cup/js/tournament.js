@@ -389,6 +389,7 @@ function renderTournament() {
   let html=`<div class="journey-header"><div><span class="eyebrow">${teamFlagHTML(team)} ${h(team.name)}</span><h2>${bracket?KNOCKOUT_NAMES[bracket.currentRound]:'小组赛'}</h2><p>${ownMatches.length}场 · ${Game.stats.wins}胜 ${Game.stats.draws}平 ${Game.stats.losses}负</p></div><span class="tactic-chip">${TACTICS[Game.tactic].name}</span></div>`;
   const finalResult=tournamentFinalResult();
   if(finalResult)html+=championBannerHTML(finalResult,true);
+  if(typeof playerLeaderboardHTML==='function' && Game.matchHistory.length) html+=playerLeaderboardHTML();
   html += disciplineNotice(team.id);
   if(bracket&&bracket.rulesVersion!==WORLD_CUP_RULES.version)html+='<p class="round-help">此旧存档已开始淘汰赛，保留原有对阵；新征程采用官方固定落位。</p>';
   if(Game.managerMessage)html += `<p class="manager-message" role="status">${h(Game.managerMessage)}</p>`;

@@ -128,7 +128,7 @@ def build():
                 rating = int(match["overall"])
                 positions = [p.strip() for p in match["player_positions"].split(",")]
                 attrs = {key: round(float(match[src] or rating)) for key, src in
-                         {"pace": "pace", "shooting": "shooting", "passing": "passing", "defending": "defending", "physical": "physic"}.items()}
+                         {"pace": "pace", "shooting": "shooting", "passing": "passing", "defending": "defending", "physical": "power_stamina"}.items()}
                 if role == "GK":
                     attrs["defending"] = round(sum(int(match[k]) for k in ["goalkeeping_diving", "goalkeeping_handling", "goalkeeping_positioning", "goalkeeping_reflexes"]) / 4)
                 # Recover existing Chinese names only for an unambiguous surname + initial.

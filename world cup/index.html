@@ -55,7 +55,7 @@
         <details class="position-rules" id="position-rules"><summary>位置规则</summary><p>适配 100% · 同职能 90% · 跨职能 70% · 门将互串 40%。显示评分已按当前位置计算，多位置球员会出现在对应的各个分类中。</p></details>
         <div id="draft-phase-hint" class="draft-phase-hint" role="status"></div>
         <div class="draft-layout"><section class="slot-grid-section" id="slot-grid-section"><div class="slot-section-title">首发阵容 <span id="selection-count">0/11</span></div><div class="slot-grid" id="slot-grid"></div></section>
-        <section class="player-pool-section"><div class="pool-heading"><h2 id="pool-current-slot">选择球员</h2><label class="search-label">搜索球员<input type="search" id="player-search" placeholder="姓名、位置" oninput="renderPlayerPool()"></label></div><div class="pool-tabs" id="pool-tabs"></div><div class="player-grid" id="player-grid"></div></section></div>
+        <section class="player-pool-section"><div class="pool-heading"><h2 id="pool-current-slot">选择球员</h2><label class="search-label">搜索球员<input type="search" id="player-search" placeholder="姓名、位置" oninput="renderPlayerPool()"></label></div><div class="pool-tools"><div class="pool-tabs" id="pool-tabs"></div><label class="pool-sort">排序 <select id="pool-sort" onchange="renderPlayerPool()"><option value="default">推荐／总评</option><option value="pace">速度</option><option value="shooting">射门</option><option value="passing">传球</option><option value="dribbling">盘带</option><option value="defending">防守</option><option value="physical">耐力</option></select></label></div><div class="player-grid" id="player-grid"></div></section></div>
         <details class="slot-grid-section" id="bench-grid-section" style="display:none"><summary class="slot-section-title">替补席 <span id="bench-selection-count"></span></summary><div class="bench-list" id="bench-grid"></div></details>
         <div id="draft-complete" class="hidden center-action"><button class="btn btn-gold" onclick="viewLineup()">查看阵容 →</button></div>
       </div>
@@ -96,9 +96,15 @@
   </div>
 
   <dialog id="new-game-dialog"><h2>开始新的征程？</h2><p>当前存档会被新的征程覆盖。</p><div class="dialog-actions"><button class="btn btn-ghost" onclick="document.getElementById('new-game-dialog').close()">保留存档</button><button class="btn btn-primary" onclick="beginNewJourney()">开始新征程</button></div></dialog>
+  <dialog id="player-inspector" aria-labelledby="player-inspector-title">
+    <header class="inspector-header"><h2 id="player-inspector-title">球员能力</h2><form method="dialog"><button type="submit" class="btn btn-ghost" aria-label="关闭球员能力" autofocus>关闭</button></form></header>
+    <label id="inspector-picker-label" class="inspector-picker" hidden>查看球员 <select id="inspector-picker" onchange="renderPlayerInspector()"></select></label>
+    <div id="inspector-content"></div>
+  </dialog>
   <!-- 加载脚本 (顺序重要) -->
   <script src="js/rosters.js"></script>
   <script src="js/positions.js"></script>
+  <script src="js/player-inspector.js"></script>
   <script src="js/data.js"></script>
   <script src="js/tournament-rules.js"></script>
   <script src="js/simulation.js"></script>
@@ -106,6 +112,7 @@
   <script src="js/draft.js"></script>
   <script src="js/app.js"></script>
   <script src="js/tournament.js"></script>
+  <script src="js/leaderboards.js"></script>
   <script src="js/match-view.js"></script>
   <script src="js/persistence.js"></script>
 </body>
