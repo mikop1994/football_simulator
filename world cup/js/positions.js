@@ -3,8 +3,8 @@ const POSITION_LABELS = { GK: '门将', CB: '中卫', LB: '左后卫', RB: '右�
 const POSITION_ROLES = { GK: 'GK', CB: 'DEF', LB: 'DEF', RB: 'DEF', LWB: 'DEF', RWB: 'DEF', CDM: 'MID', CM: 'MID', CAM: 'MID', LM: 'MID', RM: 'MID', LW: 'FWD', RW: 'FWD', ST: 'FWD', CF: 'FWD' };
 const DEFAULT_POSITIONS = { GK: ['GK'], DEF: ['CB'], MID: ['CM'], FWD: ['ST'] };
 const ABILITY_ATTRIBUTES = ['rating', 'pace', 'shooting', 'passing', 'dribbling', 'defending', 'physical'];
-const PLAYER_DATA_VERSION = 2;
-const ATTRIBUTE_LABELS = {pace:'速度',shooting:'射门',passing:'传球',dribbling:'盘带',defending:'防守',physical:'身体'};
+const PLAYER_DATA_VERSION = 3;
+const ATTRIBUTE_LABELS = {pace:'速度',shooting:'射门',passing:'传球',dribbling:'盘带',defending:'防守',physical:'耐力'};
 const POSITION_RULES_VERSION = 3;
 const POSITION_RULES_HINT = '适配100% · 同职能90% · 跨职能70% · 门将互串40%';
 
@@ -44,9 +44,13 @@ function positionContribution(player) {
   return value('rating') * .35 + Object.entries(weights).reduce((s,[key,weight])=>s+value(key)*weight,0)*.65;
 }
 
+function staminaSourceText(player) {
+  return player.staminaSource === 'fc26-power-stamina' ? 'FC 26 Stamina' : '按位置估算';
+}
+
 function playerAttributesHTML(player) {
   const source=player.attributesSource==='fc26'?'FC26':player.attributesSource==='fc26-gk-derived'?'FC26 · 门将换算':'FC26参考估计';
-  return `<details class="player-attributes"><summary>能力</summary><div>${Object.entries(ATTRIBUTE_LABELS).map(([key,label])=>`<span>${label}<strong>${displayRating(player[key]??player.rating)}</strong></span>`).join('')}</div><small class="attribute-source">${source}</small></details>`;
+  return `<details class="player-attributes"><summary>六项能力</summary><div>${Object.entries(ATTRIBUTE_LABELS).map(([key,label])=>`<span>${label}<strong>${displayRating(player[key]??player.rating)}</strong></span>`).join('')}</div><small class="attribute-source">${source} · 耐力：${staminaSourceText(player)}</small></details>`;
 }
 
 function displayRating(rating) {

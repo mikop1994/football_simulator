@@ -75,7 +75,7 @@ const root=path.resolve(__dirname,'..'),output=path.join(root,'tmp/screenshots')
    // Attribute disclosure remains separate from the choose-player button.
    await page.evaluate(()=>{Game.liveMatch=null;showScreen('screen-draft');startDraft({preserve:true});});
    const detail=page.locator('#player-grid .player-attributes').first();await detail.locator('summary').click();
-   assert.equal(await detail.locator('strong').count(),6);assert.match(await detail.innerText(),/速度.*射门.*传球.*盘带.*防守.*身体/s);
+   assert.equal(await detail.locator('strong').count(),6);assert.match(await detail.innerText(),/速度.*射门.*传球.*盘带.*防守.*耐力/s);
    await page.screenshot({path:path.join(output,'phase2-attributes-'+width+'.png'),fullPage:true,animations:'disabled'});
    assert.deepEqual(errors,[]);console.log('PASS: '+width+'px 48 offline flags, quick/step equivalence, interrupted batch resume, user fixture protection, fatigue/formation restore and six-attribute disclosure');
    await context.close();

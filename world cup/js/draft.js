@@ -51,9 +51,15 @@ function renderPlayerPool() {
   const slot = currentFormation?.positions[selectedSlotIndex];
   let players = allTeamPlayers.filter(p => currentFilter === 'ALL' || (currentFilter === 'FIT' ? !slot || positionFactor(p, slot) === 1 : canPlayRole(p, currentFilter)));
   const search = ($('player-search')?.value || '').trim().toLowerCase();
+  const sortBy = $('pool-sort')?.value || 'default';
+  const value = p => {
+    if (sortBy === 'default') return slot ? effectiveContribution(p, slot) : p.rating;
+    const view = slot ? assignToPosition(p, slot) : p;
+    return view[sortBy] ?? view.rating;
+  };
   if (search) players = players.filter(p => `${p.name} ${p.officialName} ${positionsText(p)} ${preferredPositions(p).join(' ')}`.toLowerCase().includes(search));
   players = [...players].sort((a, b) => Number(assignedPlayerIds.has(a.id)) - Number(assignedPlayerIds.has(b.id)) ||
-    (slot ? effectiveContribution(b, slot) - effectiveContribution(a, slot) : b.rating - a.rating));
+    value(b) - value(a) || b.rating - a.rating || a.id.localeCompare(b.id));
   $('player-grid').innerHTML = players.length ? players.map(p => {
     const used = assignedPlayerIds.has(p.id), factor = slot ? positionFactor(p, slot) : 1;
     return `<div class="player-pool-entry"><button class="player-card ${used ? 'assigned' : ''} ${factor < 1 ? 'out-of-position' : ''}" data-player-id="${p.id}" ${used ? 'disabled' : ''} onclick="onPlayerClick('${p.id}')" title="${h(p.name)} · ${h(positionsText(p))}">
@@ -69,7 +75,7 @@ function renderSlotGrid() {
       <span class="slot-label">${h(slot.label)} <small>${slot.code}</small></span>
       <span class="slot-player-name${p ? '' : ' slot-add'}">${p ? h(p.name) : '+'}</span>
       ${p ? `<strong class="slot-player-rating">${displayRating(p.rating)}</strong>${p.adaptation < 1 ? `<span class="fit-warning" title="${h(positionFitText(p.adaptation))}">${positionPercent(p.adaptation)}</span>` : ''}` : ''}
-      </button>${p ? `<button class="slot-remove" aria-label="移除${h(p.name)}" onclick="removeDraftPlayer(${i})">×</button>` : ''}</div>`;
+      </button>${p ? `<button class="slot-remove" aria-label="移除${h(p.name)}" onclick="removeDraftPlayer(${i})">×</button><button class="slot-inspect text-button" type="button" onclick="openDraftPlayerInspector(${i})" aria-label="查看${h(p.name)}的能力">能力</button>` : ''}</div>`;
   }).join('');
 }
 function onSlotClick(index) {

@@ -57,12 +57,12 @@ function ensureMatchFitness(match) {
   }
 }
 function staminaLoss(player, slot, minute) {
-  const physical = player.baseAttributes?.physical ?? player.physical ?? 75;
+  const enduranceRating = player.baseAttributes?.physical ?? player.physical ?? 75;
   if(slot==='GK'){
-    const load=Math.max(.9,Math.min(1.1,1+(65-physical)*.002));
+    const load=Math.max(.9,Math.min(1.1,1+(65-enduranceRating)*.002));
     return (minute<=45?.045:minute<=90?.07:.085)*load;
   }
-  const endurance=Math.max(.6,Math.min(1.6,Math.exp((75-physical)*.02)));
+  const endurance=Math.max(.6,Math.min(1.6,Math.exp((75-enduranceRating)*.02)));
   return (minute <= 45 ? 0.28 : minute <= 90 ? 0.72 : 0.84) * endurance;
 }
 function matchPlayerAttributes(side, player, slot = player.slotPosition) {
@@ -72,8 +72,8 @@ function matchPlayerAttributes(side, player, slot = player.slotPosition) {
   for(const [key,floor] of Object.entries({pace:.6,shooting:.8,passing:.8,dribbling:.8,defending:.6})){
     assigned[key]=(base[key]??base.rating)*factor*(floor+(1-floor)*stamina/100);
   }
-  // Physical is a fixed, original attribute: neither fatigue nor a formation
-  // change may alter the endurance input.
+  // Stamina (legacy key physical) is fixed. Remaining fitness and position
+  // affect effective outfield abilities, not this endurance rating.
   assigned.physical=base.physical??base.rating;
   assigned.rating=positionContribution(assigned);
   return assigned;
@@ -81,10 +81,10 @@ function matchPlayerAttributes(side, player, slot = player.slotPosition) {
 function matchPlayerRating(side, player, slot = player.slotPosition) { return matchPlayerAttributes(side,player,slot).rating; }
 function matchPlayerStats(match, sideKey, player) {
   const side = match.sides[sideKey], events = match.events;
-  const goals = events.filter(e => e.type === 'goal' && e.player_id === player.id && !e.isOwnGoal).length;
-  const assists = events.filter(e => e.type === 'goal' && e.assist_id === player.id).length;
+  const goals = events.filter(e => e.type === 'goal' && e.team === side.teamId && e.player_id === player.id && !e.isOwnGoal).length;
+  const assists = events.filter(e => e.type === 'goal' && e.team === side.teamId && !e.isOwnGoal && e.assist_id === player.id).length;
   const yellows = side.yellows[player.id] || 0, red = side.sentOff.includes(player.id);
-  const ownGoals = events.filter(e => e.type === 'goal' && e.player_id === player.id && e.isOwnGoal).length;
+  const ownGoals = events.filter(e => e.type === 'goal' && (e.playerTeam || (e.team === match.home ? match.away : match.home)) === side.teamId && e.player_id === player.id && e.isOwnGoal).length;
   const fitness = side.fitness?.[player.id] || { stamina: 100, minutes: 0 };
   return { ...fitness, goals, assists, yellows, red,
     rating: Math.max(1, Math.min(10, 6 + goals + assists * 0.6 - yellows * 0.3 - (red ? 1.2 : 0) - ownGoals * 0.8)) };
@@ -215,10 +215,10 @@ function resumeMatchState(match) {
   return true;
 }
 function pauseMatchState(match) { if (match.status === 'playing') { match.status = 'paused'; return true; } return false; }
-function chooseLivePlayer(match, players, weights, attribute = 'rating') {
+function chooseLivePlayer(match, players, weights, attribute = 'rating', draw, multiplier = () => 1) {
   if (!players.length) return null;
-  const chances = players.map(p => (weights[p.position] ?? 1) * Math.pow(Math.max(1, p[attribute]??p.rating),2));
-  let roll = liveRandom(match) * chances.reduce((a, b) => a + b, 0);
+  const chances = players.map(p => (weights[p.position] ?? 1) * Math.pow(Math.max(1, p[attribute]??p.rating),2) * multiplier(p));
+  let roll = (draw ?? liveRandom(match)) * chances.reduce((a, b) => a + b, 0);
   for (let i = 0; i < players.length; i++) { roll -= chances[i]; if (roll < 0) return players[i]; }
   return players[players.length - 1];
 }
@@ -376,13 +376,19 @@ function stepMatchState(match) {
   }
   ['home', 'away'].forEach(key => {
     liveAutoManager(match, key);
-    const player = chooseLivePlayer(match, activePlayers(match.sides[key]), { GK: 0.1, DEF: 1.5, MID: 1.4, FWD: 1 });
-    if (player) {
-      const card = liveRandom(match);
-      if (card < 0.00065) issueLiveCard(match, key, player.id, true);
-      // Two teams over 90 minutes: about 3.24 yellows; direct-red odds stay unchanged.
-      else if (card < 0.01865) issueLiveCard(match, key, player.id);
-    }
+    const side = match.sides[key], players = activePlayers(side);
+    if (!players.length) return;
+    // Keep the same two seeded draws per team/minute as before. Draw the candidate
+    // first, then use it only if the referee has a card to show.
+    const candidateDraw = liveRandom(match), card = liveRandom(match);
+    const straightRedRate = 0.00035, yellowRate = 0.018;
+    if (card >= straightRedRate + yellowRate) return;
+    const straightRed = card < straightRedRate;
+    // Booked players play more cautiously. This lowers second-yellow dismissals
+    // without lowering the overall yellow-card rate or disabling a second booking.
+    const player = chooseLivePlayer(match, players, { GK: 0.1, DEF: 1.5, MID: 1.4, FWD: 1 }, 'rating',
+      candidateDraw, p => !straightRed && side.yellows[p.id] ? 0.28 : 1);
+    issueLiveCard(match, key, player.id, straightRed);
   });
   // Fewer than seven active players ends play; forfeits are kept separate from scored goals.
   const insufficient = ['home', 'away'].find(key => activePlayers(match.sides[key]).length < 7);
@@ -418,11 +424,19 @@ function matchStateResult(match) {
   const result = { id: match.id, home: match.home, away: match.away, homeScore: regular.home, awayScore: regular.away,
     simulated: true, minute: match.minute, scorers, events: cloneMatchValue(match.events), stats: liveMatchStats(match),
     substitutions: { home: cloneMatchValue(match.sides.home.substitutions), away: cloneMatchValue(match.sides.away.substitutions) } };
+  ensureMatchFitness(match);
+  // Keep this compact: the result is persisted for all 104 fixtures.
+  const reports = Object.fromEntries(['home','away'].map(key => [key, match.sides[key].squad
+    .filter(p => match.sides[key].fitness[p.id]?.minutes > 0)
+    .map(p => ({ id:p.id, name:p.name, ...matchPlayerStats(match,key,p) }))]));
+  result.playerRatings = Object.fromEntries(Object.entries(reports).map(([key,players]) =>
+    [key,players.map(p => [p.id,p.minutes,Math.round(p.rating*10)])]));
   if (match.userSide) {
     const side = match.sides[match.userSide];
+    const played = reports[match.userSide];
     result.playerReport = { teamId: side.teamId, slots: side.lineup.map(p => p?.id || null), slotCodes: [...side.slotCodes],
-      players: side.squad.filter(p => side.fitness[p.id].minutes > 0 || activePlayers(side).some(a => a.id === p.id))
-        .map(p => ({ id: p.id, name: p.name, ...matchPlayerStats(match, match.userSide, p) })) };
+      players: [...played,...activePlayers(side).filter(p=>!played.some(a=>a.id===p.id))
+        .map(p => ({ id:p.id,name:p.name,...matchPlayerStats(match,match.userSide,p) }))] };
   }
   if (match.extraTimeStarted) result.extraTime = { home: match.score.home - regular.home, away: match.score.away - regular.away };
   if (match.penalties?.winner) result.penalties = { home: match.penalties.home, away: match.penalties.away, winner: match.penalties.winner, log: cloneMatchValue(match.penalties.log) };

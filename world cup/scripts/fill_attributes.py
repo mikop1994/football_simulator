@@ -1,9 +1,9 @@
 """Populate six attributes from the pinned FC26 snapshot, with explicit estimates.
 
-Matched outfield players retain FC26 face attributes and overall. Goalkeeper
-face attributes are derived from their detailed fields; defending represents
-the mean of diving, handling, positioning and reflexes in this small game.
-Unlicensed players use nearby same-position FC26 profiles, never a false match.
+Matched outfield players retain five FC26 face attributes and overall.
+Goalkeeper outfield attributes are derived from their detailed fields. All
+matched players use the raw FC26 Stamina subattribute, not the PHY face stat.
+Unmatched players use nearby same-position FC26 profiles, never a false match.
 """
 import csv
 import gzip
@@ -20,26 +20,41 @@ WEIGHTS = {'GK':[.05,.02,.08,.05,.65,.15], 'DEF':[.15,.03,.12,.08,.42,.20],
 def number(row, field, fallback=50):
     return float(row.get(field) or fallback)
 
+def stamina(row):
+    value = int(row['power_stamina'])
+    if not 1 <= value <= 99:
+        raise ValueError('Invalid FC26 Stamina for player '+row['player_id'])
+    return value
+
+def legacy_overall_physical(row):
+    # Keep the previously calibrated estimated OVR stable. This historical
+    # model feature is not exported to the roster and is never used for fatigue.
+    if row['player_positions'] == 'GK':
+        value = .5*number(row,'power_strength') + .25*stamina(row) + .25*number(row,'power_jumping')
+    else:
+        value = number(row,'physic',number(row,'overall'))
+    return max(1,min(99,round(value)))
+
 def fc_attributes(row):
     overall = number(row,'overall')
-    attrs = {k:round(number(row, 'physic' if k=='physical' else k, overall)) for k in ATTRS}
+    attrs = {k:round(number(row,k,overall)) for k in ATTRS if k != 'physical'}
     if row['player_positions'] == 'GK':
         formulas = {
             'pace': [('movement_acceleration',.5),('movement_sprint_speed',.5)],
             'shooting': [('power_shot_power',.5),('attacking_finishing',.35),('power_long_shots',.15)],
             'passing': [('attacking_short_passing',.45),('goalkeeping_kicking',.30),('skill_long_passing',.15),('mentality_vision',.10)],
             'dribbling': [('skill_ball_control',.4),('movement_agility',.3),('movement_reactions',.3)],
-            'defending': [('goalkeeping_diving',.25),('goalkeeping_handling',.25),('goalkeeping_positioning',.25),('goalkeeping_reflexes',.25)],
-            'physical': [('power_strength',.5),('power_stamina',.25),('power_jumping',.25)]}
+            'defending': [('goalkeeping_diving',.25),('goalkeeping_handling',.25),('goalkeeping_positioning',.25),('goalkeeping_reflexes',.25)]}
         attrs = {k:round(sum(number(row, field)*weight for field,weight in terms)) for k,terms in formulas.items()}
-    return {k:max(1,min(99,v)) for k,v in attrs.items()}
+    return {**{k:max(1,min(99,v)) for k,v in attrs.items()}, 'physical':stamina(row)}
 
-def summary(attrs, role):
-    return sum(attrs[k]*weight for k,weight in zip(ATTRS,WEIGHTS[role]))
+def summary(attrs, role, legacy_physical):
+    return sum(value*weight for value,weight in zip(
+        [attrs[k] for k in ATTRS[:-1]]+[legacy_physical], WEIGHTS[role]))
 
 def enrich_attributes(teams, fc):
     by_id = {r['player_id']:r for r in fc}
-    profiles = [(r,fc_attributes(r)) for r in fc]
+    profiles = [(r,fc_attributes(r),legacy_overall_physical(r)) for r in fc]
     audit=[]
     for team in teams:
         for p in team['players']:
@@ -49,29 +64,38 @@ def enrich_attributes(teams, fc):
                 p['rating']=int(row['overall'])
                 p['ratingSource']='fc26'
                 source='fc26-gk-derived' if p['position']=='GK' else 'fc26'
+                stamina_source='fc26-power-stamina'
             else:
                 anchor=p.setdefault('ratingEstimateAnchor',p['rating'])
                 primary=p['positions'][0]
-                candidates=[(r,a) for r,a in profiles if primary in [x.strip() for x in r['player_positions'].split(',')]]
+                candidates=[(r,a,old) for r,a,old in profiles if primary in [x.strip() for x in r['player_positions'].split(',')]]
                 if not candidates:
                     raise ValueError('No FC26 reference for '+primary)
                 nearby=sorted(candidates,key=lambda pair:(abs(int(pair[0]['overall'])-anchor),pair[0]['player_id']))[:24]
-                attrs={k:max(1,min(99,round(mean(a[k]+anchor-int(r['overall']) for r,a in nearby)))) for k in ATTRS}
+                attrs={k:max(1,min(99,round(mean(a[k]+anchor-int(r['overall']) for r,a,_ in nearby)))) for k in ATTRS[:-1]}
+                # Stamina is not a direct function of OVR. Neighbours are
+                # selected by role and overall, then their stamina is averaged
+                # without moving the values by the OVR gap.
+                attrs['physical']=round(mean(a['physical'] for _,a,_ in nearby))
+                legacy_physical=max(1,min(99,round(mean(old+anchor-int(r['overall']) for r,_,old in nearby))))
                 # Position-weighted summary is calibrated to FC26 overall, not a
                 # plain mean that would punish centre-backs for low shooting.
-                offset=median(int(r['overall'])-summary(a,p['position']) for r,a in candidates)
-                p['rating']=max(1,min(99,round(summary(attrs,p['position'])+offset)))
+                offset=median(int(r['overall'])-summary(a,p['position'],old) for r,a,old in candidates)
+                p['rating']=max(1,min(99,round(summary(attrs,p['position'],legacy_physical)+offset)))
                 p['ratingSource']='fc26-role-estimate'
                 source='fc26-role-estimate'
+                stamina_source='fc26-role-stamina-estimate'
             p.update(attrs)
             p['attributesSource']=source
+            p['staminaSource']=stamina_source
             if row and p['position']=='GK':
                 p['goalkeeping']={key:number(row,'goalkeeping_'+key) for key in ['diving','handling','kicking','positioning','reflexes']}
-            audit.append({'id':p['id'],'fc26Id':p.get('fc26Id'),'attributesSource':source,'ratingSource':p['ratingSource'],
+            audit.append({'id':p['id'],'fc26Id':p.get('fc26Id'),'attributesSource':source,'staminaSource':stamina_source,'ratingSource':p['ratingSource'],
                           'rating':p['rating'],**attrs})
-    report={'snapshotDate':'2025-09-19','checkedAt':'2026-12-02','players':len(audit),
+    report={'snapshotDate':'2025-09-19','checkedAt':'2026-12-03','players':len(audit),
             'coverage':dict(Counter(p['attributesSource'] for p in audit)),
-            'method':'Matched FC26 face stats and OVR; GK six stats derived from detailed fields. Unmatched: 24 same-position/near-rating FC26 profiles; role-weighted calibrated overall.',
+            'staminaCoverage':dict(Counter(p['staminaSource'] for p in audit)),
+            'method':'Matched: FC26 power_stamina (including GK), five face stats and OVR, with GK five stats derived from detailed fields. Unmatched: raw stamina mean of 24 same-position/near-rating FC26 profiles; remaining attributes and previously calibrated overall unchanged.',
             'audit':audit}
     (ROOT/'data/attributes-audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return report
@@ -82,7 +106,7 @@ def main():
         fc=list(csv.DictReader(f))
     report=enrich_attributes(teams,fc)
     (ROOT/'data/rosters-2026.json').write_text(json.dumps(teams,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    (ROOT/'js/rosters.js').write_text('// FIFA squads with six FC26-based attributes; see data/SOURCES.md.\nconst ROSTERS_2026 = '+json.dumps(teams,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
+    (ROOT/'js/rosters.js').write_text('// FIFA final squads; generated by scripts/import_rosters.py. See data/SOURCES.md.\nconst ROSTERS_2026 = '+json.dumps(teams,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k!='audit'},ensure_ascii=False))
 
 if __name__=='__main__':

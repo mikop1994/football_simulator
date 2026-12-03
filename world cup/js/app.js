@@ -176,7 +176,9 @@ function drawMiniPitch(formation) {
   if (!el) return;
   const roleColors = { GK: 'gk', DEF: 'def', MID: 'mid', FWD: 'fwd' };
   formation.positions.forEach(p => {
-    const dot = document.createElement('div');
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.onclick = () => openPlayerInspector(pl, pos.code);
     dot.className = `dot ${roleColors[p.role]}`;
     dot.style.left = `${p.x}%`;
     dot.style.top = `${p.y}%`;
@@ -224,7 +226,7 @@ function showLineup() {
     const isStar = pl.id === bestPlayer.id && pl.rating >= 80;
     dot.innerHTML = `
       <div class="dot-ring">${displayRating(pl.rating)}</div>
-      <div class="dot-name">${pl.name}${isStar ? '<span class="lineup-star">⭐</span>' : ''}</div>
+      <div class="dot-name">${h(pl.name)}${isStar ? '<span class="lineup-star">⭐</span>' : ''}</div>
       <div class="dot-rating">${pos.label}</div>
       ${pl.adaptation < 1 ? `<div class="fit-warning">能力 ${positionPercent(pl.adaptation)}</div>` : ''}
     `;
@@ -366,6 +368,7 @@ function showFinalResult(won) {
       <div class="bp-label">⚽ 最佳射手</div>
       <div class="bp-name">${Game.stats.topScorer} (${Game.stats.topScorerGoals}球)</div>
     </div>
+    ${typeof playerLeaderboardHTML==='function'?playerLeaderboardHTML({context:'result',open:true}):''}
     <div id="journey-recap"></div>
     <button class="btn btn-ghost" onclick="showScreen('screen-tournament');renderTournament()">返回赛程</button>
     <button class="btn btn-gold" onclick="resetGame()" style="margin-top:24px">🔄 再来一局</button>
